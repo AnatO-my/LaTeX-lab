@@ -91,7 +91,7 @@ so documents that do not ask for one are unchanged.
 | `physics` | `otphysics`, `\otphysicssetup{feynman}` | Feynman diagrams, `\otpercenterror` |
 | `electronics` | `otcircuits`, `\otcircuitssetup{timing, kmap}` | OT circuits, timing diagrams, Karnaugh maps |
 | `chemistry` | `\usepackage[mo]{otchem}` | `\ce`, `\chemfig`, MO diagrams, `otreaction` |
-| `maths` | `otmath`, `\otmathsetup{diagrams, euclide, nicematrix}` | commutative diagrams, geometry, annotated matrices |
+| `maths` | `otmath`, `\otmathsetup{diagrams, euclide}` | commutative diagrams, geometry; add `nicematrix` to the setup for annotated matrices (needs LaTeX 2026-06-01 or newer) |
 | `code` | `otcode`, `\otcodesetup{pseudocode}` | code boxes, `algorithmic` pseudocode |
 | `minted` | `otcode`, `\otcodesetup{minted, pseudocode}` | Pygments highlighting (needs Python and shell escape) |
 | `data` | `otplots`, `\otplotssetup{tables}` | `\otcsvtable`, fitted lines |

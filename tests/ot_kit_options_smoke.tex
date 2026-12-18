@@ -1,9 +1,11 @@
 % Contract: the opt-in extras of otphysics, otcircuits, otmath, otcode and
 % otplots load through their setup commands after a class has loaded them.
+% nicematrix is left out: current releases need a LaTeX kernel from 2026-06-01
+% or newer, so it would make this fixture depend on the MiKTeX update date.
 \documentclass{otbook}
 \otphysicssetup{feynman}
 \otcircuitssetup{timing, kmap}
-\otmathsetup{diagrams, nicematrix}
+\otmathsetup{diagrams}
 \otcodesetup{pseudocode}
 \otplotssetup{tables}
 \typeout{OTKIT-SMOKE:OPTIONS}

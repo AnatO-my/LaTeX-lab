@@ -1792,8 +1792,9 @@ KITS = {   # name -> (what it gives, lines added to the preamble)
                     ["\\usepackage{otcircuits}", "\\otcircuitssetup{timing, kmap}"]),
     "chemistry": ("formulae and equations (\\ce), structures (\\chemfig), MO diagrams: otchem",
                   ["\\usepackage[mo]{otchem}"]),
-    "maths": ("commutative diagrams (tikz-cd), geometry (tkz-euclide), matrices (nicematrix): otmath",
-              ["\\usepackage{otmath}", "\\otmathsetup{diagrams, euclide, nicematrix}"]),
+    "maths": ("commutative diagrams (tikz-cd), geometry (tkz-euclide): otmath; annotated matrices\n"
+              "              with \\otmathsetup{nicematrix} (needs LaTeX 2026-06 or newer)",
+              ["\\usepackage{otmath}", "\\otmathsetup{diagrams, euclide}"]),
     "code": ("code boxes (otcode: otcode, otterminal, otalgorithm) and pseudocode (algpseudocodex)",
              ["\\usepackage{otcode}", "\\otcodesetup{pseudocode}"]),
     "minted": ("highlighted code with minted in OT colours (needs Python; on MiKTeX allow latexminted)",

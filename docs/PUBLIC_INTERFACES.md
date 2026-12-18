@@ -1513,7 +1513,9 @@ all after `otbook`.
 | `otplots` (v0.2) | `tables` / `\otplotssetup{tables}` | `pgfplotstable`, `booktabs` | `\otcsvtable[options]{file.csv}` (errors without `tables`) |
 
 `otmath` keeps its `kvoptions` package options; its extras use the
-`\otmathsetup` command only.
+`\otmathsetup` command only. Current `nicematrix` releases stop with a
+critical error on a LaTeX kernel older than 2026-06-01, so the texnew maths
+kit and the fixture do not request it.
 
 # Class composition
 
