@@ -1,0 +1,3 @@
+#!/bin/sh
+# Launcher for macOS / Linux / Git Bash.
+exec python3 "$(dirname "$0")/texnew.py" "$@"

@@ -1,5 +1,42 @@
 # Changelog
 
+## Unreleased - texnew merge
+
+Branch `feature/texnew-merge`. Change level: **minor** (new packages, new
+opt-in options; no change to existing output).
+
+### Added
+
+* `tools/texnew/`: the `texnew` project tool (version 4.0.0) with 21
+  templates built on the OT classes and packages, kits, decorations, builds,
+  checks, reorganising and export. Guide: `docs/TEXNEW.md`.
+* `otdeco` v0.1: palettes, washi tape, paperclipped formula cards, taped notes
+  and photos, a pastel cover page, dotted/grid/lined paper.
+* Genre packages, each v0.1: `otcheatsheet`, `otcornell`, `otjournal`,
+  `otplanner`, `otcv`, `otreportpages`, `otsiwes`, `otchem`.
+* Presets, each v0.1: `otposter-theme` (tikzposter) and `beamerthemeot`
+  (`\usetheme{ot}`).
+* Opt-in extras: `otphysics` v0.3 (`feynman`, `\otpercenterror`),
+  `otcircuits` v0.2 (`timing`, `kmap`), `otmath` v0.3 (`\otmathsetup{diagrams,
+  euclide, nicematrix}`), `otcode` v0.3 (`pseudocode`, `minted`), `otplots` v0.2
+  (`tables`, `\otcsvtable`).
+
+### Tests
+
+* `tests/run_texnew_tests.ps1` (suite `texnew`): six package fixtures, every
+  template created and built, and an export rebuilt without LaTeX-lab.
+
+### Verification
+
+* TeX Live 2023 (Linux): all 21 templates built under pdfLaTeX; 61 texnew
+  command steps passed; the six fixtures passed.
+* Unchanged output: 18 representative documents (starters, the vector
+  workbook, the author manual, figure examples, the EEE report and class smoke
+  tests) rebuilt pixel-identical against `main`.
+* Not yet run: the PowerShell suites under MiKTeX (`tests\run_all_tests.ps1`).
+* `docs/INTERFACE_INVENTORY.md` regenerated; `--check` passes. No new name is
+  defined in more than one file.
+
 ## Unreleased - `otbase` roadmap
 
 Documentation only.

@@ -1,0 +1,71 @@
+% =====================================================================
+%  mymacros.sty - YOUR shared macros, loaded by every texnew project.
+%
+%  Edit the master copy:            texnew macros
+%  It reaches a project when you:   texnew build   (or texnew sync)
+%  Push it to every project:        texnew sync --all
+%
+%  Put shortcuts you want everywhere here. Shortcuts for one project
+%  belong in that project's own preamble/macros file instead.
+% =====================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{mymacros}[2026/12/19 texnew shared macros]
+
+\RequirePackage{amsmath}
+\RequirePackage{amssymb}
+\RequirePackage{xcolor}
+
+% ---------------------------------------------------------------- Number sets
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\C}{\mathbb{C}}
+
+% ---------------------------------------------------------------- Calculus & vectors
+\providecommand{\dd}{\mathop{}\!\mathrm{d}}                       % upright differential: \dd x
+\providecommand{\deriv}[2]{\frac{\dd #1}{\dd #2}}                  % \deriv{y}{x}
+\providecommand{\pderiv}[2]{\frac{\partial #1}{\partial #2}}       % \pderiv{f}{x}
+\providecommand{\vect}[1]{\mathbf{#1}}                             % \vect{F}
+\providecommand{\abs}[1]{\left\lvert #1 \right\rvert}
+\providecommand{\norm}[1]{\left\lVert #1 \right\rVert}
+\providecommand{\e}{\mathrm{e}}                                    % Euler's number
+
+% ---------------------------------------------------------------- Writing aids
+\providecommand{\TODO}[1]{\textcolor{red}{[TODO: #1]}}             % listed by `texnew status`
+
+% ---------------------------------------------------------------- Nigerian letters with a dot below
+% Typed directly (ẹ ọ ṣ) they work under pdfLaTeX too. Tone marks on top of them (ẹ̀ ọ́) need LuaLaTeX:
+% texnew engine lualatex.
+\RequirePackage{iftex}
+\ifPDFTeX
+  \DeclareUnicodeCharacter{1EB8}{\d{E}}\DeclareUnicodeCharacter{1EB9}{\d{e}}
+  \DeclareUnicodeCharacter{1ECC}{\d{O}}\DeclareUnicodeCharacter{1ECD}{\d{o}}
+  \DeclareUnicodeCharacter{1E62}{\d{S}}\DeclareUnicodeCharacter{1E63}{\d{s}}
+\fi
+
+% ---------------------------------------------------------------- Theorem-like environments
+% Numbered by chapter in books/theses, by section otherwise. Skipped in beamer (it has its own);
+% any name a class already uses (tikzposter's \note, say) is left alone.
+\newcommand\mym@thm[1]{\@ifundefined{#1}{\newtheorem{#1}}{\mym@skip}}
+\def\mym@skip[#1]#2{}
+\@ifclassloaded{beamer}{}{%
+  \RequirePackage{amsthm}%
+  \@ifundefined{theorem}{%
+    \@ifundefined{c@chapter}%
+      {\@ifundefined{c@section}{\newtheorem{theorem}{Theorem}}{\newtheorem{theorem}{Theorem}[section]}}%
+      {\newtheorem{theorem}{Theorem}[chapter]}}{}%
+  \mym@thm{lemma}[theorem]{Lemma}%
+  \mym@thm{proposition}[theorem]{Proposition}%
+  \mym@thm{corollary}[theorem]{Corollary}%
+  \theoremstyle{definition}%
+  \mym@thm{definition}[theorem]{Definition}%
+  \mym@thm{example}[theorem]{Example}%
+  \mym@thm{exercise}[theorem]{Exercise}%
+  \theoremstyle{remark}%
+  \@ifundefined{remark}{\newtheorem*{remark}{Remark}}{}%
+  \@ifundefined{note}{\newtheorem*{note}{Note}}{}%
+  \theoremstyle{plain}%
+}
+
+\endinput

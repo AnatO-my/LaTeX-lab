@@ -11,3 +11,6 @@
 *.png binary
 *.jpg binary
 *.gz  binary
+
+# Windows batch files need CRLF line endings.
+*.cmd text eol=crlf

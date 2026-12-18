@@ -1,0 +1,33 @@
+{
+  "description": "Personal book on LaTeX-lab's otbook class: chapters, appendices, bibliography.",
+  "uses": [
+    "otbook"
+  ],
+  "folder": "books",
+  "main": "main.tex",
+  "bib": "bibliography/references.bib",
+  "parts_kind": "chapter",
+  "starter": [
+    "chapters/01-introduction"
+  ],
+  "fields": [
+    {
+      "key": "subtitle",
+      "prompt": "Subtitle (Enter to leave off)"
+    }
+  ],
+  "add": {
+    "chapter": {
+      "dir": "chapters",
+      "marker": "% texnew:chapters",
+      "line": "\\input{{{path}}}",
+      "body": "\\chapter{{{title}}}\n\\label{chap:{{slug}}}\n\n\\begin{chapteroverview}\n  What this chapter is for.\n\\end{chapteroverview}\n\n% Write here.\n"
+    },
+    "appendix": {
+      "dir": "appendices",
+      "marker": "% texnew:appendices",
+      "line": "\\input{{{path}}}",
+      "body": "\\chapter{{{title}}}\n\\label{app:{{slug}}}\n\n% Write here.\n"
+    }
+  }
+}

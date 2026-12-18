@@ -1,0 +1,24 @@
+% texnew data kit - added by `texnew add kit data`. Examples: examples/kit-data.tex
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{texnew-kit-data}[2026/12/18 texnew data kit]
+
+\RequirePackage{siunitx}   % S columns align numbers on the decimal point
+\RequirePackage{booktabs}
+\RequirePackage{pgfplots}
+\RequirePackage{pgfplotstable}
+\pgfplotsset{compat=1.17}
+
+% \csvtable{data/run1.csv}  -> a booktabs table read from the CSV every build.
+% Fix a reading in the CSV and the table (and any graph of the same file) update together.
+% Options go to pgfplotstable, e.g. \csvtable[columns={L,T}]{data/run1.csv}
+\newcommand{\csvtable}[2][]{%
+  \pgfplotstabletypeset[
+    col sep = comma, string type, header = true,
+    every head row/.style = {before row = \toprule, after row = \midrule},
+    every last row/.style = {after row = \bottomrule},
+    column type = c, #1
+  ]{#2}}
+
+% \fpeval{...} does arithmetic in LaTeX: \num{\fpeval{round(4*pi^2*0.8/9.81, 3)}}
+
+\endinput

@@ -1,0 +1,39 @@
+% {{title}} - Elsevier style (elsarticle), created {{date}} with texnew
+% Options: preprint (single column, for submission), 3p / 5p (journal-like layouts)
+\documentclass[preprint, 12pt]{elsarticle}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{siunitx}
+\usepackage[noemphasis]{otnotation}  % LaTeX-lab notation, no colours
+\usepackage{mymacros}
+% texnew:kits  <- `texnew add kit physics` (etc.) loads kits here
+
+\journal{Journal name}
+
+\begin{document}
+\begin{frontmatter}
+  \title{{{title}}}
+  \author{{{author}}\corref{cor1}}
+  \ead{{{email}}}
+  \cortext[cor1]{Corresponding author}
+  \affiliation{organization={{{affiliation}}}}
+
+  \begin{abstract}
+    One paragraph: the question, the method, the main result with its number, and why it matters.
+  \end{abstract}
+
+  \begin{keyword}
+    keyword one \sep keyword two \sep keyword three
+  \end{keyword}
+\end{frontmatter}
+
+\input{sections/01-introduction}
+\input{sections/02-methods}
+\input{sections/03-results}
+\input{sections/04-conclusion}
+% texnew:sections  <- `texnew add section "Title"` puts new sections above this line
+
+\bibliographystyle{elsarticle-num}
+\bibliography{refs}
+\end{document}

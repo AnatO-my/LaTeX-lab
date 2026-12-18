@@ -1,0 +1,24 @@
+{
+  "description": "Lab notebook or research journal with otjournal: dated entries on grid paper (otdeco).",
+  "uses": [
+    "article",
+    "otcore",
+    "otjournal",
+    "otdeco"
+  ],
+  "folder": "journals",
+  "main": "main.tex",
+  "bib": "",
+  "parts_kind": "entry",
+  "starter": [],
+  "fields": [],
+  "add": {
+    "entry": {
+      "dir": "entries",
+      "marker": "% texnew:entries",
+      "line": "\\input{{{path}}}",
+      "naming": "date",
+      "body": "\\otentry{{{date}}}{{{title}}}\n\n% What you did, what you saw, what it means.\n"
+    }
+  }
+}

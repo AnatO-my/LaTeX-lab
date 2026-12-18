@@ -1,0 +1,66 @@
+% {{title}} - created {{date}} with texnew, using LaTeX-lab (otengineering, eee-report, otsiwes)
+
+\documentclass[eee-report]{otengineering}
+\usepackage{otreportpages}
+\usepackage{otsiwes}
+\usepackage{siunitx}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+% texnew:kits  <- `texnew add kit physics` (etc.) puts \usepackage lines here
+
+\title{A Technical Report on the Students' Industrial Work Experience Scheme
+  (SIWES) Undertaken at {{company}}}
+\author{{{author}}}
+\matricnumber{{{matric}}}
+\projectdescription{Submitted to the Department of {{department}}, {{institution}},
+  in partial fulfilment of the requirements of the Students' Industrial Work
+  Experience Scheme}
+\projectyear{{{year}}}
+\addbibresource{references.bib}
+\otsiwessetup{
+  student = {{{author}}}, matric = {{{matric}}}, department = {{{department}}},
+  institution = {{{institution}}}, company = {{{company}}}, address = {{{address}}},
+  period = {{{period}}}, industry-supervisor = {{{industry_supervisor}}},
+  academic-supervisor = {{{supervisor}}},
+}
+\reportabbreviations{\begin{description}
+  \item[SIWES] Students' Industrial Work Experience Scheme
+\end{description}}
+
+\begin{document}
+\maketitle
+\frontmatter
+
+\begin{otcertification}
+  This is to certify that {{author}} ({{matric}}) undertook the Students'
+  Industrial Work Experience Scheme at {{company}} and wrote this report.
+
+  \bigskip
+  \otsignature{{{industry_supervisor}}}{Industry-based supervisor}%
+  \otsignature{{{supervisor}}}{Institution-based supervisor}
+\end{otcertification}
+
+\otdedication{Write your dedication here.}
+
+\begin{acknowledgements}
+  Thank the establishment, your supervisors and colleagues.
+\end{acknowledgements}
+
+\reportlists
+
+\begin{abstract}
+  Summarise where you were attached, the work you did and what you learnt.
+\end{abstract}
+
+\mainmatter
+\input{chapters/01-introduction}
+\input{chapters/02-establishment}
+% texnew:chapters  <- `texnew add chapter "Title"` puts new chapters above this line
+
+\printbibliography
+
+\appendix
+\input{appendices/01-logbook}
+% texnew:appendices  <- `texnew add appendix "Title"`
+
+\end{document}

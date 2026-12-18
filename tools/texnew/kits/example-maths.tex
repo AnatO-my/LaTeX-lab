@@ -1,0 +1,27 @@
+% Maths kit examples (otmath with diagrams, euclide, nicematrix) - copy what you need.
+\subsection*{Maths kit examples}
+
+\begin{center}
+  \begin{tikzcd}
+    A \arrow[r, "f"] \arrow[d, "g"'] & B \arrow[d, "h"] \\
+    C \arrow[r, "k"'] & D
+  \end{tikzcd}
+\end{center}
+
+\[
+  \begin{pNiceMatrix}[first-row, first-col]
+       & x & y \\
+    u  & 1 & 2 \\
+    v  & 3 & 4
+  \end{pNiceMatrix}
+\]
+
+\begin{center}
+  \begin{tikzpicture}
+    \tkzDefPoints{0/0/A, 4/0/B, 1/3/C}
+    \tkzDrawPolygon(A,B,C)
+    \tkzDefCircle[circum](A,B,C) \tkzGetPoint{O}
+    \tkzDrawCircle(O,A)
+    \tkzLabelPoints(A,B) \tkzLabelPoints[above](C)
+  \end{tikzpicture}
+\end{center}

@@ -1,0 +1,35 @@
+% texnew code kit - added by `texnew add kit code`. Examples: examples/kit-code.tex
+% Uses listings, which works everywhere with no setup. For Pygments-quality highlighting,
+% use the minted kit instead (texnew add kit minted).
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{texnew-kit-code}[2026/12/18 texnew code kit]
+
+\RequirePackage{xcolor}
+\RequirePackage{listings}
+\providecolor{deco-accent}{HTML}{2C6A55}
+\providecolor{deco-top}{HTML}{EEFAF4}
+\providecolor{deco-tapeA}{HTML}{F4A193}
+
+% Colours follow the cover palette when texnew-deco is loaded
+\lstdefinestyle{texnew}{
+  basicstyle = \ttfamily\small,
+  keywordstyle = \color{deco-accent}\bfseries,
+  commentstyle = \color{black!55}\itshape,
+  stringstyle = \color{deco-tapeA!70!black},
+  numberstyle = \tiny\color{black!45},
+  numbers = left, numbersep = 8pt,
+  backgroundcolor = \color{deco-top},
+  frame = single, rulecolor = \color{deco-accent!40}, framesep = 4pt,
+  breaklines = true, showstringspaces = false, tabsize = 4,
+  columns = fullflexible, keepspaces = true,
+  upquote = true,
+}
+\lstset{style = texnew}
+% \begin{lstlisting}[language=Python, caption={...}] ... \end{lstlisting}
+% \lstinputlisting[language=C]{code/main.c}
+
+% Pseudocode: algorithm float + algorithmic environment
+\RequirePackage{algorithm}
+\RequirePackage{algpseudocodex}
+
+\endinput

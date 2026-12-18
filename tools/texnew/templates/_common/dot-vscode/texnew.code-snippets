@@ -1,0 +1,89 @@
+{
+  // Type the prefix in a .tex file and press Tab (or pick it from the suggestions).
+  "Figure": {
+    "scope": "latex",
+    "prefix": "fig",
+    "body": [
+      "\\begin{figure}[htbp]",
+      "  \\centering",
+      "  \\includegraphics[width=${1:0.8}\\linewidth]{${2:file}}",
+      "  \\caption{${3:Caption}}",
+      "  \\label{fig:${4:label}}",
+      "\\end{figure}",
+      "$0"
+    ]
+  },
+  "Table": {
+    "scope": "latex",
+    "prefix": "tab",
+    "body": [
+      "\\begin{table}[htbp]",
+      "  \\centering",
+      "  \\caption{${1:Caption}}",
+      "  \\label{tab:${2:label}}",
+      "  \\begin{tabular}{${3:lcc}}",
+      "    \\toprule",
+      "    ${4:A} & ${5:B} & ${6:C} \\\\\\\\",
+      "    \\midrule",
+      "    $0 \\\\\\\\",
+      "    \\bottomrule",
+      "  \\end{tabular}",
+      "\\end{table}"
+    ]
+  },
+  "Equation": {
+    "scope": "latex",
+    "prefix": "eq",
+    "body": ["\\begin{equation}", "  $1", "  \\label{eq:${2:label}}", "\\end{equation}", "$0"]
+  },
+  "Aligned equations": {
+    "scope": "latex",
+    "prefix": "ali",
+    "body": ["\\begin{align}", "  $1 &= $2 \\\\\\\\", "  &= $3", "\\end{align}", "$0"]
+  },
+  "Itemize": {
+    "scope": "latex",
+    "prefix": "item",
+    "body": ["\\begin{itemize}", "  \\item $1", "\\end{itemize}", "$0"]
+  },
+  "Enumerate": {
+    "scope": "latex",
+    "prefix": "enum",
+    "body": ["\\begin{enumerate}", "  \\item $1", "\\end{enumerate}", "$0"]
+  },
+  "Quantity with unit (siunitx)": {
+    "scope": "latex",
+    "prefix": "qty",
+    "body": ["\\qty{${1:9.81}}{${2:\\metre\\per\\second\\squared}}$0"]
+  },
+  "Beamer frame": {
+    "scope": "latex",
+    "prefix": "frame",
+    "body": ["\\begin{frame}{${1:Title}}", "  \\begin{itemize}", "    \\item $2", "  \\end{itemize}", "\\end{frame}", "$0"]
+  },
+  "Cross-reference": {
+    "scope": "latex",
+    "prefix": "cref",
+    "body": ["\\cref{${1|fig:,tab:,eq:,sec:,ch:|}$2}$0"]
+  },
+  "Paper-clipped key formula (otdeco)": {
+    "scope": "latex",
+    "prefix": "clip",
+    "body": ["\\otclippedformula{${1:E = mc^2}}$0"]
+  },
+  "Taped note card (otdeco)": {
+    "scope": "latex",
+    "prefix": "tape",
+    "body": ["\\begin{ottapednote}[${1:Remember}]", "  $2", "\\end{ottapednote}", "$0"]
+  },
+  "Taped photo (otdeco)": {
+    "scope": "latex",
+    "prefix": "photo",
+    "body": ["\\begin{center}", "  \\ottapedphoto[${1:0.6}\\linewidth]{${2:file}}", "\\end{center}", "$0"]
+  },
+  "TODO": {
+    "scope": "latex",
+    "prefix": "todo",
+    "body": ["\\TODO{$1}$0"]
+  }
+}

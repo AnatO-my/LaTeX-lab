@@ -45,6 +45,23 @@ Copy a starter into a new project folder only after deciding whether the new
 document should remain inside this repository or become a separate downstream
 author project.
 
+### Starting a separate project with texnew
+
+`texnew` creates a downstream project in one step, from a template built on
+the matching starter, with a `.latexmkrc` that already points back to this
+repository:
+
+```powershell
+texnew notes "Optics" --set course="PHY 104"
+texnew book "Field Notes"
+texnew quiz "PHY 104 practice"
+texnew project "Smart Meter Design"      # final-year project on otengineering[eee-report]
+```
+
+The project records the LaTeX-lab commit it started from (`texnew status`,
+`texnew lab --record`), and `texnew export` bundles the classes and packages it
+uses so the zip builds without LaTeX-lab. See `docs/TEXNEW.md`.
+
 ## Personal Books with `otbook`
 
 Choose `otbook` for a long document organized into chapters. It derives from

@@ -1,0 +1,57 @@
+% {{title}} - created {{date}} with texnew, using LaTeX-lab (otengineering, eee-report)
+
+% Departmental report format: 14pt, double spacing, LIST OF PLATES, IEEE references.
+% Margins and float numbering: \oteeereportsetup{left=1.5in, table-start=0, ...}
+\documentclass[eee-report]{otengineering}
+\usepackage{otreportpages}
+\usepackage{siunitx}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+% texnew:kits  <- `texnew add kit physics` (etc.) puts \usepackage lines here
+
+\title{{{title}}}
+\author{{{author}}}
+\matricnumber{{{matric}}}
+\projectdescription{A project report submitted to the Department of {{department}},
+  {{institution}}, in partial fulfilment of the requirements for the award of the
+  degree of {{degree}}}
+\projectyear{{{year}}}
+\addbibresource{references.bib}
+\reportabbreviations{\begin{description}
+  \item[ADC] Analogue-to-digital converter
+\end{description}}
+
+\begin{document}
+\maketitle
+\frontmatter
+
+\begin{otcertification}
+  This is to certify that this report was written by {{author}} ({{matric}})
+  under my supervision in the Department of {{department}}, {{institution}}.
+
+  \bigskip
+  \otsignature{{{supervisor}}}{Supervisor}\otsignature{}{Head of Department}
+\end{otcertification}
+
+\otdedication{Write your dedication here.}
+
+\begin{acknowledgements}
+  Thank the people and organisations who helped.
+\end{acknowledgements}
+
+\reportlists
+
+\begin{abstract}
+  Summarise the problem, method, main results and conclusion in one paragraph.
+\end{abstract}
+
+\mainmatter
+\input{chapters/01-introduction}
+% texnew:chapters  <- `texnew add chapter "Title"` puts new chapters above this line
+
+\printbibliography
+
+\appendix
+% texnew:appendices  <- `texnew add appendix "Title"`
+
+\end{document}

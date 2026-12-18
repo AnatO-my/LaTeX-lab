@@ -1,0 +1,35 @@
+% {{title}} - IEEE conference style (IEEEtran), created {{date}} with texnew
+% For a journal: \documentclass[journal]{IEEEtran}
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{siunitx}
+\usepackage{cite}
+\usepackage[noemphasis]{otnotation}  % LaTeX-lab notation, no colours
+\usepackage{mymacros}
+% texnew:kits  <- `texnew add kit electronics` (etc.) loads kits here
+
+\begin{document}
+\title{{{title}}}
+\author{\IEEEauthorblockN{{{author}}}
+  \IEEEauthorblockA{{{affiliation}}\\ {{email}}}}
+\maketitle
+
+\begin{abstract}
+  One paragraph: the question, the method, the main result with its number, and why it matters.
+\end{abstract}
+
+\begin{IEEEkeywords}
+  keyword one, keyword two, keyword three
+\end{IEEEkeywords}
+
+\input{sections/01-introduction}
+\input{sections/02-methods}
+\input{sections/03-results}
+\input{sections/04-conclusion}
+% texnew:sections  <- `texnew add section "Title"` puts new sections above this line
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+\end{document}

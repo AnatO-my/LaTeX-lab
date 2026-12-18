@@ -1,0 +1,30 @@
+% {{title}} - AMS style (amsart), created {{date}} with texnew
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage[noemphasis]{otnotation}  % LaTeX-lab notation, no colours
+\usepackage{mymacros}
+% texnew:kits  <- `texnew add kit maths` (etc.) loads kits here
+
+\begin{document}
+\title{{{title}}}
+\author{{{author}}}
+\address{{{affiliation}}}
+\email{{{email}}}
+\date{\today}
+
+\begin{abstract}
+  One paragraph: the question, the method, the main result, and why it matters.
+\end{abstract}
+\maketitle
+
+\input{sections/01-introduction}
+\input{sections/02-methods}
+\input{sections/03-results}
+\input{sections/04-conclusion}
+% texnew:sections  <- `texnew add section "Title"` puts new sections above this line
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+\end{document}

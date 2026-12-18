@@ -1,0 +1,32 @@
+{
+  "description": "Assignment or problem set on LaTeX-lab's otscience class with otpractice question boxes and worked solutions.",
+  "uses": [
+    "otscience",
+    "otpractice"
+  ],
+  "folder": "assignments",
+  "main": "main.tex",
+  "bib": "",
+  "parts_kind": "question",
+  "starter": [
+    "questions/01-question"
+  ],
+  "fields": [
+    {
+      "key": "course",
+      "prompt": "Course (e.g. PHY 104; Enter to leave off)"
+    },
+    {
+      "key": "due",
+      "prompt": "Due date (Enter to leave off)"
+    }
+  ],
+  "add": {
+    "question": {
+      "dir": "questions",
+      "marker": "% texnew:questions",
+      "line": "\\input{{{path}}}",
+      "body": "\\begin{examquestion}[Question {{number}}: {{title}}]\n  State the question.\n\\end{examquestion}\n\n\\begin{solutionbox}\n  \\otgiven{}\n  \\find{}\n  \\strategy{}\n\\end{solutionbox}\n"
+    }
+  }
+}

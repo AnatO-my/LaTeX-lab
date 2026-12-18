@@ -44,6 +44,15 @@ Require exit status zero and `templates/otbook-project/build/pdf/main.pdf`.
 `tests/run_otbook_tests.ps1` performs this build alongside the book starter
 and smoke document.
 
+## texnew Templates
+
+`tools/texnew/templates/` turns the starters into project templates (see
+`docs/TEXNEW.md`): `notes`, `science`, `book`, `engineering`, `quiz` and
+`workbook` copy the starter content above, and `project`/`itreport` follow
+`examples/otengineering/eee_report_example.tex`. When a starter changes, update
+the matching template so new projects match it; `tests/run_texnew_tests.ps1`
+builds every template.
+
 ## Starter Acceptance Rules
 
 A Phase 7 starter should:

@@ -1,0 +1,29 @@
+% ---------------------------------------------------------------- Look
+% LaTeX-lab's OT theme: \usetheme[sectionpages=false]{ot} turns off the divider slides.
+\usetheme{ot}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{caption}[numbered]
+
+% Handout: `texnew build --handout` makes build/main-handout.pdf with 4 slides per page
+\ifdefined\texnewhandout
+  \usepackage{pgfpages}
+  \pgfpagesuselayout{4 on 1}[a4paper, border shrink=5mm]
+\fi
+
+% ---------------------------------------------------------------- Packages
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+
+% ---------------------------------------------------------------- Bibliography
+\usepackage{csquotes}
+\usepackage[backend=biber, style=authoryear]{biblatex}
+\addbibresource{refs.bib}
+
+% ---------------------------------------------------------------- Your shared macros (texnew macros)
+\usepackage{mymacros}
+
+% ---------------------------------------------------------------- Shortcuts for these slides only

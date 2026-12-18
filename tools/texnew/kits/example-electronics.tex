@@ -1,0 +1,21 @@
+% Electronics kit examples (otcircuits) - copy what you need into your sections.
+\subsection*{Electronics kit examples}
+
+\begin{otschembox}[RC circuit]
+  \begin{otcircuit}
+    \draw (0,0) to[battery1, l=$\qty{9}{\volt}$] (0,3)
+          to[R, l=$R_1$, a=$\qty{1}{\kilo\ohm}$] (3,3)
+          to[C, l=$C$, a=$\qty{10}{\micro\farad}$, ot-highlight] (3,0)
+          to[ammeter] (0,0);
+  \end{otcircuit}
+\end{otschembox}
+
+Clock and data: \texttiming{HLHLHLHL} \quad \texttiming{LLHHHLLH}
+
+\begin{center}
+  \begin{karnaugh-map}[4][4][1][$CD$][$AB$]
+    \minterms{3,7,11,15}
+    \maxterms{0,1,2,4,5,6,8,9,10,12,13,14}
+    \implicant{3}{11}
+  \end{karnaugh-map}
+\end{center}

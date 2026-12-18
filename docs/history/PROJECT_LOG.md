@@ -2583,3 +2583,20 @@ renormalisation commit is required before Checkpoint 5B.
 * Reran Phase 9C; it parsed 31 of 31 PowerShell runners with 0 findings and 0
   failures.
 
+### Session 70 - texnew merge
+
+* Moved `texnew` into `tools/texnew/` (version 4.0.0). Projects link to
+  LaTeX-lab through `.latexmkrc`, record the LaTeX-lab commit, and export with
+  the classes and packages they use bundled.
+* Rebuilt the templates on the OT classes (`notes`, `science`, `book`,
+  `engineering`, `quiz`, `workbook`, `project`, `itreport`) and on OT
+  foundations for the other 13 types.
+* Added `otdeco`, `otcheatsheet`, `otcornell`, `otjournal`, `otplanner`,
+  `otcv`, `otreportpages`, `otsiwes`, `otchem`, `otposter-theme` and
+  `beamerthemeot`; added opt-in extras to `otphysics` (v0.3), `otcircuits`
+  (v0.2), `otmath` (v0.3), `otcode` (v0.3) and `otplots` (v0.2).
+* Added `tests/run_texnew_tests.ps1` and six fixtures; regenerated
+  `docs/INTERFACE_INVENTORY.md`.
+* Verified with TeX Live 2023 on Linux: all 21 templates built, 61 texnew
+  command steps passed, 6 fixtures passed, and 18 representative documents
+  rebuilt pixel-identical against `main`. The PowerShell runners were not run.

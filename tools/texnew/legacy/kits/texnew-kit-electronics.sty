@@ -1,0 +1,13 @@
+% texnew electronics kit - added by `texnew add kit electronics`. Examples: examples/kit-electronics.tex
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{texnew-kit-electronics}[2026/12/18 texnew electronics kit]
+
+\RequirePackage{siunitx}
+% Circuit diagrams. European-style resistors; change to [american] if your course uses zigzags.
+\RequirePackage[european, straightvoltages]{circuitikz}
+% Digital timing diagrams: \texttiming{HLHLHL}, tikztimingtable environment
+\RequirePackage{tikz-timing}
+% Karnaugh maps: \begin{karnaugh-map}[4][4][1][$AB$][$CD$] ... \end{karnaugh-map}
+\RequirePackage{karnaugh-map}
+
+\endinput

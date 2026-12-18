@@ -1,0 +1,23 @@
+{
+  "description": "Science notes on LaTeX-lab's otscience class: definition, formula, example and warning boxes.",
+  "uses": [
+    "otscience",
+    "otbib"
+  ],
+  "folder": "science",
+  "main": "main.tex",
+  "bib": "references.bib",
+  "parts_kind": "section",
+  "starter": [
+    "sections/01-concept"
+  ],
+  "fields": [],
+  "add": {
+    "section": {
+      "dir": "sections",
+      "marker": "% texnew:sections",
+      "line": "\\input{{{path}}}",
+      "body": "\\section{{{title}}}\n\\label{sec:{{slug}}}\n\n% Write here.\n"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+% Code kit examples - copy what you need into your sections.
+\subsection*{Code kit examples}
+
+\begin{lstlisting}[language=Python, caption={Period of a simple pendulum}]
+import math
+
+def period(length, g=9.81):
+    """Small-angle period in seconds."""
+    return 2 * math.pi * math.sqrt(length / g)
+
+print(f"{period(0.8):.3f} s")   # 1.794 s
+\end{lstlisting}
+
+\begin{algorithm}[htbp]
+  \caption{Bisection method}
+  \begin{algorithmic}[1]
+    \Require $f$ continuous on $[a, b]$ with $f(a)\,f(b) < 0$, tolerance $\varepsilon$
+    \While{$b - a > \varepsilon$}
+      \State $m \gets (a + b)/2$
+      \If{$f(a)\,f(m) \le 0$} \State $b \gets m$ \Else \State $a \gets m$ \EndIf
+    \EndWhile
+    \State \Return $(a + b)/2$
+  \end{algorithmic}
+\end{algorithm}

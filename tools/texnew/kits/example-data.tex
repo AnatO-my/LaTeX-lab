@@ -1,0 +1,34 @@
+% Data kit examples (otplots with tables) - copy what you need into your sections.
+\subsection*{Data kit examples}
+
+% A table straight from a CSV file: \otcsvtable{data/run1.csv}
+\begin{filecontents*}[overwrite]{\jobname-pendulum.csv}
+L,T2
+0.2,0.801
+0.4,1.613
+0.6,2.418
+0.8,3.222
+1.0,4.020
+\end{filecontents*}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Pendulum data, read from a CSV file.}
+  \otcsvtable{\jobname-pendulum.csv}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[ot-plot, width=0.7\linewidth, height=5.5cm,
+                 xlabel={$L$ (\unit{\metre})}, ylabel={$T^2$ (\unit{\second\squared})},
+                 legend pos=north west]
+      \pgfplotstableread[col sep=comma]{\jobname-pendulum.csv}\pendulumdata
+      \addplot+[only marks] table[x=L, y=T2] {\pendulumdata};
+      \addlegendentry{measured}
+      \addplot+[no marks] table[x=L, y={create col/linear regression={y=T2}}] {\pendulumdata};
+      \addlegendentry{fit: slope $=\pgfmathprintnumber{\pgfplotstableregressiona}$}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Least-squares line drawn by pgfplots; the slope is $4\pi^2/g$.}
+\end{figure}

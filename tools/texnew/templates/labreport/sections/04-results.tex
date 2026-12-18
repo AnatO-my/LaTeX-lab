@@ -1,0 +1,24 @@
+\section{Results}
+\label{sec:results}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Measured periods}
+  \label{tab:periods}
+  \begin{tabular}{@{}cc@{}}
+    \toprule
+    $L$ (\si{m}) & $T$ (\si{s}) \\
+    \midrule
+    0.20 & 0.90 \\
+    0.40 & 1.27 \\
+    0.60 & 1.55 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{center}
+  \begin{tikzpicture}
+    \otplotfunction[xlabel={$L$ (m)}, ylabel={$T$ (s)}, domain=0.1:0.7, width=8cm]
+      {2*pi*sqrt(x/9.81)}{}
+  \end{tikzpicture}
+\end{center}

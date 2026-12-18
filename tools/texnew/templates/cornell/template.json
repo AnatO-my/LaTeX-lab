@@ -1,0 +1,29 @@
+{
+  "description": "Cornell-method lecture notes with otcornell: cue column, notes, a summary after each lecture.",
+  "uses": [
+    "article",
+    "otcore",
+    "otcornell"
+  ],
+  "folder": "notes",
+  "main": "main.tex",
+  "bib": "",
+  "parts_kind": "lecture",
+  "starter": [
+    "lectures/01-introduction"
+  ],
+  "fields": [
+    {
+      "key": "course",
+      "prompt": "Course (e.g. PHY 104; Enter to leave off)"
+    }
+  ],
+  "add": {
+    "lecture": {
+      "dir": "lectures",
+      "marker": "% texnew:lectures",
+      "line": "\\input{{{path}}}",
+      "body": "\\otlecture{{{title}}}{{{date}}}\n\n\\otcue{Question?}\nNotes.\n\n\\begin{otlecturesummary}\n  Summarise the lecture in your own words.\n\\end{otlecturesummary}\n"
+    }
+  }
+}

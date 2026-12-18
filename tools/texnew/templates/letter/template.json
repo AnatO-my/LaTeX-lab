@@ -1,0 +1,46 @@
+{
+  "description": "Formal letter on KOMA scrlttr2 in OT colours: your details, recipient, subject, signature.",
+  "folder": "letters",
+  "main": "main.tex",
+  "bib": "",
+  "fields": [
+    {
+      "key": "recipient",
+      "lines": true,
+      "prompt": "Recipient's address, lines separated by ; (e.g. The Head of Department; Department of Physics; Obafemi Awolowo University; Ile-Ife)",
+      "default": "The Recipient; Department; Address"
+    },
+    {
+      "key": "salutation",
+      "prompt": "Greeting",
+      "default": "Dear Sir/Madam,"
+    },
+    {
+      "key": "closing",
+      "prompt": "Closing",
+      "default": "Yours faithfully,"
+    },
+    {
+      "key": "address",
+      "lines": true,
+      "prompt": "Your address, lines separated by ;"
+    },
+    {
+      "key": "email",
+      "prompt": "Your email (Enter to leave off)"
+    },
+    {
+      "key": "phone",
+      "prompt": "Your phone (Enter to leave off)"
+    },
+    {
+      "key": "student_id",
+      "prompt": "Matric number (Enter to leave off)"
+    }
+  ],
+  "add": {},
+  "uses": [
+    "scrlttr2",
+    "otcolors"
+  ]
+}

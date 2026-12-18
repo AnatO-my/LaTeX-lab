@@ -1,0 +1,59 @@
+{
+  "description": "Final-year project report or thesis on otengineering[eee-report]: certification, lists, IEEE references.",
+  "uses": [
+    "otengineering[eee-report]",
+    "oteeereport",
+    "otreportpages"
+  ],
+  "aliases": [
+    "thesis",
+    "fyp"
+  ],
+  "folder": "projects",
+  "main": "main.tex",
+  "bib": "references.bib",
+  "parts_kind": "chapter",
+  "starter": [
+    "chapters/01-introduction"
+  ],
+  "fields": [
+    {
+      "key": "matric",
+      "prompt": "Matric number (e.g. EEE/2021/001)"
+    },
+    {
+      "key": "department",
+      "prompt": "Department",
+      "default": "Electronic and Electrical Engineering"
+    },
+    {
+      "key": "institution",
+      "prompt": "Institution",
+      "default": "Obafemi Awolowo University, Ile-Ife"
+    },
+    {
+      "key": "degree",
+      "prompt": "Degree",
+      "default": "Bachelor of Science (B.Sc.) in Electronic and Electrical Engineering"
+    },
+    {
+      "key": "supervisor",
+      "prompt": "Supervisor's name"
+    }
+  ],
+  "macros": false,
+  "add": {
+    "chapter": {
+      "dir": "chapters",
+      "marker": "% texnew:chapters",
+      "line": "\\input{{{path}}}",
+      "body": "\\chapter{{{title}}}\n\\label{chap:{{slug}}}\n\n\\section{Introduction}\n\n% Write here.\n"
+    },
+    "appendix": {
+      "dir": "appendices",
+      "marker": "% texnew:appendices",
+      "line": "\\input{{{path}}}",
+      "body": "\\chapter{{{title}}}\n\\label{app:{{slug}}}\n\n% Write here.\n"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+% texnew maths kit - added by `texnew add kit maths`. Examples: examples/kit-maths.tex
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{texnew-kit-maths}[2026/12/18 texnew maths kit]
+
+\RequirePackage{mathtools}
+% Commutative diagrams: \begin{tikzcd} A \arrow[r, "f"] & B \end{tikzcd}
+\RequirePackage{tikz-cd}
+% Euclidean geometry constructions
+\RequirePackage{tkz-euclide}
+% Matrices with labelled rows/columns, dotted lines, blocks
+\RequirePackage{nicematrix}
+% Knot diagrams (TikZ knots library, from spath3)
+\IfFileExists{tikzlibraryknots.code.tex}{\usetikzlibrary{knots}}{}
+
+\endinput

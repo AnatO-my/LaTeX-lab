@@ -53,6 +53,12 @@ article-based class for science notes. See the
 [book workflow](docs/AUTHOR_WORKFLOW.md#personal-books-with-otbook) for metadata,
 document structure, and a build command that writes under `build/`.
 
+To start a separate project in one step, use
+[texnew](docs/TEXNEW.md) (`tools/texnew/`): `texnew notes "Optics"`,
+`texnew book "Field Notes"`, `texnew quiz "PHY 104 practice"`, and 18 other
+templates built on these classes. Install it with
+`powershell -ExecutionPolicy Bypass -File tools\texnew\install.ps1`.
+
 For a new book outside this repository, copy
 [`templates/otbook-project/`](templates/otbook-project/README.md). It includes
 chapter, figure, and bibliography folders plus a `.latexmkrc` pointer to
@@ -63,6 +69,7 @@ LaTeX-lab, with PDFs under `build/pdf/` and auxiliary files under `build/aux/`.
 | Need | Document |
 | --- | --- |
 | Start a document, build commands | [`docs/AUTHOR_WORKFLOW.md`](docs/AUTHOR_WORKFLOW.md) |
+| Create and manage projects from templates (texnew) | [`docs/TEXNEW.md`](docs/TEXNEW.md) |
 | Which starter to copy | [`docs/STARTER_INVENTORY.md`](docs/STARTER_INVENTORY.md) |
 | Public commands, environments, options | [`docs/PUBLIC_INTERFACES.md`](docs/PUBLIC_INTERFACES.md) (contracts) and [`docs/INTERFACE_INVENTORY.md`](docs/INTERFACE_INVENTORY.md) (generated list) |
 | Upgrading after the 2026 refactor | [`docs/MIGRATION_GUIDE.md`](docs/MIGRATION_GUIDE.md) |

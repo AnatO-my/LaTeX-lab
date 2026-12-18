@@ -1,0 +1,27 @@
+{
+  "description": "One- or two-page formula sheet (landscape, 3 columns, coloured cards) with otcheatsheet.",
+  "uses": [
+    "article",
+    "otcore",
+    "otcheatsheet"
+  ],
+  "folder": "cheatsheets",
+  "main": "main.tex",
+  "bib": "",
+  "parts_kind": "card",
+  "starter": [],
+  "fields": [
+    {
+      "key": "course",
+      "prompt": "Course (e.g. PHY 104; Enter to leave off)"
+    }
+  ],
+  "add": {
+    "card": {
+      "dir": "cards",
+      "marker": "% texnew:cards",
+      "line": "\\input{{{path}}}",
+      "body": "\\begin{otcard}{{{title}}}\n  \\[ \\]\n\\end{otcard}\n"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "description": "Written exam or test on the exam class in OT colours: marks, grade table; `build --answers` adds solutions.",
+  "folder": "exams",
+  "main": "main.tex",
+  "parts_kind": "question",
+  "starter": [
+    "questions/01-kinematics"
+  ],
+  "fields": [
+    {
+      "key": "course",
+      "prompt": "Course code and title (e.g. PHY 101: General Physics I)"
+    },
+    {
+      "key": "session",
+      "prompt": "Session (e.g. 2026/2027 Harmattan Semester; Enter to leave off)"
+    },
+    {
+      "key": "duration",
+      "prompt": "Time allowed",
+      "default": "2 hours"
+    },
+    {
+      "key": "instructions",
+      "prompt": "Instructions",
+      "default": "Answer ALL questions. Show all working. Calculators are allowed."
+    },
+    {
+      "key": "institution",
+      "prompt": "Institution"
+    },
+    {
+      "key": "department",
+      "prompt": "Department"
+    }
+  ],
+  "variants": {
+    "answers": {
+      "pretex": "\\def\\texnewanswers{}",
+      "jobname": "main-answers"
+    }
+  },
+  "add": {
+    "question": {
+      "dir": "questions",
+      "marker": "% texnew:questions",
+      "line": "\\input{{{path}}}",
+      "body": "\\titledquestion{{{title}}}\n% The question as it will be printed.\n\\begin{parts}\n  \\part[5] First part.\n  \\begin{solution}\n    \n  \\end{solution}\n  \\part[5] Second part.\n  \\begin{solution}\n    \n  \\end{solution}\n\\end{parts}\n"
+    }
+  },
+  "uses": [
+    "exam",
+    "otcolors",
+    "otemphasis"
+  ]
+}

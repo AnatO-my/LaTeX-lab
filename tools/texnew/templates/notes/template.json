@@ -1,0 +1,31 @@
+{
+  "description": "Study notes on LaTeX-lab's studentnotes class: definitions, named formulae, margin notes.",
+  "uses": [
+    "studentnotes"
+  ],
+  "aliases": [
+    "note"
+  ],
+  "folder": "notes",
+  "main": "main.tex",
+  "bib": "",
+  "parts_kind": "section",
+  "starter": [
+    "sections/01-main-idea"
+  ],
+  "fields": [
+    {
+      "key": "course",
+      "prompt": "Course (e.g. PHY 104)",
+      "default": "Course"
+    }
+  ],
+  "add": {
+    "section": {
+      "dir": "sections",
+      "marker": "% texnew:sections",
+      "line": "\\input{{{path}}}",
+      "body": "\\section{{{title}}}\n\\label{sec:{{slug}}}\n\n% Write here.\n"
+    }
+  }
+}

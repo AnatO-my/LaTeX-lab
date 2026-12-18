@@ -40,6 +40,7 @@ $suites = @(
     [pscustomobject]@{ Name = "ot-baseline";        Script = "run_ot_baseline_tests.ps1";             Args = @("-SkipGuard");    Group = "classes" }
     [pscustomobject]@{ Name = "ot-contracts";       Script = "run_ot_contract_tests.ps1";             Args = @("-SkipBaseline"); Group = "classes" }
     [pscustomobject]@{ Name = "otbook";             Script = "run_otbook_tests.ps1";                  Args = @();                Group = "classes" }
+    [pscustomobject]@{ Name = "texnew";             Script = "run_texnew_tests.ps1";                  Args = @();                Group = "documents" }
     [pscustomobject]@{ Name = "engineering";        Script = "run_engineering_tests.ps1";             Args = @();                Group = "classes" }
     [pscustomobject]@{ Name = "eee-report";         Script = "run_eee_report_tests.ps1";              Args = @();                Group = "classes" }
     [pscustomobject]@{ Name = "projects";           Script = "run_projects_tests.ps1";                Args = @();                Group = "packages" }

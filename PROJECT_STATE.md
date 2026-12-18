@@ -37,6 +37,19 @@ LaTeX Workspace Learning and Class Refactoring Project
   `docs/history/PROJECT_LOG.md`; checkpoint records in
   `docs/history/checkpoints/`.
 
+## texnew merge (18 December 2026)
+
+Branch `feature/texnew-merge`. `texnew` (formerly a separate tool in
+`C:\Users\Ot\scripts\texnew`) now lives in `tools/texnew/` and creates
+projects linked to this repository. It added `otdeco`, eight genre packages
+(`otcheatsheet`, `otcornell`, `otjournal`, `otplanner`, `otcv`,
+`otreportpages`, `otsiwes`, `otchem`), two presets (`otposter-theme`,
+`beamerthemeot`) and opt-in extras in `otphysics`, `otcircuits`, `otmath`,
+`otcode` and `otplots`. Existing documents are unchanged: 18 representative
+documents rebuilt pixel-identical against `main`. Run
+`tests\run_all_tests.ps1` under MiKTeX before merging (PowerShell runners were
+not run during the merge). Details: `docs/TEXNEW.md`, `CHANGELOG.md`.
+
 ## Canonical repository structure
 
 Updated 12 November 2026 (branch `chore/repo-structure`).
@@ -58,6 +71,7 @@ LaTeX-lab/
 ├── examples/       starters and representative documents per class, the
 │                   vector workbook, the author manual, study guide, Spong example
 ├── templates/      otbook-project/, figure-standalone/
+├── tools/texnew/   project tool: templates built on the OT classes (docs/TEXNEW.md)
 ├── tests/          suites (run_all_tests.ps1 + named runners), fixtures,
 │                   Python checkers; tests/history/ holds retired runners
 ├── scripts/        build and author-kit scripts; audit_interfaces.py

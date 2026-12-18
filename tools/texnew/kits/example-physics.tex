@@ -1,0 +1,30 @@
+% Physics kit examples (otphysics) - copy what you need into your sections.
+\subsection*{Physics kit examples}
+
+Measured: $g = \qty{9.79 +- 0.05}{\metre\per\second\squared}$, an error of
+\otpercenterror{9.79}{9.81} against the accepted
+\qty{9.81}{\metre\per\second\squared}.
+
+Ready-made relations from otphysics: \(\NewtonSecond\), \(\LorentzForce\),
+\(\lorentzfactor\). (With otscience or otbook the physics package also gives
+\verb|\dv|, \verb|\pdv| and \verb|\braket|.)
+
+% A Feynman diagram with vertices placed by hand (works with pdfLaTeX;
+% LuaLaTeX can also lay them out itself)
+\begin{center}
+  \begin{tikzpicture}
+    \begin{feynman}
+      \vertex (a) at (0,0);
+      \vertex (b) at (2,0);
+      \vertex (i1) at (-1.5, 1.2) {\(e^{-}\)};
+      \vertex (i2) at (-1.5,-1.2) {\(e^{+}\)};
+      \vertex (f1) at (3.5, 1.2) {\(\mu^{-}\)};
+      \vertex (f2) at (3.5,-1.2) {\(\mu^{+}\)};
+      \diagram* {
+        (i1) -- [fermion] (a) -- [fermion] (i2),
+        (a) -- [photon, edge label=\(\gamma\)] (b),
+        (f2) -- [fermion] (b) -- [fermion] (f1),
+      };
+    \end{feynman}
+  \end{tikzpicture}
+\end{center}

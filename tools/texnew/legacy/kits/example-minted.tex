@@ -1,0 +1,12 @@
+% Minted kit examples - copy what you need into your sections.
+\subsection*{Minted kit examples}
+
+\begin{minted}{python}
+import math
+
+def period(length, g=9.81):
+    """Small-angle period in seconds."""
+    return 2 * math.pi * math.sqrt(length / g)
+\end{minted}
+
+Inline: \mintinline{python}{print(period(0.8))}.

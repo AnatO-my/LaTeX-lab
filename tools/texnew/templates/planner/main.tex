@@ -1,0 +1,23 @@
+% {{title}} - created {{date}} with texnew, using LaTeX-lab (otplanner)
+
+\documentclass[11pt]{article}
+\usepackage[a4paper, landscape, margin=12mm]{geometry}
+\usepackage{otcore}       % LaTeX-lab foundations: colours, layout helpers
+\usepackage{ottheme}      % OT link colours
+\usepackage{otplanner}
+% texnew:kits  <- `texnew add kit physics` (etc.) puts \usepackage lines here
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\input{deadlines}   % `texnew add deadline 2027-01-15 "Lab report"` adds lines there
+
+\begin{document}
+\otplannertitle{{{title}}}{{{semester}}}
+
+\begin{ottimetable}[8][18]
+  \otclassslot{Mon}{8}{10}{PHY 104}{Lecture theatre 1}
+  \otclassslot{Wed}{14}{16}{MTH 101}{Room 12}
+\end{ottimetable}
+
+\otplannermonths{{{start}}}{{{months}}}
+\end{document}

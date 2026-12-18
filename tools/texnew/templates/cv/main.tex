@@ -1,0 +1,31 @@
+% {{title}} - created {{date}} with texnew, using LaTeX-lab (otcv)
+
+\documentclass[10pt]{article}
+\usepackage[a4paper, margin=17mm]{geometry}
+\usepackage{otcore}       % LaTeX-lab foundations: colours, layout helpers
+\usepackage{ottheme}      % OT link colours
+\usepackage{otcv}
+% texnew:kits  <- `texnew add kit physics` (etc.) puts \usepackage lines here
+
+\otcvsections
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+\otcvheader{{{author}}}{{{tagline}}}
+\otcvcontact{envelope}{{{email}}}\otcvcontact{phone}{{{phone}}}%
+\otcvcontact{map-marker-alt}{{{location}}}\otcvcontact{globe}{{{website}}}
+
+\section{Education}
+\otcventry{2023 -- present}{B.Sc. Programme}{University}{Relevant courses, CGPA, awards.}
+
+\section{Experience}
+\otcventry{2025}{Role}{Organisation}{What you did and what came of it.}
+
+\section{Projects}
+\otcventry{2026}{Project name}{}{One line on the problem and your part in it.}
+
+\section{Skills}
+\otcvskills{Technical}{\LaTeX, Python, MATLAB}
+\otcvskills{Languages}{English, Yoruba}
+\end{document}

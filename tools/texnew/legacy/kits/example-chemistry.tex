@@ -1,0 +1,19 @@
+% Chemistry kit examples - copy what you need into your sections.
+\subsection*{Chemistry kit examples}
+
+Sulphuric acid is \ce{H2SO4}; neutralisation: \ce{H2SO4 + 2NaOH -> Na2SO4 + 2H2O}.
+Equilibrium: \ce{N2 + 3H2 <=> 2NH3}, $\Delta H = \qty{-92}{\kilo\joule\per\mole}$.
+
+\begin{center}
+  \chemfig{H-C(-[2]H)(-[6]H)-C(-[2]H)(-[6]H)-OH} \qquad
+  \chemfig{*6((-OH)=-=-=-)}
+\end{center}
+
+% Molecular orbitals of H2: two 1s atomic orbitals combine into bonding and antibonding orbitals
+\begin{center}
+  \begin{MOdiagram}[names, labels]
+    \atom[H]{left}{1s = {;up}}
+    \atom[H]{right}{1s = {;up}}
+    \molecule[\ce{H2}]{1sMO = {.75;pair,}}
+  \end{MOdiagram}
+\end{center}

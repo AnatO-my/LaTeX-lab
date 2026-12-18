@@ -1,0 +1,22 @@
+% texnew minted kit - added by `texnew add kit minted`. Examples: examples/kit-minted.tex
+%
+% minted v3 highlights code with Pygments through its own helper program, latexminted.
+%   TeX Live: works as it is (latexminted is a trusted program since minted v3.3.0).
+%   MiKTeX:   add this line to the [Core] list of allowed commands in miktex.ini once:
+%               AllowedShellCommands[] = latexminted
+%             (or build with: texnew build -v and pdflatex -shell-escape; not recommended).
+%   Both need Python 3 installed.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{texnew-kit-minted}[2026/12/18 texnew minted kit]
+
+\RequirePackage{xcolor}
+\providecolor{deco-top}{HTML}{EEFAF4}
+\RequirePackage{minted}
+\setminted{fontsize = \small, linenos, breaklines, frame = lines, framesep = 4pt,
+           bgcolor = deco-top, style = friendly}
+% \begin{minted}{python} ... \end{minted}     \inputminted{c}{code/main.c}     \mintinline{python}{x = 1}
+
+\RequirePackage{algorithm}
+\RequirePackage{algpseudocodex}
+
+\endinput
