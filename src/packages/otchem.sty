@@ -1,0 +1,55 @@
+% ============================================================
+% OT Chemistry Package
+% otchem.sty
+% Version: 0.1
+% Purpose: Chemical formulae and equations, structural formulae and
+%          (on request) molecular-orbital diagrams
+% ============================================================
+%
+% A capability package: it loads the chemistry tools and sets nothing
+% global. Use \ce{...} (mhchem) for formulae and equations, \chemfig{...}
+% for structures, and, with the `mo' option, the MOdiagram environment.
+%
+% Options (l3keys family {otchem}; \otchemsetup in the preamble too):
+%   mo = true | false   load modiagram (default false)
+%
+% Public interface:
+%   \otchemsetup{<keys>}           preamble only
+%   otreaction environment [<title>]   a teal box for a reaction scheme
+%
+% Third-party dependencies: siunitx, mhchem (version 4), chemfig,
+% tcolorbox; modiagram with `mo'.
+% ============================================================
+
+\NeedsTeXFormat{LaTeX2e}[2022-06-01]
+\ProvidesPackage{otchem}[2026/12/18 v0.1 OT Chemistry]
+
+\RequirePackage{otcolors}
+\RequirePackage{siunitx}
+\RequirePackage[version=4]{mhchem}
+\RequirePackage{chemfig}
+\RequirePackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+
+\ExplSyntaxOn
+\keys_define:nn { otchem }
+  {
+    mo .bool_set:N = \l__otchem_mo_bool ,
+    mo .initial:n  = false ,
+    mo .default:n  = true ,
+  }
+\ProcessKeyOptions
+\keys_define:nn { otchem/setup }
+  {
+    mo .code:n   = { \str_if_eq:nnT {#1} { true } { \RequirePackage{modiagram} } } ,
+    mo .default:n = true ,
+  }
+\NewDocumentCommand \otchemsetup { m } { \keys_set:nn { otchem/setup } {#1} }
+\bool_if:NT \l__otchem_mo_bool { \RequirePackage{modiagram} }
+\ExplSyntaxOff
+\@onlypreamble\otchemsetup
+
+\newtcolorbox{otreaction}[1][Reaction]{enhanced, breakable, colback=OTLight,
+  colframe=OTTeal, title={#1}, fonttitle=\bfseries}
+
+\endinput

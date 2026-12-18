@@ -1437,6 +1437,84 @@ name when a collision is found. The collision scan covered `physics`, `siunitx`,
 `tensor`, `cancel`, `nicematrix`, `xsim`, `glossaries`, `amsthm`, `thmtools`,
 `upgreek`, `hyperref` and `cleveref`.
 
+# Packages added with texnew (December 2026)
+
+These packages came with the merge of `texnew` into LaTeX-lab
+(`docs/TEXNEW.md`). Each owns one capability, requires `otcolors` rather than
+`ottheme`, and changes nothing at load time beyond defining its commands:
+layout, counters and link policy stay with the document. Options use `l3keys`
+(`docs/PACKAGE_AUTHOR_CHECKLIST.md`). Short aliases are defined only when the
+name is still free, so an earlier definition always wins and the `\ot...` name
+always has the package's meaning.
+
+Stability: **stable author interface** for the `\ot...` names and environments
+listed here; aliases are compatibility conveniences. Tests:
+`tests/run_texnew_tests.ps1`.
+
+## Decorations: `otdeco`
+
+| Option (also `\otdecosetup{...}`) | Values | Default |
+| --- | --- | --- |
+| `palette` | `ot`, `mint`, `peach`, `lavender`, `sky`, `rose`, `lemon`, `sage`, `coral`, `print` | `ot` |
+| `paper` | `none`, `dots`, `grid`, `lined` | `none` |
+| `aliases` | `true`, `false` | `true` |
+
+| Interface | Alias | Contract |
+| --- | --- | --- |
+| `\otpalette{name}` | `\palette`, `\palatte` | redefines `OTDecoTop`, `OTDecoBottom`, `OTDecoTapeA`, `OTDecoTapeB`, `OTDecoAccent` |
+| `\otpaper{style}` | | page background from the next page shipped; the cover page is skipped |
+| `\otwashi[keys]{(x,y)}` | `\washi` | tape inside a `tikzpicture`; keys `color`, `angle`, `length`, `width`, `opacity`, `pattern` |
+| `\otwashitape[keys]` | `\washitape` | a strip of tape in running text |
+| `\otpaperclip[keys]{(x,y)}`, `\otclipback`, `\otclipfront` | `\paperclip`, `\clipback`, `\clipfront` | a paperclip, or its two paths |
+| `\otclippedformula[label]{maths}` | `\clippedformula` | a centred formula card with a clip |
+| `ottapednote` [title] | `tapednote` | a card held by tape |
+| `\ottapedphoto[width]{file}` | `\tapedphoto` | a framed photo with taped corners |
+| `\otcourse`, `\ottopic`, `\otkeyformula`, `\otsemester`, `\otstudent`, `\otmakecover` | `\course`, `\topic`, `\keyformula`, `\semester`, `\student`, `\makecover` | the pastel cover page |
+
+`OTDecoCard` and `OTDecoMetal` are fixed colours. The paper background is
+drawn through `shipout/background` as one pattern fill per page.
+
+## Genre packages
+
+| Package | Interface (aliases in brackets) | Notes |
+| --- | --- | --- |
+| `otcheatsheet` | `\otcheatsheettitle{title}{subtitle}` [`\cheatsheettitle`], `otcheatsheet` environment, `otcard` [`card`] `[colour]{title}`, `\otcheatsheetcompact`, option and `\otcheatsheetsetup` key `columns` (default 3) | card colours cycle through the OT palette; the document sets landscape geometry |
+| `otcornell` | `\otcue{text}` [`\cue`], `\otlecture{title}{date}` [`\lecture`], `otlecturesummary` [`lecturesummary`], `\otcornellrule` | the cue column is the margin-paragraph area; the document sets geometry and `\reversemarginpar` |
+| `otjournal` | `\otentry[tags]{date}{title}` [`\entry`], `\otjournaltag{tag}` | entries are numbered sections |
+| `otplanner` | `\otplannertitle` [`\plannertitle`], `ottimetable` [`timetable`] `[first][last]`, `\otclassslot` [`\classslot`], `\otdeadline{YYYY-MM-DD}{text}` [`\deadline`], `\otplannermonths{YYYY-MM}{n}` [`\plannermonths`] | landscape page set by the document |
+| `otcv` | `\otcvheader` [`\cvheader`], `\otcvcontact{icon}{text}` [`\cvcontact`], `\otcventry{dates}{title}{place}{details}` [`\cventry`], `\otcvskills{label}{items}` [`\cvskills`], `\otcvsections` | icons from `fontawesome7`, else `fontawesome5`, else left out with a warning |
+| `otreportpages` | `otcertification` and `otdeclaration` `[heading]`, `\otdedication[heading]{text}`, `\otsignature{name}{role}`, `\otsignaturedate` | unnumbered chapter (or section) headings, listed in the contents; no aliases |
+| `otsiwes` | `\otsiwessetup{keys}`, `\otsiwesdetails`, `otlogbook`, `\otlogbookweek{week}{period}{activities}` | keys: `student`, `matric`, `department`, `institution`, `company`, `address`, `period`, `industry-supervisor`, `academic-supervisor`; `\otlogbookweek` avoids `otengineering`'s `\otlogentry` |
+| `otchem` | option and `\otchemsetup` key `mo` (loads `modiagram`), `otreaction` `[title]` | loads `siunitx`, `mhchem` (version 4) and `chemfig` |
+
+When `otdeco` is loaded, `otcheatsheet`, `otplanner` and `otcv` add washi tape
+to their title strip or name; this is detected at `\begin{document}`.
+
+## Presets for other classes
+
+| Preset | Class | Interface |
+| --- | --- | --- |
+| `otposter-theme` | `tikzposter` | applies colour style `OT` and the default title, block and background styles; `\otpostertitlecolour{colour}`; with `otdeco` loaded first, notes use its tape colour |
+| `beamerthemeot` | `beamer` (`\usetheme{ot}`) | OT colours, title slide, frame-title band, section divider slides and a progress bar; options `sectionpages` and `progressbar` (both `true`) |
+
+## Opt-in extras in existing packages
+
+Each extra is requested by a package option or, when a class has already loaded
+the package, by its setup command in the preamble. Without them the packages
+produce the same output as before; `tests/ot_kit_options_smoke.tex` loads them
+all after `otbook`.
+
+| Package (version) | Option or setup key | Loads | New command |
+| --- | --- | --- | --- |
+| `otphysics` (v0.3) | `feynman` / `\otphysicssetup{feynman}` | `tikz-feynman` (warning if absent) | `\otpercenterror{measured}{accepted}` (always) |
+| `otcircuits` (v0.2) | `timing`, `kmap` / `\otcircuitssetup{...}` | `tikz-timing`, `karnaugh-map` | |
+| `otmath` (v0.3) | `\otmathsetup{diagrams, euclide, nicematrix}` | `tikz-cd` and TikZ `knots`, `tkz-euclide`, `nicematrix` | |
+| `otcode` (v0.3) | `pseudocode`, `minted` / `\otcodesetup{...}` | `algorithm` and `algpseudocodex`; `minted` styled with `OTLight` | |
+| `otplots` (v0.2) | `tables` / `\otplotssetup{tables}` | `pgfplotstable`, `booktabs` | `\otcsvtable[options]{file.csv}` (errors without `tables`) |
+
+`otmath` keeps its `kvoptions` package options; its extras use the
+`\otmathsetup` command only.
+
 # Class composition
 
 Each OT class is a composition root. It selects a base class, foundations, a

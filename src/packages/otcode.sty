@@ -6,13 +6,47 @@
 % ============================================================
 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{otcode}[2026/11/11 v0.2 OT Code and Algorithms]
+\ProvidesPackage{otcode}[2026/12/18 v0.3 OT Code and Algorithms]
 
 \RequirePackage{otcolors}
 \RequirePackage{iftex}
 \RequirePackage{listings}
 \RequirePackage{tcolorbox}
 \tcbuselibrary{listings,skins,breakable}
+
+% -----------------------------
+% Opt-in extras (v0.3)
+% -----------------------------
+% Package options, or \otcodesetup{...} in the preamble when a class has
+% already loaded otcode:
+%   pseudocode  algorithm float and algpseudocodex (\begin{algorithmic})
+%   minted      minted, styled with the OT colours; needs Python with
+%               Pygments and shell escape (on MiKTeX allow latexminted)
+\ExplSyntaxOn
+\cs_new_protected:Npn \__otcode_pseudocode:
+  { \RequirePackage { algorithm } \RequirePackage { algpseudocodex } }
+\cs_new_protected:Npn \__otcode_minted:
+  {
+    \RequirePackage { minted }
+    \setminted { fontsize = \small , linenos , breaklines , frame = lines ,
+                 framesep = 4pt , bgcolor = OTLight , style = friendly }
+  }
+\keys_define:nn { otcode }
+  {
+    pseudocode .code:n = { \__otcode_pseudocode: } ,
+    pseudocode .value_forbidden:n = true ,
+    minted     .code:n = { \__otcode_minted: } ,
+    minted     .value_forbidden:n = true ,
+  }
+\ProcessKeyOptions
+\keys_define:nn { otcode/setup }
+  {
+    pseudocode .code:n = { \__otcode_pseudocode: } ,
+    minted     .code:n = { \__otcode_minted: } ,
+  }
+\NewDocumentCommand \otcodesetup { m } { \keys_set:nn { otcode/setup } {#1} }
+\ExplSyntaxOff
+\@onlypreamble\otcodesetup
 
 % -----------------------------
 % Shared Listing Styles

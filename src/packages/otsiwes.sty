@@ -1,0 +1,102 @@
+% ============================================================
+% OT SIWES Package
+% otsiwes.sty
+% Version: 0.1
+% Purpose: Helpers for a Students' Industrial Work Experience Scheme
+%          (SIWES) or other industrial-training report: attachment
+%          details and a weekly logbook summary
+% ============================================================
+%
+% Intended for \documentclass[eee-report]{otengineering} together with
+% otreportpages, but it works in any class. It does not change layout,
+% counters, colours or links.
+%
+% Public interface:
+%   \otsiwessetup{<keys>}     student, matric, department, institution,
+%                             company, address, period,
+%                             industry-supervisor, academic-supervisor
+%   \otsiwesdetails           a table of the keys that were set
+%   otlogbook environment     a long table: Week | Period | Activities
+%   \otlogbookweek{<week>}{<period>}{<activities>}   one row
+%
+% Third-party dependencies: longtable, booktabs, array.
+% ============================================================
+
+\NeedsTeXFormat{LaTeX2e}[2022-06-01]
+\ProvidesPackage{otsiwes}[2026/12/18 v0.1 OT SIWES Report Helpers]
+
+\RequirePackage{longtable}
+\RequirePackage{booktabs}
+\RequirePackage{array}
+
+% -----------------------------
+% Attachment details
+% -----------------------------
+\ExplSyntaxOn
+\prop_new:N \g__otsiwes_details_prop
+\clist_const:Nn \c__otsiwes_fields_clist
+  {
+    student, matric, department, institution, company, address, period,
+    industry-supervisor, academic-supervisor
+  }
+\prop_const_from_keyval:Nn \c__otsiwes_labels_prop
+  {
+    student = Name~of~student ,
+    matric = Matriculation~number ,
+    department = Department ,
+    institution = Institution ,
+    company = Establishment ,
+    address = Address~of~establishment ,
+    period = Period~of~attachment ,
+    industry-supervisor = Industry-based~supervisor ,
+    academic-supervisor = Institution-based~supervisor ,
+  }
+\clist_map_inline:Nn \c__otsiwes_fields_clist
+  {
+    \keys_define:nn { otsiwes/setup }
+      { #1 .code:n = { \prop_gput:Nnn \g__otsiwes_details_prop {#1} {##1} } }
+  }
+\NewDocumentCommand \otsiwessetup { m } { \keys_set:nn { otsiwes/setup } {#1} }
+
+% Rows are collected first: a mapping cannot run across table cells.
+\tl_new:N \l__otsiwes_rows_tl
+\tl_new:N \l__otsiwes_value_tl
+\NewDocumentCommand \otsiwesdetails { }
+  {
+    \tl_clear:N \l__otsiwes_rows_tl
+    \clist_map_inline:Nn \c__otsiwes_fields_clist
+      {
+        \prop_get:NnNT \g__otsiwes_details_prop {##1} \l__otsiwes_value_tl
+          {
+            \tl_put_right:Ne \l__otsiwes_rows_tl
+              {
+                \prop_item:Nn \c__otsiwes_labels_prop {##1}
+                & \exp_not:V \l__otsiwes_value_tl \exp_not:N \\
+              }
+          }
+      }
+    \par\noindent
+    \begin{tabular}{@{}>{\bfseries}p{0.36\linewidth}p{0.58\linewidth}@{}}
+      \toprule
+      \l__otsiwes_rows_tl
+      \bottomrule
+    \end{tabular}\par
+  }
+\ExplSyntaxOff
+
+% -----------------------------
+% Logbook summary
+% -----------------------------
+\newenvironment{otlogbook}
+  {\begin{longtable}{@{}p{0.09\linewidth}p{0.24\linewidth}p{0.6\linewidth}@{}}
+     \toprule
+     \textbf{Week} & \textbf{Period} & \textbf{Activities}\\
+     \midrule
+     \endhead
+     \bottomrule
+     \endfoot}
+  {\end{longtable}}
+
+\newcommand\otlogbookweek[3]{#1 & #2 & #3\\}
+
+\endinput

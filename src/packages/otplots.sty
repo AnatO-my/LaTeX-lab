@@ -6,11 +6,46 @@
 % ============================================================
 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{otplots}[2026/09/10 v0.1 OT Data Plots]
+\ProvidesPackage{otplots}[2026/12/18 v0.2 OT Data Plots]
 
 \RequirePackage{otcolors}
 \RequirePackage{pgfplots}
 \pgfplotsset{compat=1.18}
+
+% -----------------------------
+% Opt-in extras (v0.2)
+% -----------------------------
+% Package option, or \otplotssetup{tables} in the preamble when a class has
+% already loaded otplots:
+%   tables   pgfplotstable and booktabs, for \otcsvtable and for fitted
+%            lines (create col/linear regression)
+\ExplSyntaxOn
+\cs_new_protected:Npn \__otplots_tables:
+  { \RequirePackage { pgfplotstable } \RequirePackage { booktabs } }
+\keys_define:nn { otplots }
+  {
+    tables .code:n = { \__otplots_tables: } ,
+    tables .value_forbidden:n = true ,
+  }
+\ProcessKeyOptions
+\keys_define:nn { otplots/setup } { tables .code:n = { \__otplots_tables: } }
+\NewDocumentCommand \otplotssetup { m } { \keys_set:nn { otplots/setup } {#1} }
+\ExplSyntaxOff
+\@onlypreamble\otplotssetup
+
+% \otcsvtable[<pgfplotstable options>]{<file.csv>}: a booktabs table read
+% from a comma-separated file with a header row (needs `tables').
+\newcommand{\otcsvtable}[2][]{%
+  \ifdefined\pgfplotstabletypeset
+    \pgfplotstabletypeset[
+      col sep=comma, string type, header=true,
+      every head row/.style={before row=\toprule, after row=\midrule},
+      every last row/.style={after row=\bottomrule},
+      column type=c, #1]{#2}%
+  \else
+    \PackageError{otplots}{\string\otcsvtable\space needs the tables option}%
+      {Use \string\usepackage[tables]{otplots} or \string\otplotssetup{tables}.}%
+  \fi}
 
 % -----------------------------
 % OT Plot Cycle List

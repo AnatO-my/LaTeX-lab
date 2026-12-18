@@ -1,0 +1,16 @@
+% Contract: the opt-in extras of otphysics, otcircuits, otmath, otcode and
+% otplots load through their setup commands after a class has loaded them.
+\documentclass{otbook}
+\otphysicssetup{feynman}
+\otcircuitssetup{timing, kmap}
+\otmathsetup{diagrams, nicematrix}
+\otcodesetup{pseudocode}
+\otplotssetup{tables}
+\typeout{OTKIT-SMOKE:OPTIONS}
+\begin{document}
+\chapter{Kits}
+Percent error \otpercenterror{9.69}{9.81}.
+\begin{tikzcd} A \arrow[r] & B \end{tikzcd}
+\begin{algorithmic}\State $x \gets 1$\end{algorithmic}
+\begin{tikztimingtable} Clock & 10{C} \\ \end{tikztimingtable}
+\end{document}

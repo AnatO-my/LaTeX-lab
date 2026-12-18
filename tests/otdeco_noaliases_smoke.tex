@@ -1,0 +1,11 @@
+% Contract: aliases=false defines no short names, and an existing name is never overwritten.
+\documentclass{article}
+\newcommand\course{USER-COURSE}
+\usepackage[aliases=false]{otdeco}
+\typeout{OTDECO-SMOKE:NOALIASES}
+\AtBeginDocument{%
+  \ifdefined\washi\PackageError{otdeco-smoke}{\string\washi\space defined with aliases=false}{}\fi
+  \ifdefined\otwashi\else\PackageError{otdeco-smoke}{\string\otwashi\space missing}{}\fi}
+\begin{document}
+\course\ \otcourse{X}
+\end{document}

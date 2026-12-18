@@ -1,0 +1,44 @@
+% ============================================================
+% OT Journal Package
+% otjournal.sty
+% Version: 0.1
+% Purpose: Dated entries for a lab notebook, research log or diary
+% ============================================================
+%
+% Each entry is a numbered section with its date and optional tags under
+% the title, so the contents page doubles as an index of entries. Nothing
+% is changed at load time.
+%
+% Public interface (alias in brackets, defined only when free):
+%   \otentry[<tag>,<tag>,...]{<date>}{<title>}   [\entry]
+%   \otjournaltag{<tag>}                         one tag chip
+%
+% Third-party dependencies: none beyond otcolors (xcolor).
+% ============================================================
+
+\NeedsTeXFormat{LaTeX2e}[2022-06-01]
+\ProvidesPackage{otjournal}[2026/12/18 v0.1 OT Journal Entries]
+
+\RequirePackage{otcolors}
+
+\newcommand\otjournaltag[1]{%
+  \fcolorbox{OTTeal!45}{OTTeal!10}{\scriptsize\sffamily\color{OTDark}#1}}
+
+\ExplSyntaxOn
+\NewDocumentCommand \otentry { O{} m m }
+  {
+    \section {#3}
+    \vspace { -0.5\baselineskip }
+    { \small \sffamily \color{OTMuted} #2 }
+    \tl_if_blank:nF {#1}
+      {
+        \quad
+        \clist_map_inline:nn {#1} { \otjournaltag {##1} \space }
+      }
+    \par \medskip
+  }
+\ExplSyntaxOff
+
+\@ifundefined{entry}{\NewCommandCopy{\entry}{\otentry}}{}
+
+\endinput

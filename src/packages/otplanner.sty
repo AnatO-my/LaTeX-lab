@@ -1,0 +1,157 @@
+% ============================================================
+% OT Planner Package
+% otplanner.sty
+% Version: 0.1
+% Purpose: Semester planner: a weekly class timetable and month
+%          calendars with deadlines marked on their days
+% ============================================================
+%
+% Designed for a landscape page; the document sets geometry, for example
+% \usepackage[a4paper, landscape, margin=12mm]{geometry} before otcore.
+% If otdeco is loaded, the title strip gets washi tape. Nothing changes at
+% load time.
+%
+% Public interface (aliases in brackets, defined only when free):
+%   \otplannertitle{<title>}{<subtitle>}            [\plannertitle]
+%   ottimetable environment [<first hour>]{<last hour>}   [timetable]
+%       default hours 8 to 18; columns Monday to Friday
+%   \otclassslot[<colour>]{<Mon..Fri>}{<start>}{<end>}{<course>}{<room>}
+%                                                   [\classslot]
+%       hours as numbers (14 or 14.5); colours cycle when not given
+%   \otdeadline{<YYYY-MM-DD>}{<what>}               [\deadline]
+%       preamble or document, before the month that shows it
+%   \otplannermonths{<YYYY-MM>}{<number of months>} [\plannermonths]
+%       one month calendar per page, deadlines on their days
+%
+% Third-party dependencies: tikz (calendar, calc).
+% ============================================================
+
+\NeedsTeXFormat{LaTeX2e}[2022-06-01]
+\ProvidesPackage{otplanner}[2026/12/18 v0.1 OT Semester Planner]
+
+\RequirePackage{otcolors}
+\RequirePackage{tikz}
+\usetikzlibrary{calendar,calc}
+
+\newif\ifotplanner@deco
+\AtBeginDocument{\@ifpackageloaded{otdeco}{\otplanner@decotrue}{}}
+
+% -----------------------------
+% Title strip
+% -----------------------------
+\newcommand\otplannertitle[2]{%
+  \noindent\begin{tikzpicture}
+    \node[fill=OTLight, draw=OTBlue!40, rounded corners=2mm, inner sep=3mm,
+          minimum width=\linewidth, text width=\dimexpr\linewidth-6mm\relax,
+          align=left] (otplanner title)
+      {{\LARGE\sffamily\bfseries\color{OTDark}#1}\hfill
+       {\large\color{OTMuted}#2}};
+    \ifotplanner@deco
+      \otwashi[length=3cm, width=7mm, angle=-4]{(otplanner title.north west)}
+      \otwashi[length=3cm, width=7mm, angle=5, color=OTDecoTapeB,
+        pattern=dots]{([xshift=-9.5cm]otplanner title.north east)}
+    \fi
+  \end{tikzpicture}\par\bigskip}
+
+% -----------------------------
+% Weekly timetable
+% -----------------------------
+\@namedef{otplanner@day@Mon}{0}\@namedef{otplanner@day@Tue}{1}
+\@namedef{otplanner@day@Wed}{2}\@namedef{otplanner@day@Thu}{3}
+\@namedef{otplanner@day@Fri}{4}
+\newcommand\otplanner@start{8}
+\newcounter{otplanner@slot}
+
+\newenvironment{ottimetable}[1][8]
+  {\def\otplanner@start{#1}\otplanner@open}
+  {\end{tikzpicture}\end{center}}
+\newcommand\otplanner@open[1][18]{%
+  \pgfmathtruncatemacro\otplanner@hours{#1-\otplanner@start}%
+  \begin{center}\begin{tikzpicture}[x=4.6cm, y=-1.25cm]
+    \foreach \d/\n in {0/Monday, 1/Tuesday, 2/Wednesday, 3/Thursday, 4/Friday}
+      \node[font=\sffamily\bfseries, text=OTDark] at (\d+.5, -.35) {\n};
+    \foreach \h in {0,...,\otplanner@hours} {
+      \draw[OTMuted!25] (0,\h) -- (5,\h);
+      \pgfmathtruncatemacro\otplanner@hh{\otplanner@start+\h}
+      \node[anchor=east, font=\small\sffamily, text=OTMuted]
+        at (-.03,\h) {\otplanner@hh:00};
+    }
+    \foreach \d in {0,...,5} \draw[OTMuted!40] (\d,0) -- (\d,\otplanner@hours);
+}
+
+\newcommand\otclassslot[6][]{%
+  \stepcounter{otplanner@slot}%
+  \ifx\relax#1\relax
+    \pgfmathtruncatemacro\otplanner@c{mod(\value{otplanner@slot},4)}%
+    \ifcase\otplanner@c\def\otplanner@col{OTBlue!22}%
+    \or\def\otplanner@col{OTTeal!25}\or\def\otplanner@col{OTPurple!20}%
+    \or\def\otplanner@col{OTOrange!25}\fi
+  \else\def\otplanner@col{#1}\fi
+  \pgfmathsetmacro\otplanner@x{\csname otplanner@day@#2\endcsname}%
+  \fill[\otplanner@col, rounded corners=1.5mm]
+    (\otplanner@x+.03, #3-\otplanner@start+.04) rectangle
+    (\otplanner@x+.97, #4-\otplanner@start-.04);
+  \node[anchor=north west, text width=4.2cm, font=\sffamily\small, align=left,
+        text=OTDark]
+    at (\otplanner@x+.05, #3-\otplanner@start+.08) {\textbf{#5}\\#6};
+}
+
+% -----------------------------
+% Deadlines and month calendars
+% -----------------------------
+\newcommand\otdeadline[2]{%
+  \@ifundefined{otplanner@dl@#1}{\global\@namedef{otplanner@dl@#1}{}}{}%
+  \expandafter\g@addto@macro\csname otplanner@dl@#1\endcsname
+    {\otplanner@dlitem{#2}}}
+\newcommand\otplanner@dlitem[1]{\par\textbullet\,#1}
+
+\newcommand\otplannermonths[2]{\otplanner@months#1\relax{#2}}
+\def\otplanner@months#1-#2\relax#3{%
+  \foreach \i in {1,...,#3} {%
+    \pgfmathtruncatemacro\otplanner@m{mod(#2 - 1 + \i - 1, 12) + 1}%
+    \pgfmathtruncatemacro\otplanner@y{#1 + floor((#2 - 1 + \i - 1) / 12)}%
+    \edef\otplanner@mm{\ifnum\otplanner@m<10 0\fi\otplanner@m}%
+    \clearpage
+    \otplanner@month{\otplanner@y}{\otplanner@mm}%
+  }}
+\newcommand\otplanner@month[2]{%
+  \noindent{\LARGE\sffamily\bfseries\color{OTDark}%
+    \pgfcalendarmonthname{#2}~#1}\par\medskip
+  \begin{center}\begin{tikzpicture}
+    \foreach \d/\n in {0/Mon, 1/Tue, 2/Wed, 3/Thu, 4/Fri, 5/Sat, 6/Sun}
+      \node[font=\sffamily\bfseries\small, text=OTDark] at (\d*3.85+1.85, .45) {\n};
+    \calendar[dates=#1-#2-01 to #1-#2-last, week list, day xshift=3.85cm,
+      day yshift=2.55cm,
+      day code={%
+        \edef\otplanner@key{otplanner@dl@\pgfcalendarcurrentyear-%
+          \pgfcalendarcurrentmonth-\pgfcalendarcurrentday}%
+        \ifcsname\otplanner@key\endcsname
+          \node[anchor=north west, minimum width=3.75cm, minimum height=2.45cm,
+                text width=3.45cm, draw=OTOrange, fill=OTOrange!15,
+                rounded corners=1mm, align=left, font=\scriptsize\sffamily,
+                inner sep=1.5mm, text=OTDark]
+            {{\normalsize\bfseries\tikzdaytext}\csname\otplanner@key\endcsname};
+        \else
+          \ifdate{weekend}{\def\otplanner@bg{OTLight}}{\def\otplanner@bg{white}}%
+          \node[anchor=north west, minimum width=3.75cm, minimum height=2.45cm,
+                text width=3.45cm, draw=OTMuted!35, fill=\otplanner@bg,
+                rounded corners=1mm, align=left,
+                font=\normalsize\sffamily\bfseries, inner sep=1.5mm,
+                text=OTMuted]
+            {\tikzdaytext};
+        \fi}];
+  \end{tikzpicture}\end{center}}
+
+% -----------------------------
+% Aliases
+% -----------------------------
+\@ifundefined{plannertitle}{\NewCommandCopy{\plannertitle}{\otplannertitle}}{}
+\@ifundefined{classslot}{\NewCommandCopy{\classslot}{\otclassslot}}{}
+\@ifundefined{deadline}{\NewCommandCopy{\deadline}{\otdeadline}}{}
+\@ifundefined{plannermonths}{\NewCommandCopy{\plannermonths}{\otplannermonths}}{}
+\@ifundefined{timetable}{%
+  \newenvironment{timetable}[1][8]
+    {\def\otplanner@start{#1}\otplanner@open}
+    {\end{tikzpicture}\end{center}}}{}
+
+\endinput

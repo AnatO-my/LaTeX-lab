@@ -1,0 +1,118 @@
+% ============================================================
+% OT Cheat Sheet Package
+% otcheatsheet.sty
+% Version: 0.1
+% Purpose: Compact revision sheets: a title strip, coloured topic
+%          cards and a multi-column body
+% ============================================================
+%
+% Page size and orientation stay with the document: load geometry (for
+% example with `landscape, margin=8mm') before this package or before
+% otcore. Loading the package changes nothing; \otcheatsheetcompact applies
+% the tight spacing a dense sheet needs, and only when called.
+% If otdeco is loaded, the title strip gets a piece of washi tape.
+%
+% Options (l3keys family {otcheatsheet}; also \otcheatsheetsetup):
+%   columns = <n>    columns in the otcheatsheet environment (default 3)
+%
+% Public interface (aliases in brackets, defined only when free):
+%   \otcheatsheettitle{<title>}{<subtitle>}      [\cheatsheettitle]
+%   otcheatsheet environment                     multi-column body
+%   otcard environment [<colour>]{<title>}       [card] colours cycle
+%                                                through the OT palette
+%   \otcheatsheetcompact                         tight lists and displays
+%
+% Third-party dependencies: tcolorbox (skins, breakable), multicol,
+% enumitem, tikz.
+% ============================================================
+
+\NeedsTeXFormat{LaTeX2e}[2022-06-01]
+\ProvidesPackage{otcheatsheet}[2026/12/18 v0.1 OT Cheat Sheets]
+
+\RequirePackage{otcolors}
+\RequirePackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\RequirePackage{multicol}
+\RequirePackage{enumitem}
+\RequirePackage{tikz}
+
+% -----------------------------
+% Options
+% -----------------------------
+\ExplSyntaxOn
+\int_new:N \l__otcheatsheet_columns_int
+\keys_define:nn { otcheatsheet }
+  {
+    columns .int_set:N = \l__otcheatsheet_columns_int ,
+    columns .initial:n = 3 ,
+  }
+\ProcessKeyOptions
+\keys_define:nn { otcheatsheet/setup }
+  { columns .int_set:N = \l__otcheatsheet_columns_int }
+\NewDocumentCommand \otcheatsheetsetup { m }
+  { \keys_set:nn { otcheatsheet/setup } {#1} }
+\NewDocumentEnvironment { otcheatsheet } { }
+  { \begin{multicols}{ \int_use:N \l__otcheatsheet_columns_int } }
+  { \end{multicols} }
+\ExplSyntaxOff
+
+% -----------------------------
+% Title strip
+% -----------------------------
+% otdeco is detected at \begin{document}, so it may be loaded after this package.
+\newif\ifotcheatsheet@deco
+\AtBeginDocument{\@ifpackageloaded{otdeco}{\otcheatsheet@decotrue}{}}
+\newcommand\otcheatsheettitle[2]{%
+  \noindent\begin{tikzpicture}
+    \node[fill=OTLight, draw=OTBlue!40, rounded corners=1.5mm, inner sep=2.5mm,
+          minimum width=\linewidth, text width=\dimexpr\linewidth-5mm\relax,
+          align=left] (otcheatsheet title)
+      {{\Large\sffamily\bfseries\color{OTDark}#1}\hfill
+       {\small\color{OTMuted}#2}};
+    \ifotcheatsheet@deco
+      \otwashi[length=2.6cm, width=6mm, angle=-4]{(otcheatsheet title.north west)}%
+    \fi
+  \end{tikzpicture}\par\smallskip}
+
+% -----------------------------
+% Topic cards
+% -----------------------------
+\newcounter{otcheatsheet@card}
+\newcommand\otcheatsheet@colour{OTBlue}
+\newcommand\otcheatsheet@nextcolour{%
+  \stepcounter{otcheatsheet@card}%
+  \ifcase\numexpr\value{otcheatsheet@card}-6*((\value{otcheatsheet@card}-1)/6)\relax
+  \or\def\otcheatsheet@colour{OTBlue}\or\def\otcheatsheet@colour{OTTeal}%
+  \or\def\otcheatsheet@colour{OTPurple}\or\def\otcheatsheet@colour{OTGreen}%
+  \or\def\otcheatsheet@colour{OTOrange}\or\def\otcheatsheet@colour{OTRed}\fi}
+
+\newenvironment{otcard}[2][]
+  {\if\relax\detokenize{#1}\relax\otcheatsheet@nextcolour
+   \else\def\otcheatsheet@colour{#1}\fi
+   \begin{tcolorbox}[enhanced, breakable, colback=white,
+     colframe=\otcheatsheet@colour!75, colbacktitle=\otcheatsheet@colour!85,
+     coltitle=white, fonttitle=\bfseries\small, title={#2}, boxrule=.5pt,
+     arc=1.2mm, left=1.5mm, right=1.5mm, top=1mm, bottom=1mm,
+     before skip=1.5mm, after skip=1.5mm]}
+  {\end{tcolorbox}}
+
+% -----------------------------
+% Dense spacing (call it; nothing changes otherwise)
+% -----------------------------
+\newcommand\otcheatsheetcompact{%
+  \setlength{\columnsep}{4mm}%
+  \setlist{nosep, leftmargin=*}%
+  \setlength{\parindent}{0pt}%
+  \AtBeginDocument{%
+    \setlength{\abovedisplayskip}{2pt}\setlength{\belowdisplayskip}{2pt}%
+    \setlength{\abovedisplayshortskip}{1pt}%
+    \setlength{\belowdisplayshortskip}{1pt}}}
+
+% -----------------------------
+% Aliases
+% -----------------------------
+\@ifundefined{cheatsheettitle}{\NewCommandCopy{\cheatsheettitle}{\otcheatsheettitle}}{}
+\@ifundefined{card}{%
+  \newenvironment{card}[2][]{\begin{otcard}[#1]{#2}}{\end{otcard}}}{}
+
+\endinput

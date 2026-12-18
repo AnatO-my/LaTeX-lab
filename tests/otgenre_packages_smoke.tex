@@ -1,0 +1,35 @@
+% Smoke test for the genre packages added with texnew: otcheatsheet, otcornell,
+% otjournal, otplanner, otcv, otreportpages, otsiwes, otchem.
+\documentclass{article}
+\usepackage[a4paper, left=62mm, right=15mm, marginparwidth=44mm, marginparsep=6mm]{geometry}
+\usepackage{otcore}
+\usepackage{otcheatsheet,otcornell,otjournal,otplanner,otcv,otreportpages,otsiwes}
+\usepackage[mo]{otchem}
+\reversemarginpar
+\otcornellrule
+\otdeadline{2027-01-15}{Lab report due}
+\otsiwessetup{student=Author Name, company=Example Ltd, period={January to June 2027}}
+\typeout{OTGENRE-SMOKE:PACKAGES}
+\begin{document}
+\otcheatsheettitle{Formula sheet}{PHY 104}
+\begin{otcheatsheet}
+\begin{otcard}{Kinematics} $v=u+at$ \end{otcard}
+\begin{otcard}[OTRed]{Energy} $E=mc^2$ \end{otcard}
+\end{otcheatsheet}
+\otlecture{Waves}{12 Jan}\otcue{What is a wave?} Notes.
+\begin{otlecturesummary} Summary. \end{otlecturesummary}
+\otentry[optics,lab]{18 December 2026}{Calibration}
+\otcvheader{Author Name}{Student}\otcvcontact{envelope}{a@b.ng}\otcvcontact{phone}{}
+\otcventry{2024--}{BSc}{University}{Details}\otcvskills{Tools}{\LaTeX}
+\begin{otcertification}This work was carried out by the author.\par
+\otsignature{Supervisor Name}{Supervisor}\otsignature{Head Name}{Head of Department}
+\end{otcertification}
+\otdedication{To my family.}
+\otsiwesdetails
+\begin{otlogbook}\otlogbookweek{1}{6--10 Jan}{Induction}\end{otlogbook}
+\ce{2H2 + O2 -> 2H2O}\quad\chemfig{H-O-H}
+\begin{otreaction}\ce{A <=> B}\end{otreaction}
+\otplannertitle{Semester}{2026/27}
+\begin{ottimetable}[8][12]\otclassslot{Mon}{8}{10}{PHY 104}{LT1}\end{ottimetable}
+\otplannermonths{2027-01}{1}
+\end{document}

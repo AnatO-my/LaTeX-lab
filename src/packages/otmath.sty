@@ -4,7 +4,7 @@
 % ============================================================
 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{otmath}[2026/11/12 v0.2 OT mathematics macros]
+\ProvidesPackage{otmath}[2026/12/18 v0.3 OT mathematics macros]
 
 \RequirePackage{amsmath}
 \RequirePackage{amssymb}
@@ -21,6 +21,27 @@
 \DeclareBoolOption[true]{boxes}
 \DeclareComplementaryOption{noboxes}{boxes}
 \ProcessKeyvalOptions*
+
+% Opt-in extras (v0.3), requested in the preamble with \otmathsetup{...}:
+%   diagrams    tikz-cd (commutative diagrams) and TikZ's knots library
+%   euclide     tkz-euclide (Euclidean geometry constructions)
+%   nicematrix  nicematrix (annotated matrices)
+\ExplSyntaxOn
+\keys_define:nn { otmath/setup }
+  {
+    diagrams .code:n =
+      {
+        \RequirePackage { tikz-cd }
+        \IfFileExists { tikzlibraryknots.code.tex }
+          { \usetikzlibrary { knots } }
+          { \PackageInfo { otmath } { TikZ~knots~library~not~found;~skipped } }
+      } ,
+    euclide    .code:n = { \RequirePackage { tkz-euclide } } ,
+    nicematrix .code:n = { \RequirePackage { nicematrix } } ,
+  }
+\NewDocumentCommand \otmathsetup { m } { \keys_set:nn { otmath/setup } {#1} }
+\ExplSyntaxOff
+\@onlypreamble\otmathsetup
 
 % -----------------------------
 % Theorem environments

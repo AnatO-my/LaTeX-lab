@@ -4,12 +4,54 @@
 % ============================================================
 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{otphysics}[2026/11/12 v0.2 OT physics macros]
+\ProvidesPackage{otphysics}[2026/12/18 v0.3 OT physics macros]
 
 \RequirePackage{amsmath}
 \RequirePackage{amssymb}
 \RequirePackage{bm}
 \RequirePackage{siunitx}
+
+% -----------------------------
+% Opt-in extras (v0.3)
+% -----------------------------
+% Nothing below changes a document unless it asks. Request an extra as a
+% package option, \usepackage[feynman]{otphysics}, or, when a class has
+% already loaded otphysics, with \otphysicssetup{feynman} in the preamble.
+%   feynman   tikz-feynman, for Feynman diagrams (give vertex positions by
+%             hand under pdfLaTeX; automatic layout needs LuaLaTeX)
+\ExplSyntaxOn
+\bool_new:N \l__otphysics_feynman_bool
+\keys_define:nn { otphysics }
+  {
+    feynman .bool_set:N = \l__otphysics_feynman_bool ,
+    feynman .default:n  = true ,
+    feynman .initial:n  = false ,
+  }
+\ProcessKeyOptions
+\cs_new_protected:Npn \__otphysics_load_feynman:
+  {
+    \IfFileExists { tikz-feynman.sty }
+      { \RequirePackage [ compat = 1.1.0 ] { tikz-feynman } }
+      {
+        \PackageWarning { otphysics }
+          { tikz-feynman~not~found;~Feynman~diagrams~are~unavailable }
+      }
+  }
+\keys_define:nn { otphysics/setup }
+  { feynman .code:n = { \__otphysics_load_feynman: } }
+\NewDocumentCommand \otphysicssetup { m } { \keys_set:nn { otphysics/setup } {#1} }
+\bool_if:NT \l__otphysics_feynman_bool { \__otphysics_load_feynman: }
+\ExplSyntaxOff
+\@onlypreamble\otphysicssetup
+
+% -----------------------------
+% Laboratory helpers (v0.3)
+% -----------------------------
+% \otpercenterror{<measured>}{<accepted>}: |measured - accepted| / |accepted|
+% as a percentage to two decimal places, e.g. \otpercenterror{9.69}{9.81}.
+\newcommand{\otpercenterror}[2]{%
+  \num[round-mode=places, round-precision=2]%
+    {\fpeval{abs((#1) - (#2)) / abs(#2) * 100}}\,\%}
 
 % -----------------------------
 % Mechanics

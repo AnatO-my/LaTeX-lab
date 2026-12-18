@@ -6,12 +6,37 @@
 % ============================================================
 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{otcircuits}[2026/09/10 v0.1 OT Circuit Diagrams]
+\ProvidesPackage{otcircuits}[2026/12/18 v0.2 OT Circuit Diagrams]
 
 \RequirePackage{otcolors}
 \RequirePackage{circuitikz}
 \RequirePackage{tcolorbox}
 \tcbuselibrary{skins,breakable}
+
+% -----------------------------
+% Opt-in extras (v0.2)
+% -----------------------------
+% Package options, or \otcircuitssetup{...} in the preamble when a class has
+% already loaded otcircuits:
+%   timing   tikz-timing, for digital timing diagrams
+%   kmap     karnaugh-map, for Karnaugh maps
+\ExplSyntaxOn
+\keys_define:nn { otcircuits }
+  {
+    timing .code:n = { \RequirePackage { tikz-timing } } ,
+    timing .value_forbidden:n = true ,
+    kmap   .code:n = { \RequirePackage { karnaugh-map } } ,
+    kmap   .value_forbidden:n = true ,
+  }
+\ProcessKeyOptions
+\keys_define:nn { otcircuits/setup }
+  {
+    timing .code:n = { \RequirePackage { tikz-timing } } ,
+    kmap   .code:n = { \RequirePackage { karnaugh-map } } ,
+  }
+\NewDocumentCommand \otcircuitssetup { m } { \keys_set:nn { otcircuits/setup } {#1} }
+\ExplSyntaxOff
+\@onlypreamble\otcircuitssetup
 
 % -----------------------------
 % CircuiTikZ Global Styling
