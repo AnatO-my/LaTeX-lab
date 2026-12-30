@@ -58,6 +58,7 @@ a `\providecommand`-style definition, whose meaning can depend on load order;
 | `src/packages/otsiwes.sty` | — | longtable, booktabs, array | — | — |
 | `src/packages/otsymbols.sty` | — | otcolors, inputenc, fontenc, glossaries-extra, longtable, glossary-longextra | — | — |
 | `src/packages/ottensors.sty` | — | amsmath, amssymb, bm | — | — |
+| `src/packages/ottextbook.sty` | — | kvoptions, etoolbox, xcolor, fancyhdr, iftex, microtype, amsmath, fontenc, mathpazo, fontspec, unicode-math, helvet, geometry, titlesec | — | — |
 | `src/packages/ottheme.sty` | — | otcolors, hyperref | — | — |
 
 ## Names defined in more than one file
@@ -75,9 +76,10 @@ a `\providecommand`-style definition, whose meaning can depend on load order;
 | `examplebox` | `src/legacy/otscience.sty`, `src/packages/otsciboxes.sty` |
 | `experimentbox` | `src/legacy/otscience.sty`, `src/packages/otsciboxes.sty` |
 | `find` | `src/legacy/otscience.sty`, `src/packages/otpractice.sty` |
+| `footrulewidth` | `src/packages/oteeereport.sty`, `src/packages/ottextbook.sty` |
 | `formulabox` | `src/legacy/otscience.sty`, `src/packages/otsciboxes.sty` |
 | `gpe` | `src/legacy/otscience.sty`, `src/packages/otphysics.sty` |
-| `headrulewidth` | `src/classes/physicsquiz.cls`, `src/classes/studentnotes.cls`, `src/packages/oteeereport.sty`, `src/packages/otlayout.sty` |
+| `headrulewidth` | `src/classes/physicsquiz.cls`, `src/classes/studentnotes.cls`, `src/packages/oteeereport.sty`, `src/packages/otlayout.sty`, `src/packages/ottextbook.sty` |
 | `intuitionbox` | `src/legacy/otscience.sty`, `src/packages/otsciboxes.sty` |
 | `ke` | `src/legacy/otscience.sty`, `src/packages/otphysics.sty` |
 | `lawbox` | `src/legacy/otscience.sty`, `src/packages/otsciboxes.sty` |
@@ -553,6 +555,16 @@ a `\providecommand`-style definition, whose meaning can depend on load order;
 * **Environments:** —
 * **Counters:** —
 * **Colours:** —
+
+### `src/packages/ottextbook.sty`
+
+* **Kind / version:** package, `2026/12/03 v1.1 Optional textbook typography for OT classes`
+* **Options:** `body`, `header`, `headerfont`, `headings`, `layout`, `mirror`, `spacing`
+* **Load-time effects:** `geometry`, `pagestyle`, `titleformat`, `setlength`, `AtBeginDocument`
+* **Commands:** `chaptermark` (undocumented) ↻renew, `footrulewidth` (undocumented) ↻renew, `headrulewidth` (undocumented) ↻renew, `OTChapterHeader` (undocumented), `OTHeaderFamily` (undocumented), `OTHeaderFont` (undocumented), `OTHeaderLeading` (undocumented), `OTHeaderSize` (undocumented), `OTHeaderTracking` (undocumented), `OTHighlight` (undocumented), `OTMarginMark` (undocumented), `OTPageNumber` (undocumented), `OTRunningHeader` (undocumented), `OTTB@check` (internal), `OTTB@headerfields` (internal), `sectionmark` (undocumented) ↻renew, `subsectionmark` (undocumented) ↻renew
+* **Environments:** —
+* **Counters:** —
+* **Colours:** `OTAnnotationTeal`, `OTHeaderGrey`, `OTHighlightTint`, `OTTextInk`
 
 ### `src/packages/ottheme.sty`
 
