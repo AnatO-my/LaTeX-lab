@@ -1,0 +1,17 @@
+% Regression fixture: coordinate figures, \cref names of otmath theorems, \div.
+\documentclass{otscience}
+\usepackage{cleveref}
+\makeatletter
+\begin{document}
+\section{Checks}
+\cylfigure
+
+\sphfigure
+
+\begin{otplainthm}\label{t}T.\end{otplainthm}
+\begin{otplainlemma}\label{l}L.\end{otplainlemma}
+\cref{t}, \Cref{l}; $6\div 2$.
+\@ifundefined{cref@otplainlemma@name}{\ClassError{fixture}{otplainlemma has no cref name}{}}{}
+\ifx\div\divisionsymbol\else\ClassError{fixture}{div is not the division sign}{}\fi
+\typeout{STYLEFIX:SCIENCE}
+\end{document}

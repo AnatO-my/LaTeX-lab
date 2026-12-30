@@ -43,6 +43,9 @@
 
 
 \RequirePackage{physics}
+% Restore the division sign, which physics turns into the divergence operator
+% (still available as \divergence).
+\let\div\divisionsymbol
 \RequirePackage{siunitx}
 
 % Restore siunitx's \qty after physics has taken it.

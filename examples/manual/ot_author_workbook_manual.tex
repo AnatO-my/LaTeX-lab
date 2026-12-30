@@ -137,7 +137,7 @@ The full old-to-new table is in \path{docs/MIGRATION_GUIDE.md}.
   \pkg{otplots.sty}       & Data and function plotting with OT color cycles and axis styling                         & pgfplots \\
   \pkg{otcode.sty}        & Code listings and algorithms with OT syntax highlighting and themed boxes                & listings \\
   \pkg{otsymbols.sty}     & Centralized symbol/acronym management with multi-column nomenclature tables              & glossaries-extra \\
-  \pkg{otprofiles.sty}    & Multi-target build system (Student, Instructor, Print, Draft) with conditional content   & kvoptions, environ \\
+  \pkg{otprofiles.sty}    & Multi-target build system (Student, Instructor, Print, Draft) with conditional content   & l3keys, environ \\
   \pkg{otbib.sty}         & Standardized research citations and bibliography management                              & biblatex, biber \\
   \pkg{otindex.sty}       & 3-column indexing for technical books and handbooks                                      & imakeidx \\
   \pkg{otforms.sty}       & Interactive fillable PDF forms for digital logs                                          & hyperref \\
@@ -405,19 +405,19 @@ Use \pkg{otbook.cls} for material that genuinely needs chapters. It is built on 
 \subsection{Feature Catalog}
 
 \begin{featuretable}
-\feature{\makeotbooktitle}{Renders the OT book title page with subtitle and edition.}{\makeotbooktitle}{src/classes/otbook.cls}{110}
-\feature{\booksubtitle{text}}{Sets the book subtitle.}{\booksubtitle{A Study in Vector Fields}}{src/classes/otbook.cls}{107}
-\feature{\bookedition{text}}{Sets the book edition.}{\bookedition{First Edition}}{src/classes/otbook.cls}{108}
-\feature{\makeotbookdedication{text}}{Creates an unnumbered dedication page.}{\makeotbookdedication{To my mentors}}{src/classes/otbook.cls}{136}
-\feature{\otbookepigraph{quote}{author}}{Adds a chapter epigraph.}{\otbookepigraph{Begin at the beginning.}{L. Carroll}}{src/classes/otbook.cls}{145}
-\feature{chapteroverview}{Box for chapter context and destination.}{\begin{chapteroverview}...\end{chapteroverview}}{src/classes/otbook.cls}{169}
-\feature{chaptergoals}{Box owning an itemized list of goals.}{\begin{chaptergoals}\item Goal 1\end{chaptergoals}}{src/classes/otbook.cls}{165}
-\feature{reflectionbox}{Orange box for personal connection or note to self.}{\begin{reflectionbox}...\end{reflectionbox}}{src/classes/otbook.cls}{162}
-\feature{designrule}{Purple box for engineering or design principles.}{\begin{designrule}...\end{designrule}}{src/classes/otbook.cls}{184}
-\feature{\otremark{text}}{Blue informative margin note.}{\otremark{Check consistency}}{src/classes/otbook.cls}{206}
-\feature{\otcaveat{text}}{Orange warning or personal connection margin note.}{\otcaveat{Check constraints}}{src/classes/otbook.cls}{207}
-\feature{\otsideinfo{text}}{Dark reference or symbol explanation margin note.}{\otsideinfo{$\nabla$: Del operator}}{src/classes/otbook.cls}{208}
-\feature{\otpracticehint{text}}{Teal practice or recall cue margin note.}{\otpracticehint{Use Green's Theorem}}{src/classes/otbook.cls}{209}
+\feature{\makeotbooktitle}{Renders the OT book title page with subtitle and edition.}{\makeotbooktitle}{src/classes/otbook.cls}{113}
+\feature{\booksubtitle{text}}{Sets the book subtitle.}{\booksubtitle{A Study in Vector Fields}}{src/classes/otbook.cls}{110}
+\feature{\bookedition{text}}{Sets the book edition.}{\bookedition{First Edition}}{src/classes/otbook.cls}{111}
+\feature{\makeotbookdedication{text}}{Creates an unnumbered dedication page.}{\makeotbookdedication{To my mentors}}{src/classes/otbook.cls}{139}
+\feature{\otbookepigraph{quote}{author}}{Adds a chapter epigraph.}{\otbookepigraph{Begin at the beginning.}{L. Carroll}}{src/classes/otbook.cls}{148}
+\feature{chapteroverview}{Box for chapter context and destination.}{\begin{chapteroverview}...\end{chapteroverview}}{src/classes/otbook.cls}{172}
+\feature{chaptergoals}{Box owning an itemized list of goals.}{\begin{chaptergoals}\item Goal 1\end{chaptergoals}}{src/classes/otbook.cls}{168}
+\feature{reflectionbox}{Orange box for personal connection or note to self.}{\begin{reflectionbox}...\end{reflectionbox}}{src/classes/otbook.cls}{165}
+\feature{designrule}{Purple box for engineering or design principles.}{\begin{designrule}...\end{designrule}}{src/classes/otbook.cls}{187}
+\feature{\otremark{text}}{Blue informative margin note.}{\otremark{Check consistency}}{src/classes/otbook.cls}{213}
+\feature{\otcaveat{text}}{Orange warning or personal connection margin note.}{\otcaveat{Check constraints}}{src/classes/otbook.cls}{214}
+\feature{\otsideinfo{text}}{Dark reference or symbol explanation margin note.}{\otsideinfo{$\nabla$: Del operator}}{src/classes/otbook.cls}{215}
+\feature{\otpracticehint{text}}{Teal practice or recall cue margin note.}{\otpracticehint{Use Green's Theorem}}{src/classes/otbook.cls}{216}
 \end{featuretable}
 
 \section{studentnotes.cls}
@@ -427,49 +427,49 @@ Use \pkg{otbook.cls} for material that genuinely needs chapters. It is built on 
 Use \pkg{studentnotes.cls} for hand-study notes with compact page furniture, optional dotted paper backgrounds, note boxes, theorem/named-formula support, margin notes, and worked-step arrows.
 
 \begin{featuretable}
-  \feature{\setnotetitle{text}}{Sets note title shown in title block and header.}{\setnotetitle{Optics}}{src/classes/studentnotes.cls}{65}
-  \feature{\setnotecourse{text}}{Sets course name.}{\setnotecourse{PHY 204}}{src/classes/studentnotes.cls}{66}
-  \feature{\setnoteauthor{text}}{Sets author name.}{\setnoteauthor{Student}}{src/classes/studentnotes.cls}{67}
-  \feature{\setnotedate{text}}{Sets displayed date.}{\setnotedate{\today}}{src/classes/studentnotes.cls}{68}
-  \feature{\makenotetitle}{Prints configured title block.}{\makenotetitle}{src/classes/studentnotes.cls}{73}
-  \feature{\setdotgridbackgroundimage{path}}{Uses a page-sized image/PDF dot-grid background, falling back to TikZ if missing.}{\setdotgridbackgroundimage{grid.pdf}}{src/classes/studentnotes.cls}{104}
-  \feature{\dotgridbackground}{Enables the dot-grid background once.}{\dotgridbackground}{src/classes/studentnotes.cls}{127}
-  \feature{\usedotgrid}{Author alias for \code{\dotgridbackground}.}{\usedotgrid}{src/classes/studentnotes.cls}{146}
-  \feature{quicknote}{Yellow tcolorbox for quick notes.}{\begin{quicknote}...\end{quicknote}}{src/classes/studentnotes.cls}{152}
-  \feature{personalnote}{Blue tcolorbox for personal notes.}{\begin{personalnote}...\end{personalnote}}{src/classes/studentnotes.cls}{161}
-  \feature{importantnote}{Green tcolorbox for important notes.}{\begin{importantnote}...\end{importantnote}}{src/classes/studentnotes.cls}{170}
-  \feature{theorem}{Section-numbered theorem environment.}{\begin{theorem}...\end{theorem}}{src/classes/studentnotes.cls}{182}
-  \feature{definition}{Section-numbered definition environment.}{\begin{definition}...\end{definition}}{src/classes/studentnotes.cls}{183}
-  \feature{example}{Section-numbered example environment.}{\begin{example}...\end{example}}{src/classes/studentnotes.cls}{184}
-  \feature{\formularef{label}}{Prints formula references as visible F-tags.}{Formula \formularef{eq:one}}{src/classes/studentnotes.cls}{193}
-  \feature{namedformula}{Unnumbered equation with visible \code{F<section>.<number>} tag and nameref metadata.}{\begin{namedformula}{Energy}...\end{namedformula}}{src/classes/studentnotes.cls}{195}
-  \feature{\notebox{color}{content}}{Generic margin note; semantic wrappers are preferred.}{\notebox{NoteBlue}{Check this}}{src/classes/studentnotes.cls}{214}
-  \feature{\refnote{text}}{Margin note labelled Ref.}{\refnote{See table}}{src/classes/studentnotes.cls}{223}
-  \feature{\theoremnote{text}}{Margin note labelled Thm.}{\theoremnote{Use theorem 1}}{src/classes/studentnotes.cls}{227}
-  \feature{\formulanote{text}}{Margin note labelled Formula.}{\formulanote{Remember units}}{src/classes/studentnotes.cls}{231}
-  \feature{\remembernote{text}}{Margin note labelled Remember.}{\remembernote{Common trap}}{src/classes/studentnotes.cls}{235}
-  \feature{\arrowcomment{text}}{Small WithArrows annotation.}{\arrowcomment{combine terms}}{src/classes/studentnotes.cls}{260}
-  \feature{\stepnote{text}}{Small WithArrows annotation, currently same as \code{\arrowcomment}.}{\stepnote{next}}{src/classes/studentnotes.cls}{264}
-  \feature{\steparrow{text}}{WithArrows annotation prefixed Step.}{\steparrow{differentiate}}{src/classes/studentnotes.cls}{268}
-  \feature{\reasonarrow{text}}{WithArrows annotation prefixed Reason.}{\reasonarrow{constant mass}}{src/classes/studentnotes.cls}{272}
-  \feature{\subarrow{text}}{WithArrows annotation prefixed Substitute.}{\subarrow{insert values}}{src/classes/studentnotes.cls}{276}
-  \feature{\colvec{a}{b}}{Two-row column vector helper.}{\colvec{x}{y}}{src/classes/studentnotes.cls}{283}
+  \feature{\setnotetitle{text}}{Sets note title shown in title block and header.}{\setnotetitle{Optics}}{src/classes/studentnotes.cls}{66}
+  \feature{\setnotecourse{text}}{Sets course name.}{\setnotecourse{PHY 204}}{src/classes/studentnotes.cls}{67}
+  \feature{\setnoteauthor{text}}{Sets author name.}{\setnoteauthor{Student}}{src/classes/studentnotes.cls}{68}
+  \feature{\setnotedate{text}}{Sets displayed date.}{\setnotedate{\today}}{src/classes/studentnotes.cls}{69}
+  \feature{\makenotetitle}{Prints configured title block.}{\makenotetitle}{src/classes/studentnotes.cls}{74}
+  \feature{\setdotgridbackgroundimage{path}}{Uses a page-sized image/PDF dot-grid background, falling back to TikZ if missing.}{\setdotgridbackgroundimage{grid.pdf}}{src/classes/studentnotes.cls}{105}
+  \feature{\dotgridbackground}{Enables the dot-grid background once.}{\dotgridbackground}{src/classes/studentnotes.cls}{128}
+  \feature{\usedotgrid}{Author alias for \code{\dotgridbackground}.}{\usedotgrid}{src/classes/studentnotes.cls}{147}
+  \feature{quicknote}{Yellow tcolorbox for quick notes.}{\begin{quicknote}...\end{quicknote}}{src/classes/studentnotes.cls}{175}
+  \feature{personalnote}{Blue tcolorbox for personal notes.}{\begin{personalnote}...\end{personalnote}}{src/classes/studentnotes.cls}{185}
+  \feature{importantnote}{Green tcolorbox for important notes.}{\begin{importantnote}...\end{importantnote}}{src/classes/studentnotes.cls}{195}
+  \feature{theorem}{Section-numbered theorem environment.}{\begin{theorem}...\end{theorem}}{src/classes/studentnotes.cls}{208}
+  \feature{definition}{Section-numbered definition environment.}{\begin{definition}...\end{definition}}{src/classes/studentnotes.cls}{209}
+  \feature{example}{Section-numbered example environment.}{\begin{example}...\end{example}}{src/classes/studentnotes.cls}{210}
+  \feature{\formularef{label}}{Prints formula references as visible F-tags.}{Formula \formularef{eq:one}}{src/classes/studentnotes.cls}{219}
+  \feature{namedformula}{Unnumbered equation with visible \code{F<section>.<number>} tag and nameref metadata.}{\begin{namedformula}{Energy}...\end{namedformula}}{src/classes/studentnotes.cls}{222}
+  \feature{\notebox{color}{content}}{Generic margin note; semantic wrappers are preferred.}{\notebox{NoteBlue}{Check this}}{src/classes/studentnotes.cls}{242}
+  \feature{\refnote{text}}{Margin note labelled Ref.}{\refnote{See table}}{src/classes/studentnotes.cls}{252}
+  \feature{\theoremnote{text}}{Margin note labelled Thm.}{\theoremnote{Use theorem 1}}{src/classes/studentnotes.cls}{256}
+  \feature{\formulanote{text}}{Margin note labelled Formula.}{\formulanote{Remember units}}{src/classes/studentnotes.cls}{260}
+  \feature{\remembernote{text}}{Margin note labelled Remember.}{\remembernote{Common trap}}{src/classes/studentnotes.cls}{264}
+  \feature{\arrowcomment{text}}{Small WithArrows annotation.}{\arrowcomment{combine terms}}{src/classes/studentnotes.cls}{289}
+  \feature{\stepnote{text}}{Small WithArrows annotation, currently same as \code{\arrowcomment}.}{\stepnote{next}}{src/classes/studentnotes.cls}{293}
+  \feature{\steparrow{text}}{WithArrows annotation prefixed Step.}{\steparrow{differentiate}}{src/classes/studentnotes.cls}{297}
+  \feature{\reasonarrow{text}}{WithArrows annotation prefixed Reason.}{\reasonarrow{constant mass}}{src/classes/studentnotes.cls}{301}
+  \feature{\subarrow{text}}{WithArrows annotation prefixed Substitute.}{\subarrow{insert values}}{src/classes/studentnotes.cls}{305}
+  \feature{\colvec{a}{b}}{Two-row column vector helper.}{\colvec{x}{y}}{src/classes/studentnotes.cls}{312}
 \end{featuretable}
 
 \subsection{Theme Hooks and Internal Storage}
 
 \begin{featuretable}
-  \feature{NoteBlue}{StudentNotes primary blue color.}{\color{NoteBlue}text}{src/classes/studentnotes.cls}{35}
-  \feature{SoftBlue}{StudentNotes soft blue fill color.}{\color{SoftBlue}text}{src/classes/studentnotes.cls}{36}
-  \feature{SoftYellow}{StudentNotes soft yellow fill color.}{\color{SoftYellow}text}{src/classes/studentnotes.cls}{37}
-  \feature{SoftGreen}{StudentNotes soft green fill color.}{\color{SoftGreen}text}{src/classes/studentnotes.cls}{38}
-  \feature{DotGrey}{Dot-grid color.}{\color{DotGrey}text}{src/classes/studentnotes.cls}{39}
-  \feature{\notetitle, \notecourse, \noteauthor, \notedate}{Internal/default metadata values; prefer setters.}{\setnotetitle{Title}}{src/classes/studentnotes.cls}{60}
-  \feature{\studentnotes@dotgridimage}{Internal image-path storage for dot grid.}{\setdotgridbackgroundimage{grid.pdf}}{src/classes/studentnotes.cls}{102}
-  \feature{\studentnotes@tikzdotgridbackground}{Internal TikZ fallback background.}{\usedotgrid}{src/classes/studentnotes.cls}{109}
-  \feature{\studentnotes@imagedotgridbackground}{Internal image background implementation.}{\usedotgrid}{src/classes/studentnotes.cls}{119}
-  \feature{\definitionautorefname}{Hyperref/autoref compatibility label.}{\autoref{def:one}}{src/classes/studentnotes.cls}{185}
-  \feature{\exampleautorefname}{Hyperref/autoref compatibility label.}{\autoref{ex:one}}{src/classes/studentnotes.cls}{186}
+  \feature{NoteBlue}{StudentNotes primary blue color.}{\color{NoteBlue}text}{src/classes/studentnotes.cls}{36}
+  \feature{SoftBlue}{StudentNotes soft blue fill color.}{\color{SoftBlue}text}{src/classes/studentnotes.cls}{37}
+  \feature{SoftYellow}{StudentNotes soft yellow fill color.}{\color{SoftYellow}text}{src/classes/studentnotes.cls}{38}
+  \feature{SoftGreen}{StudentNotes soft green fill color.}{\color{SoftGreen}text}{src/classes/studentnotes.cls}{39}
+  \feature{DotGrey}{Dot-grid color.}{\color{DotGrey}text}{src/classes/studentnotes.cls}{40}
+  \feature{\notetitle, \notecourse, \noteauthor, \notedate}{Internal/default metadata values; prefer setters.}{\setnotetitle{Title}}{src/classes/studentnotes.cls}{61}
+  \feature{\studentnotes@dotgridimage}{Internal image-path storage for dot grid.}{\setdotgridbackgroundimage{grid.pdf}}{src/classes/studentnotes.cls}{103}
+  \feature{\studentnotes@tikzdotgridbackground}{Internal TikZ fallback background.}{\usedotgrid}{src/classes/studentnotes.cls}{110}
+  \feature{\studentnotes@imagedotgridbackground}{Internal image background implementation.}{\usedotgrid}{src/classes/studentnotes.cls}{120}
+  \feature{\definitionautorefname}{Hyperref/autoref compatibility label.}{\autoref{def:one}}{src/classes/studentnotes.cls}{211}
+  \feature{\exampleautorefname}{Hyperref/autoref compatibility label.}{\autoref{ex:one}}{src/classes/studentnotes.cls}{212}
 \end{featuretable}
 
 \section{otscience.cls}
@@ -479,9 +479,9 @@ Use \pkg{studentnotes.cls} for hand-study notes with compact page furniture, opt
 Use \pkg{otscience.cls} for science notes and workbook modules. It supplies semantic science boxes directly and conditionally loads the companion packages when they are available. In this repository they are available under \path{src/packages}.
 
 \begin{featuretable}
-  \feature{\qty compatibility}{At document start, \code{\qty} is restored to the \pkg{siunitx}/\code{\SI} meaning after \pkg{physics} loads.}{\qty{9.81}{\metre\per\second\squared}}{src/classes/otscience.cls}{49}
-  \feature{\definitionautorefname}{Hyperref/autoref compatibility label.}{\autoref{def:one}}{src/classes/otscience.cls}{53}
-  \feature{\exampleautorefname}{Hyperref/autoref compatibility label.}{\autoref{ex:one}}{src/classes/otscience.cls}{54}
+  \feature{\qty compatibility}{At document start, \code{\qty} is restored to the \pkg{siunitx}/\code{\SI} meaning after \pkg{physics} loads.}{\qty{9.81}{\metre\per\second\squared}}{src/classes/otscience.cls}{52}
+  \feature{\definitionautorefname}{Hyperref/autoref compatibility label.}{\autoref{def:one}}{src/classes/otscience.cls}{56}
+  \feature{\exampleautorefname}{Hyperref/autoref compatibility label.}{\autoref{ex:one}}{src/classes/otscience.cls}{57}
   \feature{definitionbox}{Breakable semantic definition box.}{\begin{definitionbox}...\end{definitionbox}}{src/packages/otsciboxes.sty}{25}
   \feature{definitionboxnosplit}{Non-splitting definition box.}{\begin{definitionboxnosplit}...\end{definitionboxnosplit}}{src/packages/otsciboxes.sty}{28}
   \feature{theorembox}{Breakable theorem box.}{\begin{theorembox}...\end{theorembox}}{src/packages/otsciboxes.sty}{31}
@@ -616,25 +616,25 @@ Use \pkg{otengineering.cls} for engineering notebooks and R\&D logs. It has a fi
   \feature{\conj{x}}{Formats complex conjugate.}{\conj{z}}{src/packages/otmath.sty}{76}
   \feature{\realpart}{Real-part operator.}{\realpart z}{src/packages/otmath.sty}{77}
   \feature{\imagpart}{Imaginary-part operator.}{\imagpart z}{src/packages/otmath.sty}{78}
-  \feature{\evalat{expr}{point}}{Evaluation bar.}{\evalat{f}{0}}{src/packages/otmath.sty}{83}
-  \feature{\limto{x}{a}}{Limit shorthand.}{\limto{x}{0} f(x)}{src/packages/otmath.sty}{84}
-  \feature{\series{i}{1}{n}}{Summation shorthand.}{\series{i}{1}{n} i}{src/packages/otmath.sty}{85}
-  \feature{\intab{a}{b}{f}{x}}{Definite integral shorthand.}{\intab{0}{1}{x^2}{x}}{src/packages/otmath.sty}{86}
-  \feature{\partialop{i}}{Partial derivative index.}{\partialop{i}}{src/packages/otmath.sty}{87}
-  \feature{\gradf{f}}{Gradient expression.}{\gradf{\phi}}{src/packages/otmath.sty}{92}
-  \feature{\divv{A}}{Divergence expression.}{\divv{\mathbf A}}{src/packages/otmath.sty}{93}
-  \feature{\curlv{A}}{Curl expression.}{\curlv{\mathbf A}}{src/packages/otmath.sty}{94}
-  \feature{\lapf{f}}{Laplacian expression.}{\lapf{\phi}}{src/packages/otmath.sty}{95}
-  \feature{\dirder{v}{f}}{Directional derivative notation.}{\dirder{\mathbf v}{f}}{src/packages/otmath.sty}{97}
-  \feature{\hessian{f}}{Hessian/Laplacian-style second derivative notation.}{\hessian{f}}{src/packages/otmath.sty}{98}
-  \feature{\dotp{a}{b}}{Dot product.}{\dotp{\mathbf a}{\mathbf b}}{src/packages/otmath.sty}{103}
-  \feature{\crossp{a}{b}}{Cross product.}{\crossp{\mathbf a}{\mathbf b}}{src/packages/otmath.sty}{104}
-  \feature{\outerp{a}{b}}{Tensor/outer product.}{\outerp{\mathbf a}{\mathbf b}}{src/packages/otmath.sty}{105}
-  \feature{\doublecontract}{Double-contraction colon operator.}{A\doublecontract B}{src/packages/otmath.sty}{106}
-  \feature{\innerp{a}{b}}{Angle-bracket inner product.}{\innerp{u}{v}}{src/packages/otmath.sty}{107}
-  \feature{\curlgradzero{f}}{Common vector identity display helper.}{\curlgradzero{\phi}}{src/packages/otmath.sty}{112}
-  \feature{\divcurlzero{A}}{Common vector identity display helper.}{\divcurlzero{\mathbf A}}{src/packages/otmath.sty}{113}
-  \feature{\curlcurlid{A}}{Curl-curl identity helper.}{\curlcurlid{\mathbf A}}{src/packages/otmath.sty}{114}
+  \feature{\evalat{expr}{point}}{Evaluation bar.}{\evalat{f}{0}}{src/packages/otmath.sty}{100}
+  \feature{\limto{x}{a}}{Limit shorthand.}{\limto{x}{0} f(x)}{src/packages/otmath.sty}{101}
+  \feature{\series{i}{1}{n}}{Summation shorthand.}{\series{i}{1}{n} i}{src/packages/otmath.sty}{102}
+  \feature{\intab{a}{b}{f}{x}}{Definite integral shorthand.}{\intab{0}{1}{x^2}{x}}{src/packages/otmath.sty}{103}
+  \feature{\partialop{i}}{Partial derivative index.}{\partialop{i}}{src/packages/otmath.sty}{104}
+  \feature{\gradf{f}}{Gradient expression.}{\gradf{\phi}}{src/packages/otmath.sty}{109}
+  \feature{\divv{A}}{Divergence expression.}{\divv{\mathbf A}}{src/packages/otmath.sty}{110}
+  \feature{\curlv{A}}{Curl expression.}{\curlv{\mathbf A}}{src/packages/otmath.sty}{111}
+  \feature{\lapf{f}}{Laplacian expression.}{\lapf{\phi}}{src/packages/otmath.sty}{112}
+  \feature{\dirder{v}{f}}{Directional derivative notation.}{\dirder{\mathbf v}{f}}{src/packages/otmath.sty}{114}
+  \feature{\hessian{f}}{Hessian/Laplacian-style second derivative notation.}{\hessian{f}}{src/packages/otmath.sty}{115}
+  \feature{\dotp{a}{b}}{Dot product.}{\dotp{\mathbf a}{\mathbf b}}{src/packages/otmath.sty}{120}
+  \feature{\crossp{a}{b}}{Cross product.}{\crossp{\mathbf a}{\mathbf b}}{src/packages/otmath.sty}{121}
+  \feature{\outerp{a}{b}}{Tensor/outer product.}{\outerp{\mathbf a}{\mathbf b}}{src/packages/otmath.sty}{122}
+  \feature{\doublecontract}{Double-contraction colon operator.}{A\doublecontract B}{src/packages/otmath.sty}{123}
+  \feature{\innerp{a}{b}}{Angle-bracket inner product.}{\innerp{u}{v}}{src/packages/otmath.sty}{124}
+  \feature{\curlgradzero{f}}{Common vector identity display helper.}{\curlgradzero{\phi}}{src/packages/otmath.sty}{129}
+  \feature{\divcurlzero{A}}{Common vector identity display helper.}{\divcurlzero{\mathbf A}}{src/packages/otmath.sty}{130}
+  \feature{\curlcurlid{A}}{Curl-curl identity helper.}{\curlcurlid{\mathbf A}}{src/packages/otmath.sty}{131}
 \end{featuretable}
 
 \subsection{otnotation.sty}
@@ -864,9 +864,9 @@ Use \pkg{otengineering.cls} for engineering notebooks and R\&D logs. It has a fi
 \subsection{otprofiles.sty}
 
 \begin{featuretable}
-\feature{mode=val}{Sets the target audience mode: \code{full}, \code{student}, \code{instructor}, \code{draft}.}{[mode=student]}{src/packages/otprofiles.sty}{38}
-\feature{print=true}{Enables grayscale palette and black links for physical printing.}{[print=true]}{src/packages/otprofiles.sty}{39}
-\feature{watermark=true}{Adds a "DRAFT" watermark to the background of every page.}{[watermark=true]}{src/packages/otprofiles.sty}{40}
+\feature{mode=val}{Sets the target audience mode: \code{full}, \code{student}, \code{instructor}, \code{draft}.}{[mode=student]}{src/packages/otprofiles.sty}{55}
+\feature{print=true}{Enables grayscale palette and black links for physical printing.}{[print=true]}{src/packages/otprofiles.sty}{56}
+\feature{watermark=true}{Adds a "DRAFT" watermark to the background of every page.}{[watermark=true]}{src/packages/otprofiles.sty}{60}
 \feature{\otifmode{modes}{text}}{Renders text only if current mode is in the comma-separated list.}{\otifmode{draft}{Internal}}{src/packages/otprofiles.sty}{76}
 \feature{\otifprint{T}{F}}{Renders first part if \code{print=true}, otherwise second part.}{\otifprint{B\&W}{Color}}{src/packages/otprofiles.sty}{86}
 \feature{\othideenvironment{env}}{Strips an environment's content from the output; useful for modes.}{\othideenvironment{solution}}{src/packages/otprofiles.sty}{95}
@@ -875,8 +875,8 @@ Use \pkg{otengineering.cls} for engineering notebooks and R\&D logs. It has a fi
 \subsection{otbib.sty}
 
 \begin{featuretable}
-\feature{\otbibliography{file}}{Sets the BibLaTeX resource file.}{\otbibliography{refs.bib}}{src/packages/otbib.sty}{43}
-\feature{\printotbibliography[title]}{Prints the bibliography.}{\printotbibliography}{src/packages/otbib.sty}{48}
+\feature{\otbibliography{file}}{Sets the BibLaTeX resource file.}{\otbibliography{refs.bib}}{src/packages/otbib.sty}{52}
+\feature{\printotbibliography[title]}{Prints the bibliography.}{\printotbibliography}{src/packages/otbib.sty}{57}
 \end{featuretable}
 
 \subsection{otindex.sty}

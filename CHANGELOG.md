@@ -1,5 +1,34 @@
 # Changelog
 
+## Unreleased - Style fixes
+
+Branch `feature/texnew-merge`. Change level: **patch**.
+
+### Fixed
+
+* `otfigures`: `\cylfigure` and `\sphfigure` compile again, and the polar angle
+  of `\sphfigure` is drawn between the z axis and r.
+* `otbook`, `studentnotes`: margin notes work inside boxes (previously
+  "Float(s) lost").
+* `studentnotes`: `\nameref` gives the title of a `namedformula`, not the
+  section title.
+* `studentnotes`: a `quicknote`, `personalnote` or `importantnote` taller than
+  a page breaks across pages. Shorter notes still move whole.
+* `otmath`, `otbook`: `\cref` knows the names of the `otplain...` theorems and
+  of `designrule` (previously "??").
+* `otscience`, `otbook`: `\div` is the division sign again. The divergence
+  operator of `physics` is `\divergence`.
+* `otprofiles`: options are `l3keys` options, so
+  `\usepackage[mode=student]{otprofiles}` works under `otbook`, which loads the
+  package itself.
+* `otbib`: loads after the `eee-report` profile and keeps its IEEE style.
+
+### Tests
+
+* Four `ot_style_fixes_*` fixtures in the `ot-contracts` suite.
+* Log checks rejoin lines that TeX broke at 79 characters, so results no
+  longer depend on the length of the checkout path.
+
 ## Unreleased - texnew merge
 
 Branch `feature/texnew-merge`. Change level: **minor** (new packages, new

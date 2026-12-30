@@ -1,0 +1,19 @@
+% Regression fixture: otbook option passing, margin notes in boxes, \cref names, \div.
+\documentclass{otbook}
+\usepackage[mode=student]{otprofiles}
+\makeatletter
+\begin{document}
+\frontmatter\mainmatter
+\chapter{Fixes}
+\section{Checks}
+\begin{definitionbox}
+Boxed text.\otremark{margin note in a box}
+\end{definitionbox}
+\begin{designrule}\label{r}Rule.\end{designrule}
+\cref{r} and \Cref{r}; $6\div 2$.
+\begin{workedsolution}{1}{B}HIDDEN\end{workedsolution}
+\@ifundefined{cref@otdesignrule@name}{\ClassError{fixture}{otdesignrule has no cref name}{}}{}
+\ifx\div\divisionsymbol\else\ClassError{fixture}{div is not the division sign}{}\fi
+\ifotmode@student\else\ClassError{fixture}{otprofiles mode was not applied}{}\fi
+\typeout{STYLEFIX:BOOK}
+\end{document}

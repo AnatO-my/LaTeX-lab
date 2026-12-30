@@ -17,6 +17,7 @@
 \RequirePackage{fancyhdr}
 \RequirePackage{titlesec}
 \RequirePackage{tcolorbox}
+\tcbuselibrary{breakable}
 \RequirePackage{marginnote}
 \RequirePackage{hyperref}
 \RequirePackage{enumitem}
@@ -149,7 +150,30 @@
 % ------------------------------------------------
 % QUICK NOTE BOXES
 % ------------------------------------------------
+% A note that fits on one page is never split: it moves whole to the next
+% page. Only a note taller than the text block breaks across pages.
+\makeatletter
+\let\studentnotes@tcbinitbreakable\tcb@init@breakable
+\newcommand{\studentnotes@initnote}{%
+    \studentnotes@tcbinitbreakable
+    \let\tcb@drawcolorbox\studentnotes@drawnote
+}
+\newcommand{\studentnotes@drawnote}{%
+    \tcb@comp@h@total@standalone
+    \ifdim\tcb@h@total>\textheight
+        \expandafter\tcb@drawcolorbox@breakable
+    \else
+        \expandafter\tcb@drawcolorbox@standalone
+    \fi
+}
+\tcbset{studentnotes/break if long/.style={
+    breakable,
+    code={\let\tcb@init@breakable\studentnotes@initnote}
+}}
+\makeatother
+
 \newtcolorbox{quicknote}{
+    studentnotes/break if long,
     colback=SoftYellow,
     colframe=orange!70!black,
     title=Quick Note,
@@ -159,6 +183,7 @@
 }
 
 \newtcolorbox{personalnote}{
+    studentnotes/break if long,
     colback=SoftBlue,
     colframe=NoteBlue,
     title=Personal Note,
@@ -168,6 +193,7 @@
 }
 
 \newtcolorbox{importantnote}{
+    studentnotes/break if long,
     colback=SoftGreen,
     colframe=green!50!black,
     title=Important,
@@ -192,6 +218,7 @@
 % Print a reference exactly as the visible formula tag.
 \newcommand{\formularef}[1]{F\ref{#1}}
 
+\makeatletter % \@currentlabelname below needs @ as a letter
 \newenvironment{namedformula}[1]
 {
     \refstepcounter{formula}
@@ -204,6 +231,7 @@
 {
     \end{equation*}
 }
+\makeatother
 
 % ------------------------------------------------
 % MARGIN NOTES
@@ -212,7 +240,8 @@
 \setlength{\marginparsep}{0.3cm}
 
 \newcommand{\notebox}[2]{%
-    \marginpar{%
+    % \marginpar is a float and is lost inside a tcolorbox; use \marginnote there.
+    \ifnum\value{tcblayer}>0 \expandafter\marginnote\else\expandafter\marginpar\fi{%
         \raggedright
         \footnotesize
         \color{#1}

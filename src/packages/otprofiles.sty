@@ -5,10 +5,9 @@
 % Purpose: Unified multi-target output management (Student, Instructor, Print, Draft)
 % ============================================================
 
-\NeedsTeXFormat{LaTeX2e}
+\NeedsTeXFormat{LaTeX2e}[2022-06-01]
 \ProvidesPackage{otprofiles}[2026/09/11 v0.3 OT Build Profiles]
 
-\RequirePackage{kvoptions}
 \RequirePackage{etoolbox}
 \RequirePackage{environ}
 \RequirePackage{xcolor}
@@ -29,41 +28,42 @@
   \RequirePackage[utf8]{inputenc}
 \fi
 
-\SetupKeyvalOptions{
-  family=OTPRF,
-  prefix=OTPRF@
-}
-
-% --- Options ---
-\DeclareStringOption[full]{mode}
-\DeclareBoolOption[false]{print}
-\DeclareBoolOption[false]{watermark}
-
-\ProcessKeyvalOptions*
-
 % -----------------------------
-% Internal Flags and Public Macros
+% Internal Flags and Options
 % -----------------------------
+% The options are l3keys options, so they can be given again after the package
+% is loaded: \usepackage[mode=student]{otprofiles} works under otbook, which
+% loads otprofiles itself. Their effects are applied at \begin{document}.
 \newif\ifotmode@full
 \newif\ifotmode@student
 \newif\ifotmode@instructor
 \newif\ifotmode@draft
+\newif\ifOTPRF@print
+\newif\ifOTPRF@watermark
 
-\ifdefstring{\OTPRF@mode}{full}{\otmode@fulltrue}{}
-\ifdefstring{\OTPRF@mode}{student}{\otmode@studenttrue}{}
-\ifdefstring{\OTPRF@mode}{instructor}{\otmode@instructortrue}{}
-\ifdefstring{\OTPRF@mode}{draft}{\otmode@drafttrue}{}
+\newcommand{\OTPRF@setmode}[1]{%
+  \def\OTPRF@mode{#1}%
+  \otmode@fullfalse\otmode@studentfalse
+  \otmode@instructorfalse\otmode@draftfalse
+  \ifcsdef{otmode@#1true}{\csname otmode@#1true\endcsname}{\otmode@fulltrue}%
+}
+\OTPRF@setmode{full}
 
-% Default to full if none set
-\ifotmode@full\else
-  \ifotmode@student\else
-    \ifotmode@instructor\else
-      \ifotmode@draft\else
-        \otmode@fulltrue
-      \fi
-    \fi
-  \fi
-\fi
+\ExplSyntaxOn
+\keys_define:nn { otprofiles }
+  {
+    mode .code:n = { \OTPRF@setmode {#1} } ,
+    print .choice: ,
+    print / true  .code:n = { \OTPRF@printtrue } ,
+    print / false .code:n = { \OTPRF@printfalse } ,
+    print .default:n = true ,
+    watermark .choice: ,
+    watermark / true  .code:n = { \OTPRF@watermarktrue } ,
+    watermark / false .code:n = { \OTPRF@watermarkfalse } ,
+    watermark .default:n = true ,
+  }
+\ProcessKeyOptions [ otprofiles ]
+\ExplSyntaxOff
 
 % Expose current mode safely
 \newcommand{\otcurrentmode}{\OTPRF@mode}
@@ -103,8 +103,8 @@
 % -----------------------------
 % Print Mode Adjustments
 % -----------------------------
-\ifOTPRF@print
-  \AtBeginDocument{
+\AtBeginDocument{%
+  \ifOTPRF@print
     \definecolor{OTBlue}{gray}{0}
     \definecolor{OTPurple}{gray}{0.2}
     \definecolor{OTGreen}{gray}{0.3}
@@ -116,25 +116,29 @@
     \@ifpackageloaded{hyperref}{
       \hypersetup{colorlinks=true, linkcolor=black, citecolor=black, urlcolor=black}
     }{}
-  }
-\fi
+  \fi
+}
 
 % -----------------------------
 % Watermark Integration
 % -----------------------------
-\ifOTPRF@watermark
-  \RequirePackage{draftwatermark}
-  \SetWatermarkText{DRAFT}
-  \SetWatermarkScale{1.2}
-  \SetWatermarkColor[gray]{0.9}
-\fi
+\AtEndPreamble{%
+  \ifOTPRF@watermark
+    \RequirePackage{draftwatermark}%
+    \SetWatermarkText{DRAFT}%
+    \SetWatermarkScale{1.2}%
+    \SetWatermarkColor[gray]{0.9}%
+  \fi
+}
 
 % -----------------------------
 % Mode-Specific Defaults
 % -----------------------------
 
-\ifotmode@student
-  \othideenvironment{workedsolution}
-\fi
+\AtBeginDocument{%
+  \ifotmode@student
+    \ifcsdef{workedsolution}{\RenewEnviron{workedsolution}{}}{}%
+  \fi
+}
 
 \endinput

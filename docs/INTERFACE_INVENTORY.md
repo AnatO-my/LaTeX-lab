@@ -50,7 +50,7 @@ a `\providecommand`-style definition, whose meaning can depend on load order;
 | `src/packages/otplots.sty` | — | otcolors, pgfplots, pgfplotstable, booktabs | — | — |
 | `src/packages/otposter-theme.sty` | — | otcolors | — | — |
 | `src/packages/otpractice.sty` | — | otboxes, enumitem | — | — |
-| `src/packages/otprofiles.sty` | — | kvoptions, etoolbox, environ, xcolor, iftex, fontspec, fontenc, inputenc, draftwatermark | — | — |
+| `src/packages/otprofiles.sty` | — | etoolbox, environ, xcolor, iftex, fontspec, fontenc, inputenc, draftwatermark | — | — |
 | `src/packages/otreportpages.sty` | — | — | — | — |
 | `src/packages/otreproduce.sty` | — | otcolors, amsmath, tcolorbox | — | `#1` |
 | `src/packages/otsciboxes.sty` | — | otboxes | — | — |
@@ -112,6 +112,7 @@ a `\providecommand`-style definition, whose meaning can depend on load order;
 | `\definitionautorefname` | `src/classes/studentnotes.cls` |
 | `\exampleautorefname` | `src/classes/otscience.cls` |
 | `\exampleautorefname` | `src/classes/studentnotes.cls` |
+| `\otdesignruleautorefname` | `src/classes/otbook.cls` |
 | `\unit` | `src/classes/physicsquiz.cls` |
 
 ## Per-file inventory
@@ -121,7 +122,7 @@ a `\providecommand`-style definition, whose meaning can depend on load order;
 * **Kind / version:** class, `2026/11/11 v0.3 OT Personal Book Class`
 * **Options:** `chaptertheorems`, `minimal`
 * **Load-time effects:** `geometry`, `titleformat`, `AtBeginDocument`
-* **Commands:** `bookedition` (undocumented), `booksubtitle` (undocumented), `makeotbookdedication` (undocumented), `makeotbooktitle` (undocumented), `otbookepigraph`, `otcaveat` (undocumented), `otmarginnote` (undocumented), `otpracticehint` (undocumented), `otremark` (undocumented), `otsideinfo` (undocumented), `theotdesignrule` (undocumented) ↻renew
+* **Commands:** `bookedition` (undocumented), `booksubtitle` (undocumented), `makeotbookdedication` (undocumented), `makeotbooktitle` (undocumented), `otbookepigraph`, `otcaveat` (undocumented), `otdesignruleautorefname` (undocumented) ⚠provide, `otmarginnote` (undocumented), `otpracticehint` (undocumented), `otremark` (undocumented), `otsideinfo` (undocumented), `theotdesignrule` (undocumented) ↻renew
 * **Environments:** `chaptergoals`, `chapteroverview` (undocumented), `designrule` (undocumented), `designrulenosplit` (undocumented), `reflectionbox`
 * **Counters:** `otdesignrule`
 * **Colours:** —
@@ -161,7 +162,7 @@ a `\providecommand`-style definition, whose meaning can depend on load order;
 * **Kind / version:** class, `2026/06/06 Student Personal Notes Class`
 * **Options:** —
 * **Load-time effects:** `hypersetup`, `geometry`, `pagestyle`, `titleformat`, `setlist`, `setlength`
-* **Commands:** `arrowcomment` (undocumented), `colvec`, `definitionautorefname` (undocumented) ⚠provide, `dotgridbackground` (undocumented), `exampleautorefname` (undocumented) ⚠provide, `formulanote` (undocumented), `formularef`, `headrulewidth` (undocumented) ↻renew, `makenotetitle`, `noteauthor` (undocumented) ↻renew, `notebox` (undocumented), `notecourse` (undocumented) ↻renew, `notedate` (undocumented) ↻renew, `notetitle` (undocumented) ↻renew, `reasonarrow`, `refnote` (undocumented), `remembernote` (undocumented), `setdotgridbackgroundimage`, `setnoteauthor`, `setnotecourse`, `setnotedate`, `setnotetitle`, `steparrow`, `stepnote` (undocumented), `studentnotes@dotgridimage` (internal) ↻renew, `studentnotes@imagedotgridbackground` (internal), `studentnotes@tikzdotgridbackground` (internal), `subarrow`, `theformula` (undocumented) ↻renew, `theHformula` (undocumented) ↻renew, `theoremnote` (undocumented), `usedotgrid`
+* **Commands:** `arrowcomment` (undocumented), `colvec`, `definitionautorefname` (undocumented) ⚠provide, `dotgridbackground` (undocumented), `exampleautorefname` (undocumented) ⚠provide, `formulanote` (undocumented), `formularef`, `headrulewidth` (undocumented) ↻renew, `makenotetitle`, `noteauthor` (undocumented) ↻renew, `notebox` (undocumented), `notecourse` (undocumented) ↻renew, `notedate` (undocumented) ↻renew, `notetitle` (undocumented) ↻renew, `reasonarrow`, `refnote` (undocumented), `remembernote` (undocumented), `setdotgridbackgroundimage`, `setnoteauthor`, `setnotecourse`, `setnotedate`, `setnotetitle`, `steparrow`, `stepnote` (undocumented), `studentnotes@dotgridimage` (internal) ↻renew, `studentnotes@drawnote` (internal), `studentnotes@imagedotgridbackground` (internal), `studentnotes@initnote` (internal), `studentnotes@tikzdotgridbackground` (internal), `subarrow`, `theformula` (undocumented) ↻renew, `theHformula` (undocumented) ↻renew, `theoremnote` (undocumented), `usedotgrid`
 * **Environments:** `definition`, `example`, `importantnote` (undocumented), `namedformula`, `personalnote` (undocumented), `quicknote` (undocumented), `theorem`
 * **Counters:** `formula`
 * **Colours:** `DotGrey`, `NoteBlue`, `SoftBlue`, `SoftGreen`, `SoftYellow`
@@ -400,8 +401,8 @@ a `\providecommand`-style definition, whose meaning can depend on load order;
 
 * **Kind / version:** package, `2026/12/18 v0.3 OT mathematics macros`
 * **Options:** `boxes`, `noboxes`, `theorems`
-* **Load-time effects:** —
-* **Commands:** `adj` (undocumented), `conj` (undocumented), `crossp` (undocumented), `curlcurlid` (undocumented), `curlgradzero` (undocumented), `curlv` (undocumented), `dirder` (undocumented), `divcurlzero` (undocumented), `divv` (undocumented), `dotp` (undocumented), `doublecontract` (undocumented), `evalat` (undocumented), `gradf` (undocumented), `hessian` (undocumented), `imagpart` (undocumented), `innerp` (undocumented), `intab` (undocumented), `lapf` (undocumented), `limto` (undocumented), `otinverse` (undocumented), `otmathsetup` (undocumented), `outerp` (undocumented), `partialop` (undocumented), `realpart` (undocumented), `series` (undocumented), `transpose` (undocumented)
+* **Load-time effects:** `AtBeginDocument`
+* **Commands:** `adj` (undocumented), `conj` (undocumented), `crossp` (undocumented), `curlcurlid` (undocumented), `curlgradzero` (undocumented), `curlv` (undocumented), `dirder` (undocumented), `divcurlzero` (undocumented), `divv` (undocumented), `dotp` (undocumented), `doublecontract` (undocumented), `evalat` (undocumented), `gradf` (undocumented), `hessian` (undocumented), `imagpart` (undocumented), `innerp` (undocumented), `intab` (undocumented), `lapf` (undocumented), `limto` (undocumented), `otinverse` (undocumented), `otmath@crefname` (internal), `otmath@crefnames` (internal), `otmathsetup` (undocumented), `outerp` (undocumented), `partialop` (undocumented), `realpart` (undocumented), `series` (undocumented), `transpose` (undocumented)
 * **Environments:** `otplaincor` (undocumented), `otplaindef` (undocumented), `otplaindesignrule` (undocumented), `otplainex` (undocumented), `otplainexer` (undocumented), `otplainlemma` (undocumented), `otplainprop` (undocumented), `otplainthm` (undocumented)
 * **Counters:** —
 * **Colours:** —
@@ -479,9 +480,9 @@ a `\providecommand`-style definition, whose meaning can depend on load order;
 ### `src/packages/otprofiles.sty`
 
 * **Kind / version:** package, `2026/09/11 v0.3 OT Build Profiles`
-* **Options:** `mode`, `print`, `watermark`
+* **Options:** —
 * **Load-time effects:** `hypersetup`, `AtBeginDocument`
-* **Commands:** `ot@check@mode` (internal), `otcurrentmode` (undocumented), `othideenvironment` (undocumented), `otifmode` (undocumented), `otifprint` (undocumented)
+* **Commands:** `ot@check@mode` (internal), `otcurrentmode` (undocumented), `othideenvironment` (undocumented), `otifmode` (undocumented), `otifprint` (undocumented), `OTPRF@setmode` (internal)
 * **Environments:** —
 * **Counters:** —
 * **Colours:** `OTBlue`, `OTDark`, `OTGreen`, `OTMuted`, `OTOrange`, `OTPurple`, `OTRed`, `OTTeal`

@@ -78,6 +78,23 @@
 % (which has its own counter). The two are deliberately separate.
 \newtheorem{otplaindesignrule}[otplainthm]{Design Rule}
 
+% Names for \cref/\Cref. A name the document has already set is kept.
+\makeatletter
+\newcommand{\otmath@crefname}[5]{%
+  \@ifundefined{cref@#1@name}{\crefname{#1}{#2}{#3}\Crefname{#1}{#4}{#5}}{}}
+\newcommand{\otmath@crefnames}{%
+  \otmath@crefname{otplainthm}{theorem}{theorems}{Theorem}{Theorems}%
+  \otmath@crefname{otplainlemma}{lemma}{lemmas}{Lemma}{Lemmas}%
+  \otmath@crefname{otplainprop}{proposition}{propositions}{Proposition}{Propositions}%
+  \otmath@crefname{otplaincor}{corollary}{corollaries}{Corollary}{Corollaries}%
+  \otmath@crefname{otplaindef}{definition}{definitions}{Definition}{Definitions}%
+  \otmath@crefname{otplainex}{example}{examples}{Example}{Examples}%
+  \otmath@crefname{otplainexer}{exercise}{exercises}{Exercise}{Exercises}%
+  \otmath@crefname{otplaindesignrule}{design rule}{design rules}{Design Rule}{Design Rules}}
+\@ifpackageloaded{cleveref}{\otmath@crefnames}{%
+  \AtBeginDocument{\@ifpackageloaded{cleveref}{\otmath@crefnames}{}}}
+\makeatother
+
 % -----------------------------
 % Boxed theorem-like environments
 % -----------------------------
