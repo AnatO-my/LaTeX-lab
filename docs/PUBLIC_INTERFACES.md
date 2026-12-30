@@ -704,9 +704,9 @@ preferred author command.
 | `personalnote` | `\begin{personalnote}...\end{personalnote}` | Personal Note | soft-blue background, `NoteBlue` frame |
 | `importantnote` | `\begin{importantnote}...\end{importantnote}` | Important | soft-green background, green frame |
 
-These environments do not currently accept an optional replacement title. They are
-non-splitting boxes: a short box moves intact when insufficient page space remains.
-Their syntax, appearance, representative use, and page-boundary behaviour are
+These environments do not currently accept an optional replacement title. A box
+that fits on one page is never split: it moves intact when insufficient page space
+remains. Only a box taller than the text block breaks across pages. Their syntax, appearance, representative use, and page-boundary behaviour are
 regression-verified.
 
 ## Theorem interfaces
@@ -778,7 +778,8 @@ undefined references are regression-verified.
 | `\remembernote{<content>}` | 1 required | `Remember:` note in dark green |
 
 `\notebox` is an advanced generic interface; the semantic wrappers are preferred
-for ordinary use. These commands use LaTeX margin-paragraph placement. Long content
+for ordinary use. These commands use LaTeX margin-paragraph placement, or
+`\marginnote` inside a `tcolorbox`, where a margin paragraph would be lost. Long content
 can wrap tightly or collide with another nearby margin note, so authors should keep
 margin notes concise. Their syntax and fixed labels are source-verified, while
 `\refnote` and `\remembernote` also have representative uses.
@@ -1222,6 +1223,9 @@ automatic delimiter command should use its unambiguous `\quantity` form rather t
 assuming `\qty` retains the `physics` meaning. This resolution is a documented
 compatibility behaviour and should not be changed silently.
 
+`physics` also turns `\div` into the divergence operator. `otscience` and `otbook`
+restore `\div` as the division sign; use `\divergence` for the operator.
+
 Other commands supplied by `physics` and `siunitx` remain package-owned interfaces.
 
 ## Companion-package boundary
@@ -1366,6 +1370,14 @@ document start. Use `\quantity` for the `physics` delimiter operation. Shared
 OT box names and palette names require a collision check before adding
 another package that defines them.
 
+`\div` is the division sign and `\divergence` the operator, as in `otscience`.
+`\cref` names `designrule` "design rule". The margin-note commands (`\otremark`,
+`\otcaveat`, `\otsideinfo`, `\otpracticehint`) also work inside boxes.
+
+`otprofiles` options can be given in the document although the class has already
+loaded the package, for example `\usepackage[mode=student]{otprofiles}`. They take
+effect at `\begin{document}`.
+
 ## Verification and current limits
 
 Use `examples/otbook/starter_personal_book.tex` and
@@ -1425,6 +1437,12 @@ policy. `tests/ot_notation_neutral_loading.tex` checks that all five notation
 packages load in `article` without `otcolors`, `ottheme`, `tcolorbox` or
 `hyperref`. `tests/ot_notation_canonical_names.tex` checks the aliases and the
 deferral to `physics`.
+
+When `cleveref` is loaded, `otmath` supplies the `\cref` and `\Cref` names of its
+`otplain...` theorem environments. A name set earlier with `\crefname` is kept.
+
+`otbib` keeps the settings of a `biblatex` that is already loaded, so it can be
+added to the `eee-report` profile without replacing its IEEE style.
 
 `otmath`'s `otplaindesignrule` (unboxed, numbered with the theorem counter) and
 `otbook`'s `designrule` (boxed, own counter) are deliberately separate
@@ -1516,6 +1534,50 @@ all after `otbook`.
 `\otmathsetup` command only. Current `nicematrix` releases stop with a
 critical error on a LaTeX kernel older than 2026-06-01, so the texnew maths
 kit and the fixture do not request it.
+
+# Textbook typography: `ottextbook`
+
+`ottextbook` (v1.1) is an optional look for running headers, body text, page size
+and headings. Load it after an OT class or a standard class. By default it changes
+the running header and loads `microtype`, which can move line breaks slightly.
+
+```latex
+\documentclass{otscience}
+\usepackage[body=palatino, layout=a4, headings=classic, spacing=airy]{ottextbook}
+\begin{document}
+\OTChapterHeader{3}{Waves}
+```
+
+| Option | Values (default first) | Effect |
+| --- | --- | --- |
+| `header` | `editorial`, `serif`, `keep` | spaced sans capitals, serif small capitals, or the class's own header |
+| `headerfont` | a font name (`Identidad ExtraLight`) | LuaLaTeX and XeLaTeX only; falls back to TeX Gyre Heros with a warning |
+| `body` | `keep`, `palatino` | body and maths font; pdfLaTeX needs the `mathpazo` and `palatino` font packages |
+| `layout` | `keep`, `a4`, `reference` | page size and margins; `reference` is 174 by 264 mm |
+| `headings` | `keep`, `classic` | plain bold section headings |
+| `spacing` | `keep`, `airy` | wider line spacing, and space between paragraphs instead of an indent |
+| `mirror` | `false`, `true` | page number on the outer edge, for two-sided documents |
+
+An invalid value for `header`, `body`, `layout`, `headings` or `spacing` is an error.
+
+| Command | Contract |
+| --- | --- |
+| `\OTChapterHeader{number}{title}` | sets the running header to "Chapter number · title"; changes no counter |
+| `\OTRunningHeader{text}` | sets the running header to any text |
+| `\OTHighlight{phrase}` | tinted background for one short phrase; it does not break across lines |
+| `\OTMarginMark{symbol}` | a circled mark in the margin |
+| `\OTHeaderSize`, `\OTHeaderLeading`, `\OTHeaderTracking` | renew these to tune the header |
+
+* With `book` and `report` classes the header follows `\chapter`. In `article`-based
+  classes it stays empty until one of the two header commands is used.
+* `\OTMarginMark` uses `\marginpar`, so it does not work inside a `tcolorbox`.
+* In the `eee-report` profile of `otengineering`, `\frontmatter` and `\mainmatter`
+  select that profile's own header again.
+
+Stability: **stable author interface** for the options and commands above. The
+`\OT...` command names predate the lowercase `\ot...` rule. Tests:
+`tests/run_textbook_tests.ps1` (pdfLaTeX only; `body=palatino` is skipped when its
+fonts are not installed).
 
 # Class composition
 

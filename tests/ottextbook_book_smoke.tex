@@ -1,0 +1,24 @@
+% ottextbook in otbook: the header follows \chapter, not \section.
+\documentclass{otbook}
+\usepackage[mirror]{ottextbook}
+\makeatletter
+% glossaries-extra wraps header marks in two invisible commands; drop them here.
+\newcommand{\reportheader}[1]{{%
+  \edef\headertext{\leftmark}%
+  \let\protect\@empty\let\textperiodcentered\relax
+  \let\@glsxtrinmark\@empty\let\@glsxtrnotinmark\@empty
+  \immediate\write16{OTTEXTBOOK-#1:[\headertext]}}}
+\makeatother
+\begin{document}
+\frontmatter
+\chapter{Preface}
+Text.
+\clearpage
+\reportheader{FRONT}
+\mainmatter
+\chapter{Waves}
+\section{A section title}
+Text.
+\clearpage
+\reportheader{BOOK}
+\end{document}

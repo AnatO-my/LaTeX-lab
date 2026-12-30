@@ -1,0 +1,14 @@
+% ottextbook options after otengineering.
+\documentclass{otengineering}
+\usepackage[layout=a4,headings=classic,spacing=airy,header=serif]{ottextbook}
+\makeatletter
+\newcommand{\checklength}[2]{\ifdim#1=#2\relax\else\PackageError{fixture}{Unexpected length \string#1: \the#1}{}\fi}
+\begin{document}
+\OTChapterHeader{1}{Options}
+\section{Options}
+Text and $a+b$.
+\checklength{\parindent}{0pt}
+\checklength{\paperwidth}{210mm}
+\checklength{\oddsidemargin}{\dimexpr26mm-1in}
+\typeout{OTTEXTBOOK-OPTIONS:otengineering}
+\end{document}

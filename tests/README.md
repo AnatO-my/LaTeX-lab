@@ -32,6 +32,7 @@ py -3 -m pip install pypdf
 | `texnew` | `run_texnew_tests.ps1` | `otdeco`, the genre packages, kit options and theme presets; every `tools/texnew` template created and built; an export that builds without LaTeX-lab |
 | `engineering`, `eee-report`, `projects`, `forms` | `run_engineering_tests.ps1`, … | `otengineering` and its packages |
 | `access`, `bib-index`, `circuits`, `code`, `margin-notes`, `nomenclature`, `plots`, `profiles`, `repro`, `theorem-policy`, `standalone-figures`, `dotgrid` | `run_<feature>_tests.ps1` | One companion package or feature each |
+| `textbook` | `run_textbook_tests.ps1` | `ottextbook` in `article`, `book` and the OT classes, and its option errors |
 | `lualatex` | `run_lualatex_tests.ps1` | LuaLaTeX build path |
 | `spong-repro` | `run_spong_repro.ps1` | The Spong reconstruction example |
 | `author-kit` | `run_author_kit_tests.ps1` | Author-kit generation |
@@ -55,7 +56,7 @@ that folder is git-ignored.
 * `*.tex` here are fixtures: `physicsquiz_*` (118) for the `physicsquiz`
   steps, `ot_*`/`otscience_*`/`otbook_*`/`otemphasis_*`/`otlayout_*`/`otaccess_*`
   for the OT suites, `studentnotes_*` and `otengineering_*` for those classes, and
-  `otdeco_*`, `otgenre_*`, `ot_kit_*`, `ot_theme_*`, `otposter_*` for the texnew suite.
+  `ottextbook_*`, `otdeco_*`, `otgenre_*`, `ot_kit_*`, `ot_theme_*`, `otposter_*` for the texnew suite.
 * `check_*.py` are the Python checkers the runners call.
 * `powershell_log_helpers.ps1` is shared by several runners.
 

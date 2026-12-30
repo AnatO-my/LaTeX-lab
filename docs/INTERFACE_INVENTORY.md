@@ -562,7 +562,7 @@ a `\providecommand`-style definition, whose meaning can depend on load order;
 * **Kind / version:** package, `2026/12/03 v1.1 Optional textbook typography for OT classes`
 * **Options:** `body`, `header`, `headerfont`, `headings`, `layout`, `mirror`, `spacing`
 * **Load-time effects:** `geometry`, `pagestyle`, `titleformat`, `setlength`, `AtBeginDocument`
-* **Commands:** `chaptermark` (undocumented) ↻renew, `footrulewidth` (undocumented) ↻renew, `headrulewidth` (undocumented) ↻renew, `OTChapterHeader` (undocumented), `OTHeaderFamily` (undocumented), `OTHeaderFont` (undocumented), `OTHeaderLeading` (undocumented), `OTHeaderSize` (undocumented), `OTHeaderTracking` (undocumented), `OTHighlight` (undocumented), `OTMarginMark` (undocumented), `OTPageNumber` (undocumented), `OTRunningHeader` (undocumented), `OTTB@check` (internal), `OTTB@headerfields` (internal), `sectionmark` (undocumented) ↻renew, `subsectionmark` (undocumented) ↻renew
+* **Commands:** `chaptermark` (undocumented) ↻renew, `footrulewidth` (undocumented) ↻renew, `headrulewidth` (undocumented) ↻renew, `OTChapterHeader`, `OTHeaderFamily` (undocumented), `OTHeaderFont` (undocumented), `OTHeaderLeading` (undocumented), `OTHeaderSize` (undocumented), `OTHeaderTracking` (undocumented), `OTHighlight` (undocumented), `OTMarginMark` (undocumented), `OTPageNumber` (undocumented), `OTRunningHeader` (undocumented), `OTTB@check` (internal), `OTTB@headerfields` (internal), `sectionmark` (undocumented) ↻renew, `subsectionmark` (undocumented) ↻renew
 * **Environments:** —
 * **Counters:** —
 * **Colours:** `OTAnnotationTeal`, `OTHeaderGrey`, `OTHighlightTint`, `OTTextInk`

@@ -57,6 +57,7 @@ $suites = @(
     [pscustomobject]@{ Name = "theorem-policy";     Script = "run_theorem_policy_tests.ps1";          Args = @();                Group = "packages" }
     [pscustomobject]@{ Name = "standalone-figures"; Script = "run_standalone_figure_tests.ps1";       Args = @();                Group = "packages" }
     [pscustomobject]@{ Name = "dotgrid";            Script = "run_dotgrid_tests.ps1";                 Args = @();                Group = "packages" }
+    [pscustomobject]@{ Name = "textbook";           Script = "run_textbook_tests.ps1";                Args = @();                Group = "packages" }
     [pscustomobject]@{ Name = "lualatex";           Script = "run_lualatex_tests.ps1";                Args = @();                Group = "engines" }
     [pscustomobject]@{ Name = "spong-repro";        Script = "run_spong_repro.ps1";                   Args = @();                Group = "examples" }
     [pscustomobject]@{ Name = "author-kit";         Script = "run_author_kit_tests.ps1";              Args = @();                Group = "release" }

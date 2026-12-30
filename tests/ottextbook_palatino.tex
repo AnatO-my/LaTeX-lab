@@ -1,0 +1,9 @@
+% ottextbook body=palatino. The runner skips this if the fonts are not installed.
+\documentclass{article}
+\usepackage[body=palatino]{ottextbook}
+\begin{document}
+Text and $a+b$.
+\def\expected{ppl}\edef\actual{\rmdefault}
+\ifx\actual\expected\else\PackageError{fixture}{Palatino is not the body font}{}\fi
+\typeout{OTTEXTBOOK-PALATINO}
+\end{document}

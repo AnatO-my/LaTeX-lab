@@ -28,6 +28,20 @@ Branch `feature/texnew-merge`. Change level: **patch**.
 * Four `ot_style_fixes_*` fixtures in the `ot-contracts` suite.
 * Log checks rejoin lines that TeX broke at 79 characters, so results no
   longer depend on the length of the checkout path.
+* The OT baseline was recorded again under MiKTeX 26.5.
+
+### Documentation
+
+* `docs/PUBLIC_INTERFACES.md` and `docs/MIGRATION_GUIDE.md` cover these changes.
+
+## Unreleased - `ottextbook`
+
+Branch `feature/texnew-merge`. Change level: **minor** (new optional package).
+
+* Added `ottextbook` v1.1: textbook running headers, and optional Palatino body
+  text, page layouts, headings and spacing for OT and standard classes.
+* Documented it in `docs/PUBLIC_INTERFACES.md` and added the `textbook` suite
+  (`tests/run_textbook_tests.ps1`).
 
 ## Unreleased - texnew merge
 
