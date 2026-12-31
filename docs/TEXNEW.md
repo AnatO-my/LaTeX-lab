@@ -72,7 +72,8 @@ starter, so a new project looks exactly like the starter.
 
 Every template also takes `texnew add figure`, `add table` (optionally
 `--from data.csv`) and `add kit`; page documents take `add cover`. `add table`
-loads `booktabs` if the project does not; in a letter or poster the table has no number.
+loads `booktabs` if the project does not; in a letter or poster the table has no number. In a letter the
+figure has none either.
 
 Versions from one source:
 

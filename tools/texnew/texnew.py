@@ -1357,6 +1357,19 @@ def deliver(root: Path, proj: dict, snippet: str, into: str | None, what: str) -
             print("(copied - paste it where you want it)")
 
 
+def main_class(root: Path, proj: dict) -> str:
+    """The document class of the main file, e.g. 'scrlttr2'."""
+    m = re.search(r"\\documentclass\s*(?:\[[^\]]*\])?\s*\{([^}]+)\}", read(main_file(root, proj)))
+    return m.group(1).strip() if m else ""
+
+
+def _finds_figures(root: Path, proj: dict) -> bool:
+    """Whether the project's \\graphicspath covers figures/."""
+    main = main_file(root, proj)
+    return any(re.search(r"\\graphicspath\{.*\{(?:\./)?figures/\}", strip_comment(ln))
+               for f in [main] + walk_inputs(root, main) if f.exists() for ln in read(f).splitlines())
+
+
 def add_figure(root: Path, proj: dict, args: argparse.Namespace) -> None:
     figs = (root / "figures")
     figs.mkdir(exist_ok=True)
@@ -1376,12 +1389,28 @@ def add_figure(root: Path, proj: dict, args: argparse.Namespace) -> None:
         shutil.copy2(src, img)
         print(f"Copied the image to figures/{img.name}")
     name = img.relative_to(figs.resolve()).as_posix()
+    if not _finds_figures(root, proj):
+        name = f"figures/{name}"
     caption = tex_escape(args.caption) if args.caption else humanize(img.stem)
-    snippet = ("\\begin{figure}[htbp]\n  \\centering\n"
-               f"  \\includegraphics[width={args.width}\\linewidth]{{{name}}}\n"
-               f"  \\caption{{{caption}}}\n  \\label{{fig:{slugify(img.stem)}}}\n\\end{{figure}}")
+    image = f"  \\includegraphics[width={args.width}\\linewidth]{{{name}}}"
+    label = f"fig:{slugify(img.stem)}"
+    cls = main_class(root, proj)
+    if cls in ("scrlttr2", "letter"):      # no figure environment: a centred picture, unnumbered
+        where = _add_usepackage(root, proj, "graphicx")
+        if where:
+            print(f"Added \\usepackage{{graphicx}} to {where}")
+        snippet = f"\\begin{{center}}\n{image}\\\\[4pt]\n  {{\\small {caption}}}\n\\end{{center}}"
+        refer = ""
+    elif cls == "tikzposter":              # no floats: the class has its own numbered figure
+        snippet = f"\\begin{{tikzfigure}}[{{{caption}}}]\n  \\label{{{label}}}\n{image}\n\\end{{tikzfigure}}"
+        refer = f"Fig.~\\ref{{{label}}}"
+    else:
+        snippet = (f"\\begin{{figure}}[htbp]\n  \\centering\n{image}\n"
+                   f"  \\caption{{{caption}}}\n  \\label{{{label}}}\n\\end{{figure}}")
+        refer = f"\\cref{{{label}}}"
     deliver(root, proj, snippet, args.into, "figure")
-    print(f"Refer to it with \\cref{{fig:{slugify(img.stem)}}}")
+    if refer:
+        print(f"Refer to it with {refer}")
 
 
 def add_table(root: Path, proj: dict, args: argparse.Namespace) -> None:
@@ -1418,7 +1447,7 @@ def add_table(root: Path, proj: dict, args: argparse.Namespace) -> None:
     spec = "".join("c" if numeric(i) else "l" for i in range(ncol))
     row = lambda cells: "    " + " & ".join(tex_escape(c.strip()) for c in cells) + " \\\\"
     # Letters have no table environment and posters allow no floats: both get a centred table, unnumbered.
-    plain = bool(re.search(r"\\documentclass(\[[^\]]*\])?\s*\{(scrlttr2|letter|tikzposter)\}", read(main_file(root, proj))))
+    plain = main_class(root, proj) in ("scrlttr2", "letter", "tikzposter")
     if plain:
         top = ["\\begin{center}", f"  \\textbf{{{tex_escape(args.title)}}}\\\\[4pt]"]
     else:

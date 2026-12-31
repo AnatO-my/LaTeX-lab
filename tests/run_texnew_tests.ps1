@@ -5,7 +5,7 @@ param(
 # texnew suite: the packages added with the texnew merge (otdeco, the genre
 # packages, the kit options and the two theme presets), then every texnew
 # template created from scratch and built, with its variants, a generated table
-# and a renamed part, every paper journal, and an export that builds without
+# and figure, a renamed part, every paper journal, and an export that builds without
 # LaTeX-lab. Run from the repository root in a MiKTeX PowerShell.
 
 $ErrorActionPreference = "Stop"
@@ -44,12 +44,13 @@ function Invoke-Texnew {
     if ($LASTEXITCODE -ne 0) { throw $Failure }
 }
 
-# Adds a table with `texnew add table`, puts it in main.tex and builds.
-function Test-GeneratedTable {
+# Adds a table and a figure with texnew, puts both in main.tex and builds.
+function Test-GeneratedFloats {
     param([string]$Label)
     # --into a file of its own: without --into, texnew copies to the clipboard.
-    Set-Content -Path "table-snippet.tex" -Value "% receives the table" -Encoding Ascii
-    Invoke-Texnew @("add", "table", "Smoke data", "--into", "table-snippet.tex") "texnew add table failed for $Label"
+    Set-Content -Path "smoke-snippet.tex" -Value "% receives the table and the figure" -Encoding Ascii
+    Invoke-Texnew @("add", "table", "Smoke data", "--into", "smoke-snippet.tex") "texnew add table failed for $Label"
+    Invoke-Texnew @("add", "figure", $picture, "--caption", "Smoke picture", "--width", "0.3", "--into", "smoke-snippet.tex") "texnew add figure failed for $Label"
     $utf8 = New-Object System.Text.UTF8Encoding($false)
     $main = Join-Path (Get-Location).Path "main.tex"
     $text = [System.IO.File]::ReadAllText($main)
@@ -58,8 +59,8 @@ function Test-GeneratedTable {
     if ($text.Contains("\closing{")) { $at = $text.LastIndexOf("\closing{") }
     elseif ($text.Contains("{tikzposter}")) { $at = $text.IndexOf("}", $text.LastIndexOf("\block{")) + 2 }
     elseif ($text.Contains("\end{frame}")) { $at = $text.LastIndexOf("\end{frame}") }
-    [System.IO.File]::WriteAllText($main, $text.Insert($at, "\input{table-snippet}`n"), $utf8)
-    Invoke-Texnew @("build") "texnew build failed for $Label with a generated table"
+    [System.IO.File]::WriteAllText($main, $text.Insert($at, "\input{smoke-snippet}`n"), $utf8)
+    Invoke-Texnew @("build") "texnew build failed for $Label with a generated table and figure"
 }
 
 Push-Location $root
@@ -92,6 +93,12 @@ try {
         Remove-Item -Recurse -Force $projects
     }
     New-Item -ItemType Directory -Force -Path $projects | Out-Null
+
+    Add-Type -AssemblyName System.Drawing
+    $picture = Join-Path $projects "smoke-picture.png"
+    $bitmap = New-Object System.Drawing.Bitmap(40, 20)
+    $bitmap.Save($picture, [System.Drawing.Imaging.ImageFormat]::Png)
+    $bitmap.Dispose()
 
     $templates = Get-ChildItem -Directory (Join-Path $root "tools\texnew\templates") |
         Where-Object { -not $_.Name.StartsWith("_") } | ForEach-Object { $_.Name }
@@ -140,7 +147,7 @@ try {
                 }
             }
 
-            Test-GeneratedTable "the $template template"
+            Test-GeneratedFloats "the $template template"
         }
         finally {
             Pop-Location
@@ -162,7 +169,7 @@ try {
         try {
             Invoke-Texnew @("build") "texnew build failed for the $journal paper"
             if (-not (Test-Path "build\main.pdf")) { throw "Expected PDF is missing for the $journal paper" }
-            Test-GeneratedTable "the $journal paper"
+            Test-GeneratedFloats "the $journal paper"
         }
         finally {
             Pop-Location
