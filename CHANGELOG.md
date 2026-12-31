@@ -66,8 +66,18 @@ opt-in options; no change to existing output).
 
 ### Tests
 
-* `tests/run_texnew_tests.ps1` (suite `texnew`): six package fixtures, every
-  template created and built, and an export rebuilt without LaTeX-lab.
+* `tests/run_texnew_tests.ps1` (suite `texnew`): six package fixtures; every
+  template created and built, with its variants, a generated table and a
+  renamed part; every paper journal; and an export rebuilt without LaTeX-lab.
+
+### Fixed during review
+
+* `texnew add table` loads `booktabs`, so the table compiles in every template.
+  Letters and posters, which cannot hold a `table` environment, get a centred
+  table.
+* `texnew rename` changes the printed title of journal entries, Cornell
+  lectures, cheat-sheet cards and assignment questions, not only the file name.
+  It says so when a part, such as a quiz question, has no heading to change.
 
 ### Verification
 

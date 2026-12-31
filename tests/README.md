@@ -29,7 +29,7 @@ py -3 -m pip install pypdf
 | `ot-baseline` | `run_ot_baseline_tests.ps1` | OT documents against `ot_baseline_manifest.json` (`-Record` to re-record after an intended visual change) |
 | `ot-contracts` | `run_ot_contract_tests.ps1` | Architecture contracts: box ownership, `minimal`, link policy, layout, notation names, interface inventory |
 | `otbook` | `run_otbook_tests.ps1` | Book starter, class smoke test, project template |
-| `texnew` | `run_texnew_tests.ps1` | `otdeco`, the genre packages, kit options and theme presets; every `tools/texnew` template created and built; an export that builds without LaTeX-lab |
+| `texnew` | `run_texnew_tests.ps1` | `otdeco`, the genre packages, kit options and theme presets; every `tools/texnew` template created and built, with its variants, a generated table and a renamed part; every paper journal (skipped if MiKTeX lacks its class); an export that builds without LaTeX-lab |
 | `engineering`, `eee-report`, `projects`, `forms` | `run_engineering_tests.ps1`, … | `otengineering` and its packages |
 | `access`, `bib-index`, `circuits`, `code`, `margin-notes`, `nomenclature`, `plots`, `profiles`, `repro`, `theorem-policy`, `standalone-figures`, `dotgrid` | `run_<feature>_tests.ps1` | One companion package or feature each |
 | `textbook` | `run_textbook_tests.ps1` | `ottextbook` in `article`, `book` and the OT classes, and its option errors |

@@ -4,7 +4,8 @@ param(
 
 # texnew suite: the packages added with the texnew merge (otdeco, the genre
 # packages, the kit options and the two theme presets), then every texnew
-# template created from scratch and built, and an export that builds without
+# template created from scratch and built, with its variants, a generated table
+# and a renamed part, every paper journal, and an export that builds without
 # LaTeX-lab. Run from the repository root in a MiKTeX PowerShell.
 
 $ErrorActionPreference = "Stop"
@@ -27,6 +28,39 @@ $fixtures = @(
     [pscustomobject]@{ Source = "tests\ot_theme_presets_smoke.tex"; Marker = "OTBEAMER-SMOKE:THEME" },
     [pscustomobject]@{ Source = "tests\otposter_theme_smoke.tex";   Marker = "OTPOSTER-SMOKE:THEME" }
 )
+
+# True only when MiKTeX knows the package and has not installed it. TeX Live and
+# others answer false, so the build itself decides there.
+function Test-PackageMissing {
+    param([string]$Name)
+    if (-not (Get-Command miktex -ErrorAction SilentlyContinue)) { return $false }
+    return [bool](& miktex packages info $Name | Select-String -Pattern "^isInstalled:\s*false")
+}
+
+# Runs texnew in the current folder and fails the suite if it fails.
+function Invoke-Texnew {
+    param([string[]]$Arguments, [string]$Failure)
+    & $Python @pythonArgs $texnew @Arguments
+    if ($LASTEXITCODE -ne 0) { throw $Failure }
+}
+
+# Adds a table with `texnew add table`, puts it in main.tex and builds.
+function Test-GeneratedTable {
+    param([string]$Label)
+    # --into a file of its own: without --into, texnew copies to the clipboard.
+    Set-Content -Path "table-snippet.tex" -Value "% receives the table" -Encoding Ascii
+    Invoke-Texnew @("add", "table", "Smoke data", "--into", "table-snippet.tex") "texnew add table failed for $Label"
+    $utf8 = New-Object System.Text.UTF8Encoding($false)
+    $main = Join-Path (Get-Location).Path "main.tex"
+    $text = [System.IO.File]::ReadAllText($main)
+    # Inside the letter, the poster's last block or the last frame; otherwise at the end.
+    $at = $text.LastIndexOf("\end{document}")
+    if ($text.Contains("\closing{")) { $at = $text.LastIndexOf("\closing{") }
+    elseif ($text.Contains("{tikzposter}")) { $at = $text.IndexOf("}", $text.LastIndexOf("\block{")) + 2 }
+    elseif ($text.Contains("\end{frame}")) { $at = $text.LastIndexOf("\end{frame}") }
+    [System.IO.File]::WriteAllText($main, $text.Insert($at, "\input{table-snippet}`n"), $utf8)
+    Invoke-Texnew @("build") "texnew build failed for $Label with a generated table"
+}
 
 Push-Location $root
 try {
@@ -74,14 +108,66 @@ try {
             if ($LASTEXITCODE -ne 0) {
                 throw "texnew build failed for the $template template"
             }
+            if (-not (Test-Path "build\main.pdf")) {
+                throw "Expected PDF is missing for the $template template"
+            }
+
+            $meta = Get-Content -Raw -Encoding UTF8 (Join-Path $root "tools\texnew\templates\$template\template.json") | ConvertFrom-Json
+
+            # Every other version of the document, e.g. exam answers and slide handouts.
+            if ($meta.variants) {
+                foreach ($variant in $meta.variants.PSObject.Properties) {
+                    Invoke-Texnew @("build", "--variant", $variant.Name) "texnew build --variant $($variant.Name) failed for the $template template"
+                    if (-not (Test-Path "build\$($variant.Value.jobname).pdf")) {
+                        throw "Expected PDF is missing for the $template template, variant $($variant.Name)"
+                    }
+                    Write-Host "PASS variant: $template $($variant.Name)" -ForegroundColor Green
+                }
+            }
+
+            # Renaming a part changes the title printed in the document, not only the file name.
+            if ($meta.add) {
+                foreach ($kind in $meta.add.PSObject.Properties) {
+                    if ($kind.Value.body -notmatch "\{\{\{title\}\}\}|\{\{number\}\}: \{\{title\}\}") {
+                        continue    # quiz questions have no heading
+                    }
+                    Invoke-Texnew @("add", $kind.Name, "Smoke old heading") "texnew add $($kind.Name) failed for the $template template"
+                    Invoke-Texnew @("rename", $kind.Name, "smoke-old-heading", "Smoke new heading") "texnew rename $($kind.Name) failed for the $template template"
+                    $renamed = @(Get-ChildItem -File $kind.Value.dir -Filter "*smoke-new-heading.tex")
+                    if ($renamed.Count -ne 1 -or -not (Select-String -Path $renamed[0].FullName -SimpleMatch "Smoke new heading" -Quiet)) {
+                        throw "texnew rename left the old heading in a $template $($kind.Name)"
+                    }
+                }
+            }
+
+            Test-GeneratedTable "the $template template"
         }
         finally {
             Pop-Location
         }
-        if (-not (Test-Path (Join-Path $project "build\main.pdf"))) {
-            throw "Expected PDF is missing for the $template template"
-        }
         Write-Host "PASS template: $template" -ForegroundColor Green
+    }
+
+    # ------------------------------------------------------------ every paper journal
+    $journalClasses = @{ elsevier = "elsarticle"; ieee = "ieeetran" }    # the ones MiKTeX may lack
+    $journals = Get-ChildItem -Directory (Join-Path $root "tools\texnew\templates\paper\variants") | ForEach-Object { $_.Name }
+    foreach ($journal in $journals) {
+        if ($journalClasses.ContainsKey($journal) -and (Test-PackageMissing $journalClasses[$journal])) {
+            Write-Warning "SKIPPED paper journal ${journal}: MiKTeX package not installed: $($journalClasses[$journal])."
+            continue
+        }
+        Write-Host "Creating and building the $journal paper..." -ForegroundColor Cyan
+        Invoke-Texnew @("new", "paper", "Smoke journal $journal", "-y", "--no-git", "--dir", $projects, "--set", "journal=$journal") "texnew could not create a $journal paper"
+        Push-Location (Join-Path $projects "smoke-journal-$journal")
+        try {
+            Invoke-Texnew @("build") "texnew build failed for the $journal paper"
+            if (-not (Test-Path "build\main.pdf")) { throw "Expected PDF is missing for the $journal paper" }
+            Test-GeneratedTable "the $journal paper"
+        }
+        finally {
+            Pop-Location
+        }
+        Write-Host "PASS paper journal: $journal" -ForegroundColor Green
     }
 
     # ------------------------------------------------------------ export without LaTeX-lab

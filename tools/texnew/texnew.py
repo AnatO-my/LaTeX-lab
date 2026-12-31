@@ -472,26 +472,34 @@ def list_parts(root: Path, proj: dict, kind: str) -> tuple[Path, list[str], list
     return main, lines, parts
 
 
-_HEADING = re.compile(r"\\(part|chapter|section|subsection|question|titledquestion|lecture)\*?\s*(\[[^\]]*\])?\s*\{")
+# Commands whose argument is the displayed title of a part. The match ends just after the bracket
+# that opens the title: \section{, \otlecture{, \otentry[tags]{date}{, \begin{otcard}{ or
+# \begin{examquestion}[Question 2:
+_HEADING = re.compile(
+    r"\\(?:part|chapter|section|subsection|question|titledquestion|(?:ot)?lecture)\*?\s*(?:\[[^\]]*\])?\s*\{"
+    r"|\\(?:ot)?entry\s*(?:\[[^\]]*\])?\s*\{[^{}]*\}\s*\{"
+    r"|\\begin\{(?:ot)?card\}\s*(?:\[[^\]]*\])?\s*\{"
+    r"|\\begin\{examquestion\}\s*\[(?:Question \d+:\s*)?")
 
 
 def _heading_span(text: str) -> tuple[int, int] | None:
-    e = re.search(r"\\entry\{[^}]*\}\{([^}]*)\}", text)     # journal: \entry{date}{title}
-    if e:
-        return e.start(1), e.end(1)
     for m in _HEADING.finditer(text):
         line_start = text.rfind("\n", 0, m.start()) + 1
         if re.search(r"(?<!\\)%", text[line_start:m.start()]):     # commented out
             continue
-        depth, i = 0, m.end() - 1
+        close = "}" if m.group(0).endswith("{") else "]"
+        depth, i = 0, m.end()
         while i < len(text):
             c = text[i]
-            if c == "{" and text[i - 1] != "\\":
+            if c == "\\":             # skip an escaped character such as \{
+                i += 2
+                continue
+            if depth == 0 and c == close:
+                return m.end(), i
+            if c == "{":
                 depth += 1
-            elif c == "}" and text[i - 1] != "\\":
+            elif c == "}":
                 depth -= 1
-                if depth == 0:
-                    return m.end(), i
             i += 1
     return None
 
@@ -1409,15 +1417,25 @@ def add_table(root: Path, proj: dict, args: argparse.Namespace) -> None:
         return bool(vals) and all(re.fullmatch(r"[-+]?\d*\.?\d+([eE][-+]?\d+)?", v) for v in vals)
     spec = "".join("c" if numeric(i) else "l" for i in range(ncol))
     row = lambda cells: "    " + " & ".join(tex_escape(c.strip()) for c in cells) + " \\\\"
-    lines = ["\\begin{table}[htbp]", "  \\centering", f"  \\caption{{{tex_escape(args.title)}}}",
-             f"  \\label{{tab:{slug}}}", f"  \\begin{{tabular}}{{{spec}}}", "    \\toprule",
+    # Letters have no table environment and posters allow no floats: both get a centred table, unnumbered.
+    plain = bool(re.search(r"\\documentclass(\[[^\]]*\])?\s*\{(scrlttr2|letter|tikzposter)\}", read(main_file(root, proj))))
+    if plain:
+        top = ["\\begin{center}", f"  \\textbf{{{tex_escape(args.title)}}}\\\\[4pt]"]
+    else:
+        top = ["\\begin{table}[htbp]", "  \\centering", f"  \\caption{{{tex_escape(args.title)}}}",
+               f"  \\label{{tab:{slug}}}"]
+    lines = [*top, f"  \\begin{{tabular}}{{{spec}}}", "    \\toprule",
              row(header), "    \\midrule", *[row(r) for r in body], "    \\bottomrule",
-             "  \\end{tabular}", "\\end{table}"]
+             "  \\end{tabular}", "\\end{center}" if plain else "\\end{table}"]
+    where = _add_usepackage(root, proj, "booktabs")      # \toprule, \midrule and \bottomrule
+    if where:
+        print(f"Added \\usepackage{{booktabs}} to {where}")
     write(target, "\n".join(lines) + "\n")
     print(f"Created tables/{target.name}" + (f" from {Path(args.from_csv).name} ({len(body)} rows)"
                                               if args.from_csv else " (fill in the cells)"))
     deliver(root, proj, f"\\input{{tables/{slug}}}", args.into, "table")
-    print(f"Refer to it with \\cref{{tab:{slug}}}")
+    if not plain:
+        print(f"Refer to it with \\cref{{tab:{slug}}}")
 
 
 def cmd_cite(args: argparse.Namespace) -> None:
@@ -1967,6 +1985,8 @@ def cmd_rename(args: argparse.Namespace) -> None:
         span = _heading_span(text)
         if span:
             write(f, text[:span[0]] + tex_escape(args.title) + text[span[1]:])
+        else:
+            print(f"Note: no heading was found inside {f.name}, so only the file name changes.")
     parts[i]["new_stem"] = slugify(args.title)
     rewrite_parts(root, proj, args.kind, parts)
     print(f"Renamed '{old}' to '{args.title}' (labels inside the file are unchanged, so \\cref still works).")

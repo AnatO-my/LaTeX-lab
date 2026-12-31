@@ -71,7 +71,8 @@ starter, so a new project looks exactly like the starter.
 | `slides` | `beamer`, `beamerthemeot` | section |
 
 Every template also takes `texnew add figure`, `add table` (optionally
-`--from data.csv`) and `add kit`; page documents take `add cover`.
+`--from data.csv`) and `add kit`; page documents take `add cover`. `add table`
+loads `booktabs` if the project does not; in a letter or poster the table has no number.
 
 Versions from one source:
 
