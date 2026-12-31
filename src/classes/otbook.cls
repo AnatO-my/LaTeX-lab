@@ -53,6 +53,9 @@
 \RequirePackage{mathtools}
 \RequirePackage{amsthm}
 \RequirePackage{physics}
+% Restore the division sign, which physics turns into the divergence operator
+% (still available as \divergence).
+\let\div\divisionsymbol
 \RequirePackage{siunitx}
 
 % Restore siunitx's \qty after physics has taken it.
@@ -188,6 +191,9 @@
 \newenvironment{designrulenosplit}[1][Design Rule]
 {\refstepcounter{otdesignrule}\begin{otsciboxnosplit}[#1\ \theotdesignrule]{OTPurple}}
 {\end{otsciboxnosplit}}
+\crefname{otdesignrule}{design rule}{design rules}
+\Crefname{otdesignrule}{Design Rule}{Design Rules}
+\providecommand*{\otdesignruleautorefname}{Design Rule}
 
 % -----------------------------
 % Margin notes
@@ -195,7 +201,8 @@
 \RequirePackage{marginnote}
 
 \newcommand{\otmarginnote}[2]{%
-  \marginpar{%
+  % \marginpar is a float and is lost inside a tcolorbox; use \marginnote there.
+  \ifnum\value{tcblayer}>0 \expandafter\marginnote\else\expandafter\marginpar\fi{%
     \raggedright
     \footnotesize
     \color{#1}%

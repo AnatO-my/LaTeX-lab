@@ -1,0 +1,72 @@
+% {{title}} - exam created {{date}} with texnew
+%   texnew build              -> build/main.pdf          the question paper
+%   texnew build --answers    -> build/main-answers.pdf  the same paper with solutions
+\documentclass[11pt, a4paper, addpoints]{exam}
+\ifdefined\texnewanswers \printanswers \fi
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper, margin=22mm, headsep=8mm]{geometry}
+\usepackage{amsmath, amssymb, mathtools}
+\usepackage{siunitx}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{booktabs}
+\usepackage{tcolorbox}
+\usepackage{mymacros}
+\usepackage{otcolors}
+\usepackage{otemphasis}
+% texnew:kits  <- `texnew add kit physics` (etc.) puts \usepackage lines here
+
+% ---------------------------------------------------------------- header and footer
+\pagestyle{headandfoot}
+\firstpageheader{}{}{}
+\runningheader{\small {{course}}}{}{\small Page \thepage\ of \numpages}
+\runningheadrule
+\footer{}{\small\iflastpage{End of paper}{Please turn over}}{}
+
+% ---------------------------------------------------------------- marks and solutions
+\qformat{\textbf{\color{OTBlue}Question \thequestion: \thequestiontitle}\hfill\textbf{[\totalpoints\ marks]}}
+\bracketedpoints
+\pointpoints{mark}{marks}
+\shadedsolutions
+\colorlet{SolutionColor}{OTLight}
+\renewcommand{\solutiontitle}{\noindent\textbf{\color{OTBlue}Solution:}\enspace}
+\hqword{Question}\hpword{Marks}\hsword{Score}\htword{Total}
+
+\begin{document}
+
+\begin{center}
+  {\large\bfseries {{institution}}\par}
+  {{department}}\par\medskip
+  {\Large\bfseries {{course}}\par}\smallskip
+  {\large {{title}}\par}
+  {{session}}\par\medskip
+  \textbf{Time allowed:} {{duration}} \qquad \textbf{Total:} \numpoints\ marks
+\end{center}
+
+\ifprintanswers
+  \begin{center}\fcolorbox{OTBlue}{OTLight}{\bfseries\color{OTBlue}\ ANSWER KEY\ }\end{center}
+\fi
+
+\noindent\begin{tabular}{@{}l p{7cm} l p{3.6cm}@{}}
+  Name: & \hrulefill & Matric No.: & \hrulefill \\
+\end{tabular}
+\medskip
+
+\begin{tcolorbox}[colback=OTLight, colframe=OTBlue!60, boxrule=.5pt, arc=1mm,
+                  title=Instructions, fonttitle=\bfseries]
+  {{instructions}}
+\end{tcolorbox}
+
+\begin{center}
+  \gradetable[h][questions]
+\end{center}
+
+\begin{questions}
+\input{questions/01-kinematics}
+% texnew:questions  <- `texnew add question "Title"` puts new questions above this line
+\end{questions}
+
+\end{document}

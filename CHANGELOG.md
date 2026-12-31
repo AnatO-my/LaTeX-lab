@@ -1,5 +1,98 @@
 # Changelog
 
+## Unreleased - Style fixes
+
+Branch `feature/texnew-merge`. Change level: **patch**.
+
+### Fixed
+
+* `otfigures`: `\cylfigure` and `\sphfigure` compile again, and the polar angle
+  of `\sphfigure` is drawn between the z axis and r.
+* `otbook`, `studentnotes`: margin notes work inside boxes (previously
+  "Float(s) lost").
+* `studentnotes`: `\nameref` gives the title of a `namedformula`, not the
+  section title.
+* `studentnotes`: a `quicknote`, `personalnote` or `importantnote` taller than
+  a page breaks across pages. Shorter notes still move whole.
+* `otmath`, `otbook`: `\cref` knows the names of the `otplain...` theorems and
+  of `designrule` (previously "??").
+* `otscience`, `otbook`: `\div` is the division sign again. The divergence
+  operator of `physics` is `\divergence`.
+* `otprofiles`: options are `l3keys` options, so
+  `\usepackage[mode=student]{otprofiles}` works under `otbook`, which loads the
+  package itself.
+* `otbib`: loads after the `eee-report` profile and keeps its IEEE style.
+
+### Tests
+
+* Four `ot_style_fixes_*` fixtures in the `ot-contracts` suite.
+* Log checks rejoin lines that TeX broke at 79 characters, so results no
+  longer depend on the length of the checkout path.
+* The OT baseline was recorded again under MiKTeX 26.5.
+
+### Documentation
+
+* `docs/PUBLIC_INTERFACES.md` and `docs/MIGRATION_GUIDE.md` cover these changes.
+
+## Unreleased - `ottextbook`
+
+Branch `feature/texnew-merge`. Change level: **minor** (new optional package).
+
+* Added `ottextbook` v1.1: textbook running headers, and optional Palatino body
+  text, page layouts, headings and spacing for OT and standard classes.
+* Documented it in `docs/PUBLIC_INTERFACES.md` and added the `textbook` suite
+  (`tests/run_textbook_tests.ps1`).
+
+## Unreleased - texnew merge
+
+Branch `feature/texnew-merge`. Change level: **minor** (new packages, new
+opt-in options; no change to existing output).
+
+### Added
+
+* `tools/texnew/`: the `texnew` project tool (version 4.0.0) with 21
+  templates built on the OT classes and packages, kits, decorations, builds,
+  checks, reorganising and export. Guide: `docs/TEXNEW.md`.
+* `otdeco` v0.1: palettes, washi tape, paperclipped formula cards, taped notes
+  and photos, a pastel cover page, dotted/grid/lined paper.
+* Genre packages, each v0.1: `otcheatsheet`, `otcornell`, `otjournal`,
+  `otplanner`, `otcv`, `otreportpages`, `otsiwes`, `otchem`.
+* Presets, each v0.1: `otposter-theme` (tikzposter) and `beamerthemeot`
+  (`\usetheme{ot}`).
+* Opt-in extras: `otphysics` v0.3 (`feynman`, `\otpercenterror`),
+  `otcircuits` v0.2 (`timing`, `kmap`), `otmath` v0.3 (`\otmathsetup{diagrams,
+  euclide, nicematrix}`), `otcode` v0.3 (`pseudocode`, `minted`), `otplots` v0.2
+  (`tables`, `\otcsvtable`).
+
+### Tests
+
+* `tests/run_texnew_tests.ps1` (suite `texnew`): six package fixtures; every
+  template created and built, with its variants, a generated table and
+  figure, and a renamed part; every paper journal; and an export rebuilt without LaTeX-lab.
+
+### Fixed during review
+
+* `texnew add table` loads `booktabs`, so the table compiles in every template.
+  Letters and posters, which cannot hold a `table` environment, get a centred
+  table.
+* `texnew add figure` works in every template: it writes the `figures/` folder
+  into the image path if the project sets no `\graphicspath`, uses
+  `tikzfigure` in posters and a centred picture in letters.
+* `texnew rename` changes the printed title of journal entries, Cornell
+  lectures, cheat-sheet cards and assignment questions, not only the file name.
+  It says so when a part, such as a quiz question, has no heading to change.
+
+### Verification
+
+* TeX Live 2023 (Linux): all 21 templates built under pdfLaTeX; 61 texnew
+  command steps passed; the six fixtures passed.
+* Unchanged output: 18 representative documents (starters, the vector
+  workbook, the author manual, figure examples, the EEE report and class smoke
+  tests) rebuilt pixel-identical against `main`.
+* Not yet run: the PowerShell suites under MiKTeX (`tests\run_all_tests.ps1`).
+* `docs/INTERFACE_INVENTORY.md` regenerated; `--check` passes. No new name is
+  defined in more than one file.
+
 ## Unreleased - `otbase` roadmap
 
 Documentation only.

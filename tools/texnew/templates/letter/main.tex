@@ -1,0 +1,38 @@
+% Letter - "{{title}}" - created {{date}} with texnew
+\documentclass[fontsize=11pt, paper=a4, parskip=half, fromalign=right, fromrule=aftername,
+               foldmarks=false, enlargefirstpage=true]{scrlttr2}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[british]{babel}
+\usepackage{mymacros}
+\usepackage{otcolors}
+
+% ---------------------------------------------------------------- your details
+\setkomavar{fromname}{{{author}}}
+\setkomavar{fromaddress}{{{address}}}
+\ifx\relax {{email}}\relax\else\KOMAoptions{fromemail=true}\setkomavar{fromemail}{{{email}}}\fi
+\ifx\relax {{phone}}\relax\else\KOMAoptions{fromphone=true}\setkomavar{fromphone}{{{phone}}}\fi
+\setkomavar{signature}{{{author}}\ifx\relax {{student_id}}\relax\else\\ {{student_id}}\fi}
+\setkomavar{date}{{{date}}}
+\setkomavar{subject}{{{title}}}
+\addtokomafont{fromname}{\color{OTDark}\bfseries\Large}
+\addtokomafont{fromrule}{\color{OTBlue}}
+\addtokomafont{subject}{\color{OTDark}}
+
+\begin{document}
+\begin{letter}{{{recipient}}}
+
+\opening{{{salutation}}}
+
+Say why you are writing in the first sentence.
+
+Give the details the reader needs to act: dates, course codes, reference numbers.
+
+Close with what you would like to happen next.
+
+\closing{{{closing}}}
+
+% \encl{Copy of transcript}
+\end{letter}
+\end{document}

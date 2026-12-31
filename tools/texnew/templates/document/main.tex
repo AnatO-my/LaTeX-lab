@@ -1,0 +1,32 @@
+% {{title}} - created {{date}} with texnew, using LaTeX-lab (otscience)
+
+\documentclass{otscience}
+\usepackage{otbib}
+\otbibliography{references.bib}
+\graphicspath{{figures/}}
+\usepackage{mymacros}
+% texnew:kits  <- `texnew add kit physics` (etc.) puts \usepackage lines here
+
+\otsciencepagestyle{{{title}}}
+\title{\textbf{{{title}}}}
+\author{{{author}}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+  State the question, what you did and what you found, in a few sentences.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\input{sections/01-introduction}
+% texnew:sections  <- `texnew add section "Title"` puts new sections above this line
+
+\printotbibliography
+
+\appendix
+% texnew:appendices  <- `texnew add appendix "Title"`
+\end{document}

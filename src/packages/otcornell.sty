@@ -1,0 +1,80 @@
+% ============================================================
+% OT Cornell Notes Package
+% otcornell.sty
+% Version: 0.1
+% Purpose: Cornell-method lecture notes: cues in a left column, notes
+%          on the right, a summary box after each lecture
+% ============================================================
+%
+% The cue column is the margin-paragraph area. The document owns the page
+% geometry, so give it a wide left margin and reverse the margin notes, for
+% example:
+%   \usepackage[left=62mm, right=15mm, top=20mm, bottom=22mm,
+%               marginparwidth=44mm, marginparsep=6mm]{geometry}
+%   \reversemarginpar
+% \otcornellrule draws the dividing rule on every page from then on.
+%
+% Public interface (aliases in brackets, defined only when free):
+%   \otcue{<text>}                         [\cue]      a cue in the column
+%   \otlecture{<title>}{<date>}            [\lecture]  section + dated cue
+%   otlecturesummary environment [<title>] [lecturesummary]
+%                                          spans both columns
+%   \otcornellrule                         the cue/notes dividing rule
+%
+% Third-party dependencies: tcolorbox (skins, breakable), tikz.
+% ============================================================
+
+\NeedsTeXFormat{LaTeX2e}[2022-06-01]
+\ProvidesPackage{otcornell}[2026/12/18 v0.1 OT Cornell Notes]
+
+\RequirePackage{otcolors}
+\RequirePackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\RequirePackage{tikz}
+
+% -----------------------------
+% Cues and lectures
+% -----------------------------
+\newcommand\otcue[1]{%
+  \marginpar{\raggedleft\footnotesize\color{OTBlue}#1}}
+
+\newcommand\otlecture[2]{%
+  \section{#1}\otcue{\textbf{#2}}}
+
+\newtcolorbox{otlecturesummary}[1][Summary]{enhanced, breakable,
+  colback=OTLight, colframe=OTTeal!70, title={#1},
+  fonttitle=\bfseries\small, boxrule=.5pt, arc=1mm,
+  grow to left by=\dimexpr\marginparwidth+\marginparsep\relax,
+  before skip=4mm, after skip=6mm}
+
+% -----------------------------
+% Dividing rule
+% -----------------------------
+% Drawn through shipout/background halfway into the margin-paragraph gap,
+% from the top of the text block to its foot. The position is read when each
+% page ships, so it follows the document's geometry.
+\newif\ifotcornell@rule
+\newcommand\otcornellrule{\global\otcornell@ruletrue}
+\AddToHook{shipout/background}{%
+  \ifotcornell@rule
+    \put(0,0){\begin{tikzpicture}[overlay]
+      \pgfmathsetlengthmacro\otcornell@x
+        {1in+\hoffset+\oddsidemargin-0.5\marginparsep}%
+      \pgfmathsetlengthmacro\otcornell@top{1in+\voffset+\topmargin}%
+      \pgfmathsetlengthmacro\otcornell@bottom
+        {1in+\voffset+\topmargin+\headheight+\headsep+\textheight}%
+      \draw[OTMuted!60, line width=.6pt]
+        (\otcornell@x,-\otcornell@top) -- (\otcornell@x,-\otcornell@bottom);
+    \end{tikzpicture}}%
+  \fi}
+
+% -----------------------------
+% Aliases
+% -----------------------------
+\@ifundefined{cue}{\NewCommandCopy{\cue}{\otcue}}{}
+\@ifundefined{lecture}{\NewCommandCopy{\lecture}{\otlecture}}{}
+\@ifundefined{lecturesummary}{%
+  \newenvironment{lecturesummary}[1][Summary]
+    {\begin{otlecturesummary}[#1]}{\end{otlecturesummary}}}{}
+
+\endinput

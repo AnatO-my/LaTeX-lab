@@ -20,7 +20,8 @@ are the recommended spelling for new documents.
 | You use… | Action |
 | --- | --- |
 | An OT class (`otscience`, `otbook`, `otengineering`) | None. |
-| `studentnotes` or `physicsquiz` | None. These classes are self-contained and were not changed. |
+| `studentnotes` or `physicsquiz` | None. These classes are self-contained. |
+| `\div` for divergence in `otscience` or `otbook` | Replace it with `\divergence`. `\div` is the division sign again (December 2026). |
 | A standard class with OT packages, and you use links, `\url`, `\autoref`, or OT link colours | Add `\usepackage{ottheme}`, or load `hyperref` yourself. |
 | A standard class with your own `examplebox`/`summarybox`/… and `otboxes` or `otpractice` | None. These packages still do not define those names. |
 | `\marks{n}` from `otpractice` | Replace it with `\otmarks{n}`. `\marks` never worked: it is a TeX primitive and stopped with "Missing number". |
@@ -62,6 +63,8 @@ Any removal would need a separate, versioned deprecation decision
 | `OT...` colour names | unchanged | `otcolors` | moved | `ottheme` still provides them, plus link policy |
 | `OTLight` = `#F9FAFB` (science) | `OTLight` = `#F3F4F6` (all) | `otcolors` | changed | visible tint change |
 | Link policy from any OT package | link policy from `ottheme` only | `ottheme` | changed | standard-class documents only |
+| `\div` as the divergence operator | `\divergence` | `physics`, under `otscience`/`otbook` | changed (December 2026) | `\div` is the division sign again |
+| `studentnotes` note boxes never split | split only when taller than a page | `studentnotes` | changed (December 2026) | shorter notes still move whole |
 | Companions loaded only if installed (`\IfFileExists`) | always loaded | `otscience`, `otbook` | changed | missing files now stop with "File not found" |
 
 ## New options

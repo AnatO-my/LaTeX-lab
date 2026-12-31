@@ -1,0 +1,167 @@
+\NeedsTeXFormat{LaTeX2e}[2020/10/01]
+\ProvidesPackage{ottextbook}[2026/12/03 v1.1 Optional textbook typography for OT classes]
+
+% Load after studentnotes, otscience, otengineering, physicsquiz,
+% or a standard article/report/book class. Defaults change the header only.
+\RequirePackage{kvoptions}
+\SetupKeyvalOptions{family=OTTB,prefix=OTTB@}
+\DeclareStringOption[editorial]{header}
+\DeclareStringOption[Identidad ExtraLight]{headerfont}
+\DeclareStringOption[keep]{body}
+\DeclareStringOption[keep]{layout}
+\DeclareStringOption[keep]{headings}
+\DeclareStringOption[keep]{spacing}
+\DeclareBoolOption[false]{mirror}
+\ProcessKeyvalOptions*
+\RequirePackage{etoolbox}
+\RequirePackage{xcolor}
+\RequirePackage{fancyhdr}
+\RequirePackage{iftex}
+\RequirePackage{microtype}
+\RequirePackage{amsmath}
+\definecolor{OTTextInk}{HTML}{292D33}
+\definecolor{OTHeaderGrey}{HTML}{78818E}
+\definecolor{OTHighlightTint}{HTML}{E3EEEB}
+\definecolor{OTAnnotationTeal}{HTML}{31858B}
+
+\newcommand{\OTTB@check}[3]{%
+  \in@{,#2,}{,#3,}%
+  \ifin@\else\PackageError{ottextbook}{Invalid #1 option: #2}%
+  {Choose one of: #3.}\fi}
+\edef\OTTB@validate{\noexpand\OTTB@check{header}{\OTTB@header}{editorial,serif,keep}}\OTTB@validate
+\edef\OTTB@validate{\noexpand\OTTB@check{body}{\OTTB@body}{keep,palatino}}\OTTB@validate
+\edef\OTTB@validate{\noexpand\OTTB@check{layout}{\OTTB@layout}{keep,a4,reference}}\OTTB@validate
+\edef\OTTB@validate{\noexpand\OTTB@check{headings}{\OTTB@headings}{keep,classic}}\OTTB@validate
+\edef\OTTB@validate{\noexpand\OTTB@check{spacing}{\OTTB@spacing}{keep,airy}}\OTTB@validate
+
+% Body font is deliberately independent of the running-header font.
+\ifdefstring{\OTTB@body}{palatino}{%
+  \ifPDFTeX
+    \RequirePackage[T1]{fontenc}
+    \RequirePackage{mathpazo}
+  \else
+    \RequirePackage{fontspec}
+    \setmainfont{TeX Gyre Pagella}
+    \RequirePackage{unicode-math}
+    \setmathfont{TeX Gyre Pagella Math}
+  \fi
+}{}
+\ifdefstring{\OTTB@header}{editorial}{%
+  \ifPDFTeX
+    \RequirePackage{helvet}
+    \newcommand{\OTHeaderFamily}{\fontfamily{phv}\selectfont}
+  \else
+    \RequirePackage{fontspec}
+    \IfFontExistsTF{\OTTB@headerfont}{%
+      \newfontfamily\OTHeaderFamily{\OTTB@headerfont}[LetterSpace=7]
+    }{%
+      \newfontfamily\OTHeaderFamily{TeX Gyre Heros}[LetterSpace=7]
+      \PackageWarningNoLine{ottextbook}{%
+        Header font '\OTTB@headerfont' not found; using TeX Gyre Heros}%
+    }
+  \fi
+}{}
+
+% Optional page geometry: reference = screenshot proportions; a4 = notes.
+\ifdefstring{\OTTB@layout}{keep}{}{%
+  \RequirePackage{geometry}
+  \ifdefstring{\OTTB@layout}{reference}{%
+    \geometry{paperwidth=174mm,paperheight=264mm,left=19mm,right=19mm,
+      top=27mm,bottom=15mm,headheight=12pt,headsep=9mm,
+      marginparwidth=12mm,marginparsep=6mm}%
+  }{%
+    \geometry{a4paper,left=26mm,right=26mm,top=29mm,bottom=24mm,
+      headheight=12pt,headsep=9mm,marginparwidth=17mm,marginparsep=5mm}%
+  }%
+}
+\ifdefstring{\OTTB@headings}{classic}{%
+  \RequirePackage{titlesec}
+  \titleformat{\section}{\large\bfseries\color{OTTextInk}}{\thesection}{0.4em}{}
+  \titleformat{\subsection}{\normalsize\bfseries\color{OTTextInk}}{\thesubsection}{0.4em}{}
+  \titleformat{\subsubsection}{\normalsize\bfseries\itshape\color{OTTextInk}}{\thesubsubsection}{0.4em}{}
+  \titlespacing*{\section}{0pt}{1.2\baselineskip}{0.4\baselineskip}
+  \titlespacing*{\subsection}{0pt}{\baselineskip}{0.35\baselineskip}
+  \titlespacing*{\subsubsection}{0pt}{\baselineskip}{0.35\baselineskip}
+}{}
+\ifdefstring{\OTTB@spacing}{airy}{%
+  \AtBeginDocument{%
+    \linespread{1.22}\selectfont
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{0.65\baselineskip plus 1pt minus 1pt}
+    \setlength{\abovedisplayskip}{15pt plus 3pt minus 2pt}
+    \setlength{\belowdisplayskip}{15pt plus 3pt minus 2pt}
+    \setlength{\abovedisplayshortskip}{10pt plus 2pt}
+    \setlength{\belowdisplayshortskip}{15pt plus 3pt minus 2pt}
+    \color{OTTextInk}\raggedbottom
+  }%
+}{}
+
+% Header typography controls; renew these in a document to tune the look.
+\newcommand{\OTHeaderSize}{7.2}
+\newcommand{\OTHeaderLeading}{9}
+\newcommand{\OTHeaderTracking}{70}% microtype units: 1/1000 em (pdfLaTeX).
+\newcommand{\OTHeaderFont}[1]{%
+  {\normalfont\fontsize{\OTHeaderSize}{\OTHeaderLeading}\selectfont
+   \color{OTHeaderGrey}%
+   \ifdefstring{\OTTB@header}{editorial}{%
+     \OTHeaderFamily
+     \ifPDFTeX\textls[\OTHeaderTracking]{\MakeUppercase{#1}}%
+     \else\MakeUppercase{#1}\fi
+   }{\rmfamily\scshape #1}}}
+\newcommand{\OTPageNumber}{%
+  {\normalfont\fontsize{\OTHeaderSize}{\OTHeaderLeading}\selectfont
+   \color{OTHeaderGrey}%
+   \ifdefstring{\OTTB@header}{editorial}{\OTHeaderFamily}{}\thepage}}
+
+% Explicit running context works in the existing OT article-based classes.
+% This sets the mark only: it never changes section or equation counters.
+\newcommand{\OTChapterHeader}[2]{%
+  \markboth{Chapter #1\space\textperiodcentered\space #2}{}%
+}
+\newcommand{\OTRunningHeader}[1]{\markboth{#1}{}}
+
+\newcommand{\OTTB@headerfields}{%
+  \fancyhf{}%
+  \ifOTTB@mirror
+    \fancyhead[LE,RO]{\OTPageNumber}%
+    \fancyhead[LO,RE]{\OTHeaderFont{\leftmark}}%
+  \else
+    \fancyhead[L]{\OTHeaderFont{\leftmark}}%
+    \fancyhead[R]{\OTPageNumber}%
+  \fi
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+}
+\ifdefstring{\OTTB@header}{keep}{}{%
+  \fancypagestyle{ottextbook}{\OTTB@headerfields}%
+  \AtBeginDocument{%
+    \ifdim\headheight<12pt\setlength{\headheight}{12pt}\fi
+    % book/report: chapter marks update automatically, without section titles.
+    \@ifundefined{chapter}{%
+      \renewcommand{\sectionmark}[1]{}%
+      \renewcommand{\subsectionmark}[1]{}%
+    }{%
+      \renewcommand{\chaptermark}[1]{%
+        \ifnumgreater{\value{secnumdepth}}{-1}{%
+          \@ifundefined{if@mainmatter}{\OTChapterHeader{\thechapter}{#1}}{%
+            \if@mainmatter\OTChapterHeader{\thechapter}{#1}%
+            \else\OTRunningHeader{#1}\fi}%
+        }{\OTRunningHeader{#1}}}%
+      \renewcommand{\sectionmark}[1]{}%
+    }%
+    \pagestyle{ottextbook}%
+    \fancypagestyle{plain}{\OTTB@headerfields}%
+  }%
+}
+
+% Small optional annotations. Highlight one short phrase per invocation;
+% this lightweight command is an unbreakable box, not a paragraph highlighter.
+\newcommand{\OTHighlight}[1]{%
+  {\setlength{\fboxsep}{0.6pt}\colorbox{OTHighlightTint}{\strut #1}}}
+\newcommand{\OTMarginMark}[1]{%
+  \marginpar{\centering\color{OTAnnotationTeal}\setlength{\unitlength}{1pt}%
+    \begin{picture}(16,16)
+      \linethickness{0.35pt}\put(8,8){\circle{15}}%
+      \put(8,8){\makebox(0,0){\normalfont\fontsize{7}{8}\selectfont #1}}%
+    \end{picture}}}
+\endinput

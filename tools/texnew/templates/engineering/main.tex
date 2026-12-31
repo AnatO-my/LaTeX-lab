@@ -1,0 +1,22 @@
+% {{title}} - created {{date}} with texnew, using LaTeX-lab (otengineering)
+
+\documentclass{otengineering}
+\graphicspath{{figures/}}
+\usepackage{mymacros}
+% texnew:kits  <- `texnew add kit physics` (etc.) puts \usepackage lines here
+
+\projectname{{{title}}}
+\projectid{{{projectid}}}
+\projectversion{0.1}
+\projectstatus{\statusseed}
+\projectcategory{{{category}}}
+\projectstarted{{{date}}}
+\projectupdated{\today}
+
+\begin{document}
+\makeotengtitle
+
+\input{sections/01-overview}
+% texnew:sections  <- `texnew add section "Title"` puts new sections above this line
+
+\end{document}

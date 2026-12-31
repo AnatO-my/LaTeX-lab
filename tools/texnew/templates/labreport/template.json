@@ -1,0 +1,45 @@
+{
+  "description": "Lab report on LaTeX-lab's otscience class: experiment details, aim to conclusion, data tables and plots.",
+  "uses": [
+    "otscience",
+    "otbib",
+    "otplots"
+  ],
+  "folder": "labreports",
+  "main": "main.tex",
+  "bib": "references.bib",
+  "parts_kind": "section",
+  "starter": [
+    "sections/01-aim",
+    "sections/02-theory",
+    "sections/03-procedure",
+    "sections/04-results",
+    "sections/05-discussion"
+  ],
+  "fields": [
+    {
+      "key": "course",
+      "prompt": "Course (e.g. PHY 104; Enter to leave off)"
+    },
+    {
+      "key": "experiment",
+      "prompt": "Experiment number (e.g. 3; Enter to leave off)"
+    },
+    {
+      "key": "partners",
+      "prompt": "Lab partners (Enter to leave off)"
+    },
+    {
+      "key": "instructor",
+      "prompt": "Instructor / demonstrator (Enter to leave off)"
+    }
+  ],
+  "add": {
+    "section": {
+      "dir": "sections",
+      "marker": "% texnew:sections",
+      "line": "\\input{{{path}}}",
+      "body": "\\section{{{title}}}\n\\label{sec:{{slug}}}\n\n% Write here.\n"
+    }
+  }
+}

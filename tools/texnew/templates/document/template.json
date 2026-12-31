@@ -1,0 +1,32 @@
+{
+  "description": "Report or article on LaTeX-lab's otscience class: abstract, sections, science boxes, references.",
+  "uses": [
+    "otscience",
+    "otbib"
+  ],
+  "aliases": [
+    "report"
+  ],
+  "folder": "documents",
+  "main": "main.tex",
+  "bib": "references.bib",
+  "parts_kind": "section",
+  "starter": [
+    "sections/01-introduction"
+  ],
+  "fields": [],
+  "add": {
+    "section": {
+      "dir": "sections",
+      "marker": "% texnew:sections",
+      "line": "\\input{{{path}}}",
+      "body": "\\section{{{title}}}\n\\label{sec:{{slug}}}\n\n% Write here.\n"
+    },
+    "appendix": {
+      "dir": "appendices",
+      "marker": "% texnew:appendices",
+      "line": "\\input{{{path}}}",
+      "body": "\\section{{{title}}}\n\\label{app:{{slug}}}\n\n% Write here.\n"
+    }
+  }
+}

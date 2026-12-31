@@ -1,0 +1,23 @@
+{
+  "description": "Modular workbook on LaTeX-lab's otscience class: each module builds alone or inside the combined book.",
+  "uses": [
+    "otscience"
+  ],
+  "folder": "workbooks",
+  "main": "main.tex",
+  "bib": "",
+  "parts_kind": "module",
+  "starter": [
+    "modules/01-foundations"
+  ],
+  "fields": [],
+  "macros": false,
+  "add": {
+    "module": {
+      "dir": "modules",
+      "marker": "% texnew:modules",
+      "line": "\\input{{{path}}}",
+      "body": "\\ifdefined\\OTCOMBINED\n\\providecommand{\\OTStarterEndDocument}{}\n\\else\n\\documentclass{otscience}\n\\input{setup.tex}\n\\standalonetitle{{{title}}}{Workbook module}{\\DTMtoday}\n\\begin{document}\n\\maketitle\n\\tableofcontents\n\\newpage\n\\newcommand{\\OTStarterEndDocument}{\\end{document}}\n\\fi\n\n\\section{{{title}}}\n\\label{sec:{{slug}}}\n\n\\begin{definitionboxnosplit}[Core Object]\n  Define the central object of the module here.\n\\end{definitionboxnosplit}\n\n\\begin{practicebox}[Quick Drill]\n  \\qitem Write one example.\n\\end{practicebox}\n\n\\OTStarterEndDocument\n"
+    }
+  }
+}

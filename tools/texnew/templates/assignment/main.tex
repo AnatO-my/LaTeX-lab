@@ -1,0 +1,22 @@
+% {{title}} - created {{date}} with texnew, using LaTeX-lab (otscience)
+
+\documentclass{otscience}
+% otpractice (question boxes, \otgiven, \find, \strategy, \otmarks) comes with the class bundle.
+\usepackage{mymacros}
+% texnew:kits  <- `texnew add kit physics` (etc.) puts \usepackage lines here
+
+\newenvironment{solutionbox}[1][Solution]
+  {\begin{otscibox}[#1]{OTGreen}}{\end{otscibox}}
+
+\otsciencepagestyle{{{course}}}
+\title{\textbf{{{title}}}}
+\author{{{author}}}
+\date{Due: {{due}}}
+
+\begin{document}
+\maketitle
+
+\input{questions/01-question}
+% texnew:questions  <- `texnew add question "Title"` puts new questions above this line
+
+\end{document}

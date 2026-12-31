@@ -1,0 +1,25 @@
+% {{title}} - created {{date}} with texnew, using LaTeX-lab (otscience)
+
+\documentclass{otscience}
+% The class loads its companion bundle (otnotation, otmath, otphysics, ...).
+% For a lean build: \documentclass[minimal]{otscience} and load what you need.
+\usepackage{otbib}
+\otbibliography{references.bib}
+\graphicspath{{figures/}}
+\usepackage{mymacros}
+% texnew:kits  <- `texnew add kit physics` (etc.) puts \usepackage lines here
+
+\title{\textbf{{{title}}}}
+\author{{{author}}}
+\date{\today}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+\input{sections/01-concept}
+% texnew:sections  <- `texnew add section "Title"` puts new sections above this line
+
+\printotbibliography
+\end{document}

@@ -1,0 +1,27 @@
+% texnew physics kit - added by `texnew add kit physics`. Examples: examples/kit-physics.tex
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{texnew-kit-physics}[2026/12/18 texnew physics kit]
+
+% Units and uncertainties: \qty{9.81 +- 0.02}{\metre\per\second\squared}, \num{6.02e23}, \unit{\kilo\gram}
+\RequirePackage{siunitx}
+\sisetup{separate-uncertainty = true, per-mode = symbol, exponent-product = \times}
+
+% Shorthands: \ab(x) auto-sized brackets; Dirac notation \bra<\psi|  \ket|\phi>  \braket<\psi|\phi>
+\RequirePackage{physics2}
+\usephysicsmodule{ab, ab.braket}
+% Derivatives: \odv{y}{x}, \pdv{f}{x,y}, \odv[order=2]{x}{t}
+\RequirePackage{derivative}
+
+% Feynman diagrams (automatic layout needs LuaLaTeX; place vertices yourself under pdfLaTeX)
+\IfFileExists{tikz-feynman.sty}{\RequirePackage[compat=1.1.0]{tikz-feynman}}{}
+
+% Graphs and best-fit lines from data/*.csv
+\RequirePackage{pgfplots}
+\RequirePackage{pgfplotstable}
+\pgfplotsset{compat=1.17}
+
+% \percenterror{measured}{accepted} -> 0.23 %  (absolute percentage error, 2 decimal places)
+\newcommand{\percenterror}[2]{%
+  \num[round-mode = places, round-precision = 2]{\fpeval{abs((#1) - (#2)) / abs(#2) * 100}}\,\%}
+
+\endinput

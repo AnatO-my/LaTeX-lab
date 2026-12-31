@@ -20,33 +20,45 @@ a `\providecommand`-style definition, whose meaning can depend on load order;
 | `src/classes/physicsquiz.cls` | article | babel, fontenc, inputenc, geometry, amsmath, amssymb, graphicx, lmodern, xcolor, multicol, enumitem, fancyhdr, titlesec, tcolorbox, siunitx, hyperref, bookmark, caption, subcaption, float, booktabs, array, hyphenat, xsim | — | — |
 | `src/classes/studentnotes.cls` | article | geometry, amsmath, amssymb, amsthm, xcolor, tikz, eso-pic, fancyhdr, titlesec, tcolorbox, marginnote, hyperref, enumitem, lmodern, fontenc, microtype, witharrows, graphicx, cancel, booktabs, array | — | `\studentnotes@dotgridimage` |
 | `src/legacy/otscience.sty` | — | xcolor, amsmath, amssymb, mathtools, physics, siunitx, tcolorbox, tikz, enumitem, booktabs, tabularx, array, hyperref, cleveref | — | — |
+| `src/packages/beamerthemeot.sty` | — | otcolors | — | — |
 | `src/packages/ot-projects.sty` | — | longtable, needspace, array, hyperref | — | — |
 | `src/packages/otaccess.sty` | — | otcolors, iftex | tagpdf | — |
 | `src/packages/otbib.sty` | — | otcolors, biblatex | — | — |
 | `src/packages/otboxes.sty` | — | otcolors, needspace, tcolorbox | — | — |
-| `src/packages/otcircuits.sty` | — | otcolors, circuitikz, tcolorbox | — | — |
-| `src/packages/otcode.sty` | — | otcolors, iftex, listings, tcolorbox, fvextra | — | — |
+| `src/packages/otcheatsheet.sty` | — | otcolors, tcolorbox, multicol, enumitem, tikz | — | — |
+| `src/packages/otchem.sty` | — | otcolors, siunitx, mhchem, chemfig, tcolorbox, modiagram | — | — |
+| `src/packages/otcircuits.sty` | — | otcolors, circuitikz, tcolorbox, tikz-timing, karnaugh-map | — | — |
+| `src/packages/otcode.sty` | — | otcolors, iftex, listings, tcolorbox, algorithm, algpseudocodex, minted, fvextra | — | — |
 | `src/packages/otcolors.sty` | — | xcolor | — | — |
 | `src/packages/otcoordinates.sty` | — | amsmath, amssymb, bm | — | — |
 | `src/packages/otcore.sty` | — | otcolors, otlayout, tabularx, array, datetime2 | — | — |
+| `src/packages/otcornell.sty` | — | otcolors, tcolorbox, tikz | — | — |
+| `src/packages/otcv.sty` | — | otcolors, tikz, titlesec | fontawesome5, fontawesome7 | — |
+| `src/packages/otdeco.sty` | — | otcolors, graphicx, amsmath, tikz, tcolorbox | — | — |
 | `src/packages/oteeereport.sty` | — | setspace, fix-cm, caption, float, booktabs, pgfkeys, biblatex | — | — |
 | `src/packages/otemphasis.sty` | — | otcolors | — | — |
 | `src/packages/otfigures.sty` | — | otcolors, tikz | — | — |
 | `src/packages/otforms.sty` | — | otcolors, hyperref | — | — |
 | `src/packages/otindex.sty` | — | otcolors, imakeidx | — | — |
+| `src/packages/otjournal.sty` | — | otcolors | — | — |
 | `src/packages/otlayout.sty` | — | otcolors, geometry, titlesec, fancyhdr, enumitem | — | — |
-| `src/packages/otmath.sty` | — | amsmath, amssymb, amsthm, mathtools, kvoptions, otmathboxes | — | — |
+| `src/packages/otmath.sty` | — | amsmath, amssymb, amsthm, mathtools, kvoptions, tikz-cd, tkz-euclide, nicematrix, otmathboxes | — | — |
 | `src/packages/otmathboxes.sty` | — | otcolors, tcolorbox | — | — |
 | `src/packages/otnotation.sty` | — | amsmath, amssymb, bm, siunitx, otemphasis | — | — |
-| `src/packages/otphysics.sty` | — | amsmath, amssymb, bm, siunitx | — | — |
-| `src/packages/otplots.sty` | — | otcolors, pgfplots | — | — |
+| `src/packages/otphysics.sty` | — | amsmath, amssymb, bm, siunitx, tikz-feynman | — | — |
+| `src/packages/otplanner.sty` | — | otcolors, tikz | — | — |
+| `src/packages/otplots.sty` | — | otcolors, pgfplots, pgfplotstable, booktabs | — | — |
+| `src/packages/otposter-theme.sty` | — | otcolors | — | — |
 | `src/packages/otpractice.sty` | — | otboxes, enumitem | — | — |
-| `src/packages/otprofiles.sty` | — | kvoptions, etoolbox, environ, xcolor, iftex, fontspec, fontenc, inputenc, draftwatermark | — | — |
+| `src/packages/otprofiles.sty` | — | etoolbox, environ, xcolor, iftex, fontspec, fontenc, inputenc, draftwatermark | — | — |
+| `src/packages/otreportpages.sty` | — | — | — | — |
 | `src/packages/otreproduce.sty` | — | otcolors, amsmath, tcolorbox | — | `#1` |
 | `src/packages/otsciboxes.sty` | — | otboxes | — | — |
 | `src/packages/otscience-theme.sty` | — | otcolors, otlayout, siunitx | — | — |
+| `src/packages/otsiwes.sty` | — | longtable, booktabs, array | — | — |
 | `src/packages/otsymbols.sty` | — | otcolors, inputenc, fontenc, glossaries-extra, longtable, glossary-longextra | — | — |
 | `src/packages/ottensors.sty` | — | amsmath, amssymb, bm | — | — |
+| `src/packages/ottextbook.sty` | — | kvoptions, etoolbox, xcolor, fancyhdr, iftex, microtype, amsmath, fontenc, mathpazo, fontspec, unicode-math, helvet, geometry, titlesec | — | — |
 | `src/packages/ottheme.sty` | — | otcolors, hyperref | — | — |
 
 ## Names defined in more than one file
@@ -64,9 +76,10 @@ a `\providecommand`-style definition, whose meaning can depend on load order;
 | `examplebox` | `src/legacy/otscience.sty`, `src/packages/otsciboxes.sty` |
 | `experimentbox` | `src/legacy/otscience.sty`, `src/packages/otsciboxes.sty` |
 | `find` | `src/legacy/otscience.sty`, `src/packages/otpractice.sty` |
+| `footrulewidth` | `src/packages/oteeereport.sty`, `src/packages/ottextbook.sty` |
 | `formulabox` | `src/legacy/otscience.sty`, `src/packages/otsciboxes.sty` |
 | `gpe` | `src/legacy/otscience.sty`, `src/packages/otphysics.sty` |
-| `headrulewidth` | `src/classes/physicsquiz.cls`, `src/classes/studentnotes.cls`, `src/packages/oteeereport.sty`, `src/packages/otlayout.sty` |
+| `headrulewidth` | `src/classes/physicsquiz.cls`, `src/classes/studentnotes.cls`, `src/packages/oteeereport.sty`, `src/packages/otlayout.sty`, `src/packages/ottextbook.sty` |
 | `intuitionbox` | `src/legacy/otscience.sty`, `src/packages/otsciboxes.sty` |
 | `ke` | `src/legacy/otscience.sty`, `src/packages/otphysics.sty` |
 | `lawbox` | `src/legacy/otscience.sty`, `src/packages/otsciboxes.sty` |
@@ -99,6 +112,7 @@ a `\providecommand`-style definition, whose meaning can depend on load order;
 | `\definitionautorefname` | `src/classes/studentnotes.cls` |
 | `\exampleautorefname` | `src/classes/otscience.cls` |
 | `\exampleautorefname` | `src/classes/studentnotes.cls` |
+| `\otdesignruleautorefname` | `src/classes/otbook.cls` |
 | `\unit` | `src/classes/physicsquiz.cls` |
 
 ## Per-file inventory
@@ -108,7 +122,7 @@ a `\providecommand`-style definition, whose meaning can depend on load order;
 * **Kind / version:** class, `2026/11/11 v0.3 OT Personal Book Class`
 * **Options:** `chaptertheorems`, `minimal`
 * **Load-time effects:** `geometry`, `titleformat`, `AtBeginDocument`
-* **Commands:** `bookedition` (undocumented), `booksubtitle` (undocumented), `makeotbookdedication` (undocumented), `makeotbooktitle` (undocumented), `otbookepigraph`, `otcaveat` (undocumented), `otmarginnote` (undocumented), `otpracticehint` (undocumented), `otremark` (undocumented), `otsideinfo` (undocumented), `theotdesignrule` (undocumented) ↻renew
+* **Commands:** `bookedition` (undocumented), `booksubtitle` (undocumented), `makeotbookdedication` (undocumented), `makeotbooktitle` (undocumented), `otbookepigraph`, `otcaveat` (undocumented), `otdesignruleautorefname` (undocumented) ⚠provide, `otmarginnote` (undocumented), `otpracticehint` (undocumented), `otremark` (undocumented), `otsideinfo` (undocumented), `theotdesignrule` (undocumented) ↻renew
 * **Environments:** `chaptergoals`, `chapteroverview` (undocumented), `designrule` (undocumented), `designrulenosplit` (undocumented), `reflectionbox`
 * **Counters:** `otdesignrule`
 * **Colours:** —
@@ -148,7 +162,7 @@ a `\providecommand`-style definition, whose meaning can depend on load order;
 * **Kind / version:** class, `2026/06/06 Student Personal Notes Class`
 * **Options:** —
 * **Load-time effects:** `hypersetup`, `geometry`, `pagestyle`, `titleformat`, `setlist`, `setlength`
-* **Commands:** `arrowcomment` (undocumented), `colvec`, `definitionautorefname` (undocumented) ⚠provide, `dotgridbackground` (undocumented), `exampleautorefname` (undocumented) ⚠provide, `formulanote` (undocumented), `formularef`, `headrulewidth` (undocumented) ↻renew, `makenotetitle`, `noteauthor` (undocumented) ↻renew, `notebox` (undocumented), `notecourse` (undocumented) ↻renew, `notedate` (undocumented) ↻renew, `notetitle` (undocumented) ↻renew, `reasonarrow`, `refnote` (undocumented), `remembernote` (undocumented), `setdotgridbackgroundimage`, `setnoteauthor`, `setnotecourse`, `setnotedate`, `setnotetitle`, `steparrow`, `stepnote` (undocumented), `studentnotes@dotgridimage` (internal) ↻renew, `studentnotes@imagedotgridbackground` (internal), `studentnotes@tikzdotgridbackground` (internal), `subarrow`, `theformula` (undocumented) ↻renew, `theHformula` (undocumented) ↻renew, `theoremnote` (undocumented), `usedotgrid`
+* **Commands:** `arrowcomment` (undocumented), `colvec`, `definitionautorefname` (undocumented) ⚠provide, `dotgridbackground` (undocumented), `exampleautorefname` (undocumented) ⚠provide, `formulanote` (undocumented), `formularef`, `headrulewidth` (undocumented) ↻renew, `makenotetitle`, `noteauthor` (undocumented) ↻renew, `notebox` (undocumented), `notecourse` (undocumented) ↻renew, `notedate` (undocumented) ↻renew, `notetitle` (undocumented) ↻renew, `reasonarrow`, `refnote` (undocumented), `remembernote` (undocumented), `setdotgridbackgroundimage`, `setnoteauthor`, `setnotecourse`, `setnotedate`, `setnotetitle`, `steparrow`, `stepnote` (undocumented), `studentnotes@dotgridimage` (internal) ↻renew, `studentnotes@drawnote` (internal), `studentnotes@imagedotgridbackground` (internal), `studentnotes@initnote` (internal), `studentnotes@tikzdotgridbackground` (internal), `subarrow`, `theformula` (undocumented) ↻renew, `theHformula` (undocumented) ↻renew, `theoremnote` (undocumented), `usedotgrid`
 * **Environments:** `definition`, `example`, `importantnote` (undocumented), `namedformula`, `personalnote` (undocumented), `quicknote` (undocumented), `theorem`
 * **Counters:** `formula`
 * **Colours:** `DotGrey`, `NoteBlue`, `SoftBlue`, `SoftGreen`, `SoftYellow`
@@ -162,6 +176,16 @@ a `\providecommand`-style definition, whose meaning can depend on load order;
 * **Environments:** `definitionbox` (undocumented), `derivationbox` (undocumented), `examplebox` (undocumented), `experimentbox` (undocumented), `formulabox`, `intuitionbox` (undocumented), `lawbox` (undocumented), `otscibox`, `summarybox` (undocumented), `theorembox` (undocumented), `warningbox` (undocumented)
 * **Counters:** —
 * **Colours:** `OTBlue`, `OTDark`, `OTGreen`, `OTLight`, `OTMuted`, `OTOrange`, `OTPurple`, `OTRed`, `OTTeal`, `OTYellow`
+
+### `src/packages/beamerthemeot.sty`
+
+* **Kind / version:** package, `2026/12/18 v0.1 OT Beamer Theme`
+* **Options:** —
+* **Load-time effects:** —
+* **Commands:** —
+* **Environments:** —
+* **Counters:** —
+* **Colours:** —
 
 ### `src/packages/ot-projects.sty`
 
@@ -203,22 +227,42 @@ a `\providecommand`-style definition, whose meaning can depend on load order;
 * **Counters:** —
 * **Colours:** —
 
-### `src/packages/otcircuits.sty`
+### `src/packages/otcheatsheet.sty`
 
-* **Kind / version:** package, `2026/09/10 v0.1 OT Circuit Diagrams`
+* **Kind / version:** package, `2026/12/18 v0.1 OT Cheat Sheets`
+* **Options:** —
+* **Load-time effects:** `setlist`, `setlength`, `AtBeginDocument`
+* **Commands:** `otcheatsheet@colour` (internal), `otcheatsheet@nextcolour` (internal), `otcheatsheetcompact` (undocumented), `otcheatsheetsetup` (undocumented), `otcheatsheettitle` (undocumented)
+* **Environments:** `card`, `otcard` (undocumented)
+* **Counters:** `otcheatsheet@card`
+* **Colours:** —
+
+### `src/packages/otchem.sty`
+
+* **Kind / version:** package, `2026/12/18 v0.1 OT Chemistry`
 * **Options:** —
 * **Load-time effects:** —
-* **Commands:** —
+* **Commands:** `otchemsetup` (undocumented)
+* **Environments:** `otreaction` (undocumented)
+* **Counters:** —
+* **Colours:** —
+
+### `src/packages/otcircuits.sty`
+
+* **Kind / version:** package, `2026/12/18 v0.2 OT Circuit Diagrams`
+* **Options:** —
+* **Load-time effects:** —
+* **Commands:** `otcircuitssetup` (undocumented)
 * **Environments:** `otcircuit` (undocumented), `otschembox` (undocumented)
 * **Counters:** —
 * **Colours:** —
 
 ### `src/packages/otcode.sty`
 
-* **Kind / version:** package, `2026/11/11 v0.2 OT Code and Algorithms`
+* **Kind / version:** package, `2026/12/18 v0.3 OT Code and Algorithms`
 * **Options:** —
 * **Load-time effects:** —
-* **Commands:** `otinputcode` (undocumented)
+* **Commands:** `otcodesetup` (undocumented), `otinputcode` (undocumented)
 * **Environments:** `otalgorithm` (undocumented), `otcode`, `otterminal` (undocumented), `otunicodecode` (undocumented)
 * **Counters:** —
 * **Colours:** —
@@ -252,6 +296,36 @@ a `\providecommand`-style definition, whose meaning can depend on load order;
 * **Environments:** —
 * **Counters:** —
 * **Colours:** —
+
+### `src/packages/otcornell.sty`
+
+* **Kind / version:** package, `2026/12/18 v0.1 OT Cornell Notes`
+* **Options:** —
+* **Load-time effects:** —
+* **Commands:** `otcornellrule` (undocumented), `otcue` (undocumented), `otlecture` (undocumented)
+* **Environments:** `lecturesummary` (undocumented), `otlecturesummary` (undocumented)
+* **Counters:** —
+* **Colours:** —
+
+### `src/packages/otcv.sty`
+
+* **Kind / version:** package, `2026/12/18 v0.1 OT Curriculum Vitae`
+* **Options:** —
+* **Load-time effects:** `titleformat`, `AtBeginDocument`
+* **Commands:** `faIcon` (undocumented), `otcvcontact` (undocumented), `otcventry` (undocumented), `otcvheader` (undocumented), `otcvsections` (undocumented), `otcvskills` (undocumented)
+* **Environments:** —
+* **Counters:** —
+* **Colours:** —
+
+### `src/packages/otdeco.sty`
+
+* **Kind / version:** package, `2026/12/18 v0.1 OT Decorations`
+* **Options:** —
+* **Load-time effects:** —
+* **Commands:** `otclippedformula` (undocumented), `otcourse` (undocumented), `otdeco@clipcard` (internal), `otdeco@course` (internal), `otdeco@defpalette` (internal), `otdeco@formula` (internal), `otdeco@semester` (internal), `otdeco@student` (internal), `otdeco@topic` (internal), `otdecosetup` (undocumented), `otkeyformula` (undocumented), `otmakecover` (undocumented), `otpalette` (undocumented), `otpaper` (undocumented), `otpaperclip` (undocumented), `otsemester` (undocumented), `otstudent` (undocumented), `ottapedphoto` (undocumented), `ottopic` (undocumented), `otwashi` (undocumented), `otwashitape` (undocumented)
+* **Environments:** `ottapednote` (undocumented)
+* **Counters:** —
+* **Colours:** `OTDecoAccent`, `OTDecoBottom`, `OTDecoCard`, `OTDecoMetal`, `OTDecoTapeA`, `OTDecoTapeB`, `OTDecoTop`
 
 ### `src/packages/oteeereport.sty`
 
@@ -303,6 +377,16 @@ a `\providecommand`-style definition, whose meaning can depend on load order;
 * **Counters:** —
 * **Colours:** —
 
+### `src/packages/otjournal.sty`
+
+* **Kind / version:** package, `2026/12/18 v0.1 OT Journal Entries`
+* **Options:** —
+* **Load-time effects:** —
+* **Commands:** `otentry` (undocumented), `otjournaltag` (undocumented)
+* **Environments:** —
+* **Counters:** —
+* **Colours:** —
+
 ### `src/packages/otlayout.sty`
 
 * **Kind / version:** package, `2026/11/12 v0.1 OT Layout Package`
@@ -315,10 +399,10 @@ a `\providecommand`-style definition, whose meaning can depend on load order;
 
 ### `src/packages/otmath.sty`
 
-* **Kind / version:** package, `2026/11/12 v0.2 OT mathematics macros`
+* **Kind / version:** package, `2026/12/18 v0.3 OT mathematics macros`
 * **Options:** `boxes`, `noboxes`, `theorems`
-* **Load-time effects:** —
-* **Commands:** `adj` (undocumented), `conj` (undocumented), `crossp` (undocumented), `curlcurlid` (undocumented), `curlgradzero` (undocumented), `curlv` (undocumented), `dirder` (undocumented), `divcurlzero` (undocumented), `divv` (undocumented), `dotp` (undocumented), `doublecontract` (undocumented), `evalat` (undocumented), `gradf` (undocumented), `hessian` (undocumented), `imagpart` (undocumented), `innerp` (undocumented), `intab` (undocumented), `lapf` (undocumented), `limto` (undocumented), `otinverse` (undocumented), `outerp` (undocumented), `partialop` (undocumented), `realpart` (undocumented), `series` (undocumented), `transpose` (undocumented)
+* **Load-time effects:** `AtBeginDocument`
+* **Commands:** `adj` (undocumented), `conj` (undocumented), `crossp` (undocumented), `curlcurlid` (undocumented), `curlgradzero` (undocumented), `curlv` (undocumented), `dirder` (undocumented), `divcurlzero` (undocumented), `divv` (undocumented), `dotp` (undocumented), `doublecontract` (undocumented), `evalat` (undocumented), `gradf` (undocumented), `hessian` (undocumented), `imagpart` (undocumented), `innerp` (undocumented), `intab` (undocumented), `lapf` (undocumented), `limto` (undocumented), `otinverse` (undocumented), `otmath@crefname` (internal), `otmath@crefnames` (internal), `otmathsetup` (undocumented), `outerp` (undocumented), `partialop` (undocumented), `realpart` (undocumented), `series` (undocumented), `transpose` (undocumented)
 * **Environments:** `otplaincor` (undocumented), `otplaindef` (undocumented), `otplaindesignrule` (undocumented), `otplainex` (undocumented), `otplainexer` (undocumented), `otplainlemma` (undocumented), `otplainprop` (undocumented), `otplainthm` (undocumented)
 * **Counters:** —
 * **Colours:** —
@@ -338,30 +422,50 @@ a `\providecommand`-style definition, whose meaning can depend on load order;
 * **Kind / version:** package, `2026/11/12 v0.2 OT notation macros`
 * **Options:** `noemphasis`
 * **Load-time effects:** —
-* **Commands:** `absval` (undocumented), `bracee` (undocumented), `bracket`, `C` ⚠provide, `const` (undocumented), `ddx` (undocumented), `diag` (undocumented), `dvx` (undocumented), `ephi` (undocumented), `er` (undocumented), `erho` (undocumented), `etheta` (undocumented), `ez` (undocumented), `idten` (undocumented), `ihat` (undocumented), `im` (undocumented), `jhat` (undocumented), `kernel` (undocumented), `khat` (undocumented), `lap` (undocumented), `mat` (undocumented), `N` (undocumented) ⚠provide, `normval` (undocumented), `otdiff` (undocumented), `otgrad` (undocumented), `otmean` (undocumented), `otrank` (undocumented), `ottrace` (undocumented), `paren` (undocumented), `pdd` (undocumented), `pdvx` (undocumented), `Q` (undocumented) ⚠provide, `R` ⚠provide, `sgn` (undocumented), `spanop` (undocumented), `ten`, `uvect` (undocumented), `vect` (undocumented), `vectorq` (undocumented), `Z` (undocumented) ⚠provide
+* **Commands:** `absval` (undocumented), `bracee` (undocumented), `bracket`, `C` ⚠provide, `const` (undocumented), `ddx` (undocumented), `diag` (undocumented), `dvx` (undocumented), `ephi` (undocumented), `er` (undocumented), `erho` (undocumented), `etheta` (undocumented), `ez` (undocumented), `idten` (undocumented), `ihat` (undocumented), `im` (undocumented), `jhat` (undocumented), `kernel`, `khat` (undocumented), `lap` (undocumented), `mat` (undocumented), `N` (undocumented) ⚠provide, `normval` (undocumented), `otdiff` (undocumented), `otgrad` (undocumented), `otmean` (undocumented), `otrank` (undocumented), `ottrace` (undocumented), `paren` (undocumented), `pdd` (undocumented), `pdvx` (undocumented), `Q` (undocumented) ⚠provide, `R` ⚠provide, `sgn` (undocumented), `spanop` (undocumented), `ten`, `uvect` (undocumented), `vect` (undocumented), `vectorq` (undocumented), `Z` (undocumented) ⚠provide
 * **Environments:** —
 * **Counters:** —
 * **Colours:** —
 
 ### `src/packages/otphysics.sty`
 
-* **Kind / version:** package, `2026/11/12 v0.2 OT physics macros`
+* **Kind / version:** package, `2026/12/18 v0.3 OT physics macros`
 * **Options:** —
 * **Load-time effects:** —
-* **Commands:** `accel` (undocumented), `AmpereMaxwell` (undocumented), `angaccel` (undocumented), `angmomentum` (undocumented), `angvel` (undocumented), `Bfield` (undocumented), `Dfield` (undocumented), `Efield` (undocumented), `energymass` (undocumented), `enthalpy` (undocumented), `entropydef` (undocumented), `Faraday` (undocumented), `FirstLaw` (undocumented), `GaussB` (undocumented), `GaussE` (undocumented), `gibbs` (undocumented), `gpe` (undocumented), `helmholtz` (undocumented), `Hfield` (undocumented), `Hooke` (undocumented), `IdealGas` (undocumented), `Jcurrent` (undocumented), `ke` (undocumented), `lightspeed` (undocumented), `lorentzfactor` (undocumented), `LorentzForce` (undocumented), `momentum` (undocumented), `netforce` (undocumented), `NewtonSecond` (undocumented), `otforce` (undocumented), `position`, `relenergy` (undocumented), `rhocharge` (undocumented), `rolling` (undocumented), `rotke` (undocumented), `spacetimeinterval` (undocumented), `torque` (undocumented), `velocity` (undocumented)
+* **Commands:** `accel` (undocumented), `AmpereMaxwell` (undocumented), `angaccel` (undocumented), `angmomentum` (undocumented), `angvel` (undocumented), `Bfield` (undocumented), `Dfield` (undocumented), `Efield` (undocumented), `energymass` (undocumented), `enthalpy` (undocumented), `entropydef` (undocumented), `Faraday` (undocumented), `FirstLaw` (undocumented), `GaussB` (undocumented), `GaussE` (undocumented), `gibbs` (undocumented), `gpe` (undocumented), `helmholtz` (undocumented), `Hfield` (undocumented), `Hooke` (undocumented), `IdealGas` (undocumented), `Jcurrent` (undocumented), `ke` (undocumented), `lightspeed` (undocumented), `lorentzfactor` (undocumented), `LorentzForce` (undocumented), `momentum` (undocumented), `netforce` (undocumented), `NewtonSecond` (undocumented), `otforce` (undocumented), `otpercenterror` (undocumented), `otphysicssetup` (undocumented), `position`, `relenergy` (undocumented), `rhocharge` (undocumented), `rolling` (undocumented), `rotke` (undocumented), `spacetimeinterval` (undocumented), `torque` (undocumented), `velocity` (undocumented)
 * **Environments:** —
 * **Counters:** —
+* **Colours:** —
+
+### `src/packages/otplanner.sty`
+
+* **Kind / version:** package, `2026/12/18 v0.1 OT Semester Planner`
+* **Options:** —
+* **Load-time effects:** `AtBeginDocument`
+* **Commands:** `otclassslot` (undocumented), `otdeadline` (undocumented), `otplanner@dlitem` (internal), `otplanner@month` (internal), `otplanner@open` (internal), `otplanner@start` (internal), `otplannermonths` (undocumented), `otplannertitle` (undocumented)
+* **Environments:** `ottimetable` (undocumented), `timetable` (undocumented)
+* **Counters:** `otplanner@slot`
 * **Colours:** —
 
 ### `src/packages/otplots.sty`
 
-* **Kind / version:** package, `2026/09/10 v0.1 OT Data Plots`
+* **Kind / version:** package, `2026/12/18 v0.2 OT Data Plots`
 * **Options:** —
 * **Load-time effects:** —
-* **Commands:** `otplotdata` (undocumented), `otplotfunction` (undocumented)
+* **Commands:** `otcsvtable` (undocumented), `otplotdata` (undocumented), `otplotfunction` (undocumented), `otplotssetup` (undocumented)
 * **Environments:** —
 * **Counters:** —
 * **Colours:** —
+
+### `src/packages/otposter-theme.sty`
+
+* **Kind / version:** package, `2026/12/18 v0.1 OT Poster Theme Preset`
+* **Options:** —
+* **Load-time effects:** —
+* **Commands:** `otpostertitlecolour` (undocumented)
+* **Environments:** —
+* **Counters:** —
+* **Colours:** `OTPosterNote`, `OTPosterTitle`, `backgroundcolor`, `blockbodybgcolor`, `blockbodyfgcolor`, `blocktitlebgcolor`, `blocktitlefgcolor`, `colorOne`, `colorThree`, `colorTwo`, `framecolor`, `innerblockbodybgcolor`, `innerblockbodyfgcolor`, `innerblocktitlebgcolor`, `innerblocktitlefgcolor`, `notebgcolor`, `notefgcolor`, `notefrcolor`, `titlebgcolor`, `titlefgcolor`
 
 ### `src/packages/otpractice.sty`
 
@@ -376,12 +480,22 @@ a `\providecommand`-style definition, whose meaning can depend on load order;
 ### `src/packages/otprofiles.sty`
 
 * **Kind / version:** package, `2026/09/11 v0.3 OT Build Profiles`
-* **Options:** `mode`, `print`, `watermark`
+* **Options:** —
 * **Load-time effects:** `hypersetup`, `AtBeginDocument`
-* **Commands:** `ot@check@mode` (internal), `otcurrentmode` (undocumented), `othideenvironment` (undocumented), `otifmode` (undocumented), `otifprint` (undocumented)
+* **Commands:** `ot@check@mode` (internal), `otcurrentmode` (undocumented), `othideenvironment` (undocumented), `otifmode` (undocumented), `otifprint` (undocumented), `OTPRF@setmode` (internal)
 * **Environments:** —
 * **Counters:** —
 * **Colours:** `OTBlue`, `OTDark`, `OTGreen`, `OTMuted`, `OTOrange`, `OTPurple`, `OTRed`, `OTTeal`
+
+### `src/packages/otreportpages.sty`
+
+* **Kind / version:** package, `2026/12/18 v0.1 OT Report Pages`
+* **Options:** —
+* **Load-time effects:** —
+* **Commands:** `otdedication` (undocumented), `otreportpages@heading` (internal), `otsignature` (undocumented), `otsignaturedate` (undocumented)
+* **Environments:** `otcertification` (undocumented), `otdeclaration` (undocumented)
+* **Counters:** —
+* **Colours:** —
 
 ### `src/packages/otreproduce.sty`
 
@@ -413,6 +527,16 @@ a `\providecommand`-style definition, whose meaning can depend on load order;
 * **Counters:** —
 * **Colours:** —
 
+### `src/packages/otsiwes.sty`
+
+* **Kind / version:** package, `2026/12/18 v0.1 OT SIWES Report Helpers`
+* **Options:** —
+* **Load-time effects:** —
+* **Commands:** `otlogbookweek` (undocumented), `otsiwesdetails` (undocumented), `otsiwessetup` (undocumented)
+* **Environments:** `otlogbook` (undocumented)
+* **Counters:** —
+* **Colours:** —
+
 ### `src/packages/otsymbols.sty`
 
 * **Kind / version:** package, `2026/11/12 v0.2 OT Symbols and Nomenclature`
@@ -432,6 +556,16 @@ a `\providecommand`-style definition, whose meaning can depend on load order;
 * **Environments:** —
 * **Counters:** —
 * **Colours:** —
+
+### `src/packages/ottextbook.sty`
+
+* **Kind / version:** package, `2026/12/03 v1.1 Optional textbook typography for OT classes`
+* **Options:** `body`, `header`, `headerfont`, `headings`, `layout`, `mirror`, `spacing`
+* **Load-time effects:** `geometry`, `pagestyle`, `titleformat`, `setlength`, `AtBeginDocument`
+* **Commands:** `chaptermark` (undocumented) ↻renew, `footrulewidth` (undocumented) ↻renew, `headrulewidth` (undocumented) ↻renew, `OTChapterHeader`, `OTHeaderFamily` (undocumented), `OTHeaderFont` (undocumented), `OTHeaderLeading` (undocumented), `OTHeaderSize` (undocumented), `OTHeaderTracking` (undocumented), `OTHighlight` (undocumented), `OTMarginMark` (undocumented), `OTPageNumber` (undocumented), `OTRunningHeader` (undocumented), `OTTB@check` (internal), `OTTB@headerfields` (internal), `sectionmark` (undocumented) ↻renew, `subsectionmark` (undocumented) ↻renew
+* **Environments:** —
+* **Counters:** —
+* **Colours:** `OTAnnotationTeal`, `OTHeaderGrey`, `OTHighlightTint`, `OTTextInk`
 
 ### `src/packages/ottheme.sty`
 

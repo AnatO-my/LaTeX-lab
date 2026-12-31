@@ -1,0 +1,44 @@
+{
+  "description": "Multiple-choice quiz bank on LaTeX-lab's physicsquiz class: `build --variant student|teacher|solutions|answerkey`.",
+  "uses": [
+    "physicsquiz"
+  ],
+  "folder": "quizzes",
+  "main": "main.tex",
+  "bib": "",
+  "parts_kind": "question",
+  "starter": [],
+  "fields": [
+    {
+      "key": "course",
+      "prompt": "Course (e.g. PHY 104; Enter to leave off)"
+    }
+  ],
+  "macros": false,
+  "variants": {
+    "student": {
+      "pretex": "\\PassOptionsToClass{student}{physicsquiz}",
+      "jobname": "main-student"
+    },
+    "teacher": {
+      "pretex": "\\PassOptionsToClass{teacher}{physicsquiz}",
+      "jobname": "main-teacher"
+    },
+    "solutions": {
+      "pretex": "\\PassOptionsToClass{solutions}{physicsquiz}",
+      "jobname": "main-solutions"
+    },
+    "answerkey": {
+      "pretex": "\\PassOptionsToClass{answerkey}{physicsquiz}",
+      "jobname": "main-answerkey"
+    }
+  },
+  "add": {
+    "question": {
+      "dir": "bank",
+      "marker": "% texnew:questions",
+      "line": "\\input{{{path}}}",
+      "body": "\\begin{quizquestion}[\n  id={{slug}},\n  topic=general,\n  difficulty=foundation,\n  marks=1,\n  correct=A,\n  tags={general}\n]\n  {{title}}\n  \\choices\n    {Correct answer}\n    {Distractor}\n    {Distractor}\n    {Distractor}\n    {Distractor}\n\\end{quizquestion}\n\\begin{quizsolution}\n  Explain why \\quizcorrectletter\\ is correct.\n\\end{quizsolution}\n"
+    }
+  }
+}

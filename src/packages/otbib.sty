@@ -10,13 +10,20 @@
 
 \RequirePackage{otcolors}
 
-% Load biblatex with biber backend
-\RequirePackage[
-  backend=biber,
-  style=numeric-comp,
-  sorting=none,
-  backref=true
-]{biblatex}
+% Load biblatex with biber backend. If a class has already loaded biblatex
+% (otengineering's eee-report uses the IEEE style), keep its settings.
+\newif\ifotbib@ownstyle
+\@ifpackageloaded{biblatex}{%
+  \PackageInfo{otbib}{biblatex already loaded; keeping its style}%
+}{%
+  \otbib@ownstyletrue
+  \RequirePackage[
+    backend=biber,
+    style=numeric-comp,
+    sorting=none,
+    backref=true
+  ]{biblatex}%
+}
 
 % -----------------------------
 % OT Citation Styling
@@ -28,11 +35,13 @@
 }
 
 % Customize the bibliography appearance
-\ExecuteBibliographyOptions{
-  maxbibnames=99,
-  giveninits=true,
-  uniquename=init
-}
+\ifotbib@ownstyle
+  \ExecuteBibliographyOptions{
+    maxbibnames=99,
+    giveninits=true,
+    uniquename=init
+  }
+\fi
 
 % -----------------------------
 % Author Interface

@@ -1,0 +1,102 @@
+% ============================================================
+% OT CV Package
+% otcv.sty
+% Version: 0.1
+% Purpose: A one- or two-page CV: name header, icon contact line,
+%          dated entries and skill rows
+% ============================================================
+%
+% Section headings keep the document's style until \otcvsections is called
+% (an underline rule in OT colours, no numbers). If otdeco is loaded the
+% name gets a strip of washi tape. Icons come from fontawesome7 or
+% fontawesome5 when installed; without either they are left out with a
+% package warning.
+%
+% Public interface (aliases in brackets, defined only when free):
+%   \otcvheader{<name>}{<tagline>}             [\cvheader]
+%   \otcvcontact{<icon name>}{<text>}          [\cvcontact]  empty text
+%                                              prints nothing
+%   \otcventry{<dates>}{<title>}{<place>}{<details>}   [\cventry]
+%   \otcvskills{<label>}{<items>}              [\cvskills]
+%   \otcvsections                              CV-style section headings
+%
+% Third-party dependencies: tikz, titlesec; fontawesome7 or fontawesome5
+% (optional).
+% ============================================================
+
+\NeedsTeXFormat{LaTeX2e}[2022-06-01]
+\ProvidesPackage{otcv}[2026/12/18 v0.1 OT Curriculum Vitae]
+
+\RequirePackage{otcolors}
+\RequirePackage{tikz}
+\RequirePackage{titlesec}
+
+% -----------------------------
+% Icons (optional third-party fonts)
+% -----------------------------
+\IfFileExists{fontawesome7.sty}
+  {\RequirePackage{fontawesome7}}
+  {\IfFileExists{fontawesome5.sty}
+    {\RequirePackage{fontawesome5}%
+     \PackageInfo{otcv}{fontawesome7 not found; using fontawesome5}}
+    {\PackageWarning{otcv}{No Font Awesome package found;\MessageBreak
+       contact icons are left out}%
+     \newcommand\faIcon[2][]{}}}
+
+\newif\ifotcv@deco
+\AtBeginDocument{\@ifpackageloaded{otdeco}{\otcv@decotrue}{}}
+
+% -----------------------------
+% Header and contact line
+% -----------------------------
+\newcommand\otcvheader[2]{%
+  \noindent\begin{tikzpicture}
+    \node[anchor=west, inner sep=0pt] (otcv name) at (0,0)
+      {\fontsize{26}{30}\selectfont\sffamily\bfseries\color{OTDark}#1};
+    \node[anchor=north west, inner sep=0pt] at ([yshift=-2mm]otcv name.south west)
+      {\large\color{OTBlue}#2};
+    \ifotcv@deco
+      \otwashi[length=3.4cm, width=7mm, angle=-5, pattern=dots]
+        {([xshift=-4mm, yshift=1mm]otcv name.north west)}
+    \fi
+  \end{tikzpicture}\par\medskip}
+
+\newcommand\otcvcontact[2]{%
+  \if\relax\detokenize{#2}\relax\else
+    \mbox{{\color{OTBlue}\faIcon{#1}}\,\,#2}\hspace{1.2em}%
+  \fi}
+
+% -----------------------------
+% Entries and skills
+% -----------------------------
+\newcommand\otcventry[4]{%
+  \par\noindent
+  \begin{minipage}[t]{.2\linewidth}\small\color{OTMuted}#1\end{minipage}%
+  \begin{minipage}[t]{.8\linewidth}
+    \textbf{#2}\if\relax\detokenize{#3}\relax\else, \textit{#3}\fi
+    \if\relax\detokenize{#4}\relax\else\par\small#4\fi
+  \end{minipage}\par\medskip}
+
+\newcommand\otcvskills[2]{%
+  \par\noindent
+  \begin{minipage}[t]{.2\linewidth}\small\bfseries#1\end{minipage}%
+  \begin{minipage}[t]{.8\linewidth}\small#2\end{minipage}\par\smallskip}
+
+% -----------------------------
+% Section style (on request)
+% -----------------------------
+\newcommand\otcvsections{%
+  \setcounter{secnumdepth}{0}%
+  \titleformat{\section}{\large\sffamily\bfseries\color{OTDark}}{}{0pt}{}
+    [\vspace{-.4\baselineskip}{\color{OTBlue!45}\titlerule[.7pt]}]%
+  \titlespacing*{\section}{0pt}{1.1\baselineskip}{.6\baselineskip}}
+
+% -----------------------------
+% Aliases
+% -----------------------------
+\@ifundefined{cvheader}{\NewCommandCopy{\cvheader}{\otcvheader}}{}
+\@ifundefined{cvcontact}{\NewCommandCopy{\cvcontact}{\otcvcontact}}{}
+\@ifundefined{cventry}{\NewCommandCopy{\cventry}{\otcventry}}{}
+\@ifundefined{cvskills}{\NewCommandCopy{\cvskills}{\otcvskills}}{}
+
+\endinput

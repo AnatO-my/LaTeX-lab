@@ -1,0 +1,22 @@
+% Code kit examples (otcode with pseudocode) - copy what you need into your sections.
+\subsection*{Code kit examples}
+
+\begin{otcode}[language=Python]{period.py}
+import math
+
+def period(length, g=9.81):
+    """Small-angle period of a simple pendulum."""
+    return 2 * math.pi * math.sqrt(length / g)
+\end{otcode}
+
+\begin{algorithm}[htbp]
+  \caption{Bisection}
+  \begin{algorithmic}[1]
+    \Require $f(a) f(b) < 0$
+    \While{$b - a > \varepsilon$}
+      \State $m \gets (a + b)/2$
+      \If{$f(a) f(m) \le 0$} \State $b \gets m$ \Else \State $a \gets m$ \EndIf
+    \EndWhile
+    \State \Return $m$
+  \end{algorithmic}
+\end{algorithm}

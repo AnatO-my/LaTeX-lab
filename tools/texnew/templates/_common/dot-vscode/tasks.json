@@ -1,0 +1,38 @@
+{
+  // Ctrl+Shift+B runs "texnew: build". Others: Ctrl+Shift+P > "Run Task".
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "texnew: build",
+      "type": "shell",
+      "command": "texnew build",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "texnew: build and open PDF",
+      "type": "shell",
+      "command": "texnew build --open",
+      "problemMatcher": []
+    },
+    {
+      "label": "texnew: watch (rebuild on save)",
+      "type": "shell",
+      "command": "texnew watch --no-open",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "texnew: status",
+      "type": "shell",
+      "command": "texnew status",
+      "problemMatcher": []
+    },
+    {
+      "label": "texnew: export zip",
+      "type": "shell",
+      "command": "texnew export",
+      "problemMatcher": []
+    }
+  ]
+}

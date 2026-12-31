@@ -1,0 +1,33 @@
+{
+  "description": "Semester planner with otplanner: weekly timetable and month calendars with deadlines.",
+  "uses": [
+    "article",
+    "otcore",
+    "otplanner"
+  ],
+  "folder": "planners",
+  "main": "main.tex",
+  "bib": "",
+  "parts_kind": "",
+  "starter": [],
+  "deadlines": "deadlines.tex",
+  "macros": false,
+  "fields": [
+    {
+      "key": "semester",
+      "prompt": "Semester (e.g. 2026/27 Harmattan)",
+      "default": "{{year}}"
+    },
+    {
+      "key": "start",
+      "prompt": "First month (YYYY-MM)",
+      "default": "{{isomonth}}"
+    },
+    {
+      "key": "months",
+      "prompt": "Number of months",
+      "default": "4"
+    }
+  ],
+  "add": {}
+}

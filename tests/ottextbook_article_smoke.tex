@@ -1,0 +1,16 @@
+% ottextbook defaults in a standard class: header text only, no counter changes.
+\documentclass{article}
+\usepackage{ottextbook}
+\begin{document}
+\OTChapterHeader{3}{Waves}
+\section{First}
+Text with an \OTHighlight{important phrase}.\OTMarginMark{!}
+\ifnum\value{section}=1 \else\PackageError{fixture}{A header command changed the section counter}{}\fi
+\clearpage
+\typeout{OTTEXTBOOK-ARTICLE:[\leftmark]}
+\OTRunningHeader{Summary}
+\section{Second}
+Text.
+\clearpage
+\typeout{OTTEXTBOOK-RUNNING:[\leftmark]}
+\end{document}

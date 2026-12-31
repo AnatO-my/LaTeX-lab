@@ -1,0 +1,246 @@
+% =====================================================================
+%  texnew-deco.sty - washi tape, paperclips and soft pastel covers.
+%
+%  Cover (usually in cover.tex):
+%     \course{Topology}  \topic{Week 3: Compactness}  \palette{mint}
+%     \keyformula{V - E + F = 2}  \semester{Fall 2026}  \student{John Doe}
+%     \makecover
+%  Palettes: mint, peach, lavender, sky, rose, lemon, sage, coral
+%  (\palatte works too.)
+%
+%  In your notes:
+%     \clippedformula{E = mc^2}                 formula on a card with a paperclip
+%     \clippedformula[Euler]{e^{i\pi} + 1 = 0}  ... with your own label
+%     \begin{tapednote}[Title] ... \end{tapednote}   note card held by washi tape
+%     \tapedphoto[0.6\linewidth]{photo.jpg}     photo with taped corners
+%     \washitape[color=coral]                   a strip of tape in the text
+%  Inside your own tikzpicture:
+%     \washi[color=coral, angle=8, length=4cm, width=9mm, opacity=.6,
+%            pattern=plain|stripes|dots|grid]{(x,y)}
+%     \paperclip[angle=-10, scale=.55]{(x,y)}
+%     \draw \clipback;   \draw \clipfront;      the raw paperclip paths
+% =====================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{texnew-deco}[2026/12/19 v1.1 washi tape, paperclips and pastel covers (texnew)]
+
+% True while the cover page is being built, so page backgrounds (texnew class) can skip it
+\newif\ifdeco@coverpage
+
+\RequirePackage{xcolor}
+\RequirePackage{graphicx}
+\RequirePackage{amsmath}
+\RequirePackage{tikz}
+\usetikzlibrary{calc, shadows}
+\RequirePackage{tcolorbox}
+\tcbuselibrary{skins}
+
+% ---------------------------------------------------------------- palettes
+% name, gradient top, gradient bottom, tape A, tape B, accent (text)
+\newcommand\deco@defpalette[6]{%
+  \@namedef{deco@pal@#1}{%
+    \xglobal\definecolor{deco-top}{HTML}{#2}%
+    \xglobal\definecolor{deco-bottom}{HTML}{#3}%
+    \xglobal\definecolor{deco-tapeA}{HTML}{#4}%
+    \xglobal\definecolor{deco-tapeB}{HTML}{#5}%
+    \xglobal\definecolor{deco-accent}{HTML}{#6}}}
+\deco@defpalette{mint}    {EEFAF4}{BFE7D5}{F4A193}{9CCFE4}{2C6A55}
+\deco@defpalette{peach}   {FFF5EE}{FFD1B5}{93CFB0}{F2B8CB}{8A4A2E}
+\deco@defpalette{lavender}{F6F2FC}{D6C8F0}{FFCF96}{A3D8C9}{4A3A79}
+\deco@defpalette{sky}     {F0F8FD}{BCD9F1}{FFDB7E}{F3ADBD}{23507B}
+\deco@defpalette{rose}    {FEF3F5}{F5C4D2}{A9D7C4}{FFDB95}{7A2D47}
+\deco@defpalette{lemon}   {FFFDEF}{FAEA9F}{A1C2E6}{F2AAAA}{6A5810}
+\deco@defpalette{sage}    {F3F6EF}{C9D8BE}{E8A893}{F0DAA0}{3E5234}
+\deco@defpalette{coral}   {FFF4F0}{FFC4B3}{8DD2C3}{FFDF94}{8A392A}
+\definecolor{deco-card}{HTML}{FFFDF8}
+\definecolor{deco-metal}{HTML}{8A9199}
+\definecolor{coral}{HTML}{F88379}
+
+\newcommand\palette[1]{%
+  \@ifundefined{deco@pal@#1}%
+    {\PackageWarning{texnew-deco}{Unknown palette `#1'. Use one of: mint, peach,
+      lavender, sky, rose, lemon, sage, coral. Using mint}\@nameuse{deco@pal@mint}}%
+    {\@nameuse{deco@pal@#1}}}
+\let\palatte\palette
+\palette{mint}
+
+% ---------------------------------------------------------------- cover details
+\newcommand\deco@course{}  \newcommand\course[1]{\gdef\deco@course{#1}}
+\newcommand\deco@topic{}   \newcommand\topic[1]{\gdef\deco@topic{#1}}
+\newcommand\deco@formula{} \newcommand\keyformula[1]{\gdef\deco@formula{#1}}
+\newcommand\deco@semester{}\newcommand\semester[1]{\gdef\deco@semester{#1}}
+\newcommand\deco@student{} \newcommand\student[1]{\gdef\deco@student{#1}}
+
+% ---------------------------------------------------------------- washi tape
+\pgfkeys{/deco/washi/.cd,
+  color/.store in=\deco@w@color,
+  angle/.store in=\deco@w@angle,
+  length/.store in=\deco@w@length,
+  width/.store in=\deco@w@width,
+  opacity/.store in=\deco@w@opacity,
+  pattern/.is choice,
+  pattern/plain/.code={\def\deco@w@pat{0}},
+  pattern/stripes/.code={\def\deco@w@pat{1}},
+  pattern/dots/.code={\def\deco@w@pat{2}},
+  pattern/grid/.code={\def\deco@w@pat{3}},
+  color=deco-tapeA, angle=8, length=4cm, width=9mm, opacity=0.6, pattern=plain}
+
+% \washi[options]{(centre)} - use inside a tikzpicture
+\newcommand\washi[2][]{%
+  \begingroup
+  \pgfkeys{/deco/washi/.cd,#1}%
+  \pgfmathsetmacro\deco@hl{(\deco@w@length)/2/1cm}%   half length (cm)
+  \pgfmathsetmacro\deco@hw{(\deco@w@width)/2/1cm}%    half width (cm)
+  \pgfmathsetmacro\deco@t{\deco@hw/4}%                 tooth height: 4 teeth per torn end
+  \def\deco@tapepath{(-\deco@hl,-\deco@hw) -- (\deco@hl,-\deco@hw)
+    -- ++(.08,\deco@t) -- ++(-.08,\deco@t) -- ++(.08,\deco@t) -- ++(-.08,\deco@t)
+    -- ++(.08,\deco@t) -- ++(-.08,\deco@t) -- ++(.08,\deco@t) -- ++(-.08,\deco@t)
+    -- (-\deco@hl,\deco@hw)
+    -- ++(-.08,-\deco@t) -- ++(.08,-\deco@t) -- ++(-.08,-\deco@t) -- ++(.08,-\deco@t)
+    -- ++(-.08,-\deco@t) -- ++(.08,-\deco@t) -- ++(-.08,-\deco@t) -- ++(.08,-\deco@t)
+    -- cycle}%
+  \begin{scope}[shift={#2}, rotate=\deco@w@angle]
+    \fill[\deco@w@color, opacity=\deco@w@opacity] \deco@tapepath;
+    \ifnum\deco@w@pat>0
+      \pgfmathsetmacro\deco@s{-\deco@hl-.5}%
+      \pgfmathsetmacro\deco@e{\deco@hl+.5}%
+      \begin{scope}
+        \clip \deco@tapepath;
+        \ifcase\deco@w@pat\or
+          \pgfmathsetmacro\deco@n{\deco@s+.3}%
+          \foreach \x in {\deco@s,\deco@n,...,\deco@e}
+            \fill[white, opacity=.38] (\x,-\deco@hw) -- ++(.12,0) -- ++({2*\deco@hw*.5},{2*\deco@hw}) -- ++(-.12,0) -- cycle;
+        \or
+          \pgfmathsetmacro\deco@n{\deco@s+.28}%
+          \foreach \x [count=\i] in {\deco@s,\deco@n,...,\deco@e}{
+            \fill[white, opacity=.6] (\x,{\deco@hw/2}) circle (.55mm);
+            \fill[white, opacity=.6] ({\x+.14},{-\deco@hw/2}) circle (.55mm);}
+        \or
+          \pgfmathsetmacro\deco@n{\deco@s+.25}%
+          \foreach \x in {\deco@s,\deco@n,...,\deco@e}
+            \fill[white, opacity=.28] (\x,-\deco@hw) rectangle ++(.1,{2*\deco@hw});
+          \fill[white, opacity=.28] (\deco@s,-.05) rectangle (\deco@e,.05);
+          \fill[white, opacity=.28] (\deco@s,{\deco@hw*.55-.05}) rectangle (\deco@e,{\deco@hw*.55+.05});
+          \fill[white, opacity=.28] (\deco@s,{-\deco@hw*.55-.05}) rectangle (\deco@e,{-\deco@hw*.55+.05});
+        \fi
+      \end{scope}
+    \fi
+  \end{scope}
+  \endgroup}
+
+% \washitape[options] - a strip of tape in running text
+\newcommand\washitape[1][]{\tikz[baseline=-.6ex]{\washi[angle=0, length=3cm, width=6mm, #1]{(0,0)}}}
+
+% ---------------------------------------------------------------- paperclip
+\def\clipback{(.7, 2) -- (.7, .35) arc (0:-180:.35) -- (0, 2.6)}
+\def\clipfront{(0, 2.6) arc (180:0:.275) -- (.55, .45) arc (0:-180:.2) -- (.15, 1.9)}
+\tikzset{
+  deco clip/.style={line width=1.7pt, draw=deco-metal, line cap=round, line join=round},
+  deco clip shine/.style={line width=.55pt, draw=white, opacity=.75, line cap=round, line join=round},
+  deco card/.style={fill=deco-card, draw=black!7, rounded corners=1.2pt,
+    drop shadow={opacity=.16, shadow xshift=.9mm, shadow yshift=-.9mm}},
+}
+\pgfkeys{/deco/clip/.cd, angle/.store in=\deco@c@angle, scale/.store in=\deco@c@scale,
+  angle=-8, scale=.55}
+
+% \paperclip[angle=.., scale=..]{(position of its bottom)} - a whole clip, inside a tikzpicture
+\newcommand\paperclip[2][]{%
+  \begingroup\pgfkeys{/deco/clip/.cd,#1}%
+  \begin{scope}[shift={#2}, rotate=\deco@c@angle, scale=\deco@c@scale]
+    \draw[deco clip] \clipback;  \draw[deco clip shine] \clipback;
+    \draw[deco clip] \clipfront; \draw[deco clip shine] \clipfront;
+  \end{scope}\endgroup}
+
+% \deco@clipcard{node options}{position}{content}{angle}:
+% a card with a paperclip over its top edge. The back of the clip is cut off where it
+% goes behind the card, so the card really looks clipped.
+% Clip size and position: \def\deco@clipscale{..} and \def\deco@clipx{..} (cm) before calling.
+\def\deco@clipscale{.55}
+\def\deco@clipx{.42}
+\newcommand\deco@clipcard[4]{%
+  \node[deco card, rotate=#4, #1] (decocard) at #2 {#3};
+  \pgfmathsetmacro\deco@cy{-1.545*\deco@clipscale}%
+  \begin{scope}[shift={(decocard.north west)}, rotate=#4, xshift=\deco@clipx cm,
+                yshift=\deco@cy cm, scale=\deco@clipscale]
+    \begin{scope}
+      \clip (-.3,1.545) rectangle (1.05,2.75);
+      \draw[deco clip] \clipback; \draw[deco clip shine] \clipback;
+    \end{scope}
+    \draw[deco clip] \clipfront; \draw[deco clip shine] \clipfront;
+  \end{scope}}
+
+% \clippedformula[label]{formula} - key formula on a clipped card, centred
+\newcommand\clippedformula[2][Key formula]{%
+  \par\medskip
+  \begin{center}
+    \begin{tikzpicture}
+      \deco@clipcard{align=center, minimum width=5.5cm, inner xsep=10mm, inner ysep=5mm}{(0,0)}%
+        {{\footnotesize\scshape\color{deco-accent}#1}\\[1.5mm]{\Large$\displaystyle #2$}}{-1.2}
+    \end{tikzpicture}
+  \end{center}
+  \medskip}
+
+% ---------------------------------------------------------------- taped note & photo
+\tcbset{deco tape box/.style={enhanced, colback=deco-card, colframe=deco-card, boxrule=0pt,
+  arc=1.2pt, left=5mm, right=5mm, top=6mm, bottom=4mm, before skip=8mm, after skip=6mm,
+  drop shadow={black!12},
+  overlay={\washi[color=deco-tapeA, angle=-3, length=3.4cm, width=8mm]{([yshift=-.5mm]frame.north)}}}}
+\newenvironment{tapednote}[1][]%
+  {\begin{tcolorbox}[deco tape box]%
+   \if\relax\detokenize{#1}\relax\else{\bfseries\color{deco-accent}#1}\par\smallskip\fi}%
+  {\end{tcolorbox}}
+
+% \tapedphoto[width]{image} - photo with a white border and taped corners
+\newcommand\tapedphoto[2][0.6\linewidth]{%
+  \begin{tikzpicture}
+    \node[fill=white, inner sep=2.5mm, rotate=-1.5,
+          drop shadow={opacity=.2, shadow xshift=.7mm, shadow yshift=-.7mm}] (decophoto)
+      {\includegraphics[width=#1]{#2}};
+    \washi[color=deco-tapeA, angle=-38, length=2.6cm, width=7mm]{(decophoto.north west)}
+    \washi[color=deco-tapeB, angle=36, length=2.6cm, width=7mm, pattern=dots]{(decophoto.north east)}
+  \end{tikzpicture}}
+
+% ---------------------------------------------------------------- the cover
+\newcommand\makecover{%
+  \begin{titlepage}
+  \global\deco@coverpagetrue
+  \begin{tikzpicture}[remember picture, overlay]
+    \coordinate (deco SW) at (current page.south west);
+    \coordinate (deco NE) at (current page.north east);
+    \coordinate (deco C)  at (current page.center);
+    % soft pastel gradient
+    \shade[top color=deco-top, bottom color=deco-bottom] (deco SW) rectangle (deco NE);
+    \fill[white, opacity=.38] ($(deco NE)+(-3.5,-4)$) circle (5.2cm);
+    \fill[deco-tapeA, opacity=.10] ($(deco SW)+(2.5,7)$) circle (6cm);
+    \fill[deco-tapeB, opacity=.13] ($(deco NE)+(-1.5,-18)$) circle (3.6cm);
+    % dotted-paper texture
+    \foreach \x in {1,...,21}{\foreach \y in {1,...,29}{%
+      \fill[deco-accent, opacity=.08] ($(deco SW)+(\x,\y)$) circle (.55pt);}}
+    % course label, taped at both corners
+    \node[deco card, rotate=-1.5, text width=12cm, align=center, inner sep=9mm] (deco label)
+      at ($(deco C)+(0,6.3)$)
+      {{\fontsize{34}{40}\selectfont\sffamily\bfseries\color{deco-accent}\deco@course}%
+       \ifx\deco@topic\@empty\else\\[5mm]{\Large\itshape\color{deco-accent!85!black}\deco@topic}\fi
+       \ifx\deco@semester\@empty\else\\[5mm]{\large\scshape\color{deco-accent!75}\deco@semester}\fi};
+    \washi[color=deco-tapeA, angle=-30, length=4.4cm, width=1cm]{(deco label.north west)}
+    \washi[color=deco-tapeB, angle=26, length=4.4cm, width=1cm, pattern=stripes]{(deco label.north east)}
+    % key formula on a clipped card
+    \ifx\deco@formula\@empty\else
+      \def\deco@clipscale{.8}\def\deco@clipx{.75}%
+      \deco@clipcard{align=center, minimum width=10cm, inner xsep=16mm, inner ysep=10mm}%
+        {($(deco C)+(.6,-1.4)$)}%
+        {{\scshape\color{deco-accent}key formula}\\[4mm]{\fontsize{30}{36}\selectfont$\displaystyle\deco@formula$}}{2.5}
+    \fi
+    % name tag
+    \ifx\deco@student\@empty\else
+      \node[deco card, rotate=-3, anchor=south east, inner xsep=7mm, inner ysep=5mm, align=left]
+        (deco tag) at ($(current page.south east)+(-2.2,2.8)$)
+        {{\small\itshape\color{deco-accent!80}notes by}\\[1mm]{\Large\color{deco-accent}\deco@student}};
+      \washi[color=deco-tapeA, angle=-5, length=2.8cm, width=7mm, pattern=dots]{(deco tag.north)}
+    \fi
+    % a loose strip of tape for decoration
+    \washi[color=deco-tapeB, angle=62, length=6.5cm, width=1.2cm, opacity=.45, pattern=grid]
+      {($(deco SW)+(3,4.2)$)}
+  \end{tikzpicture}
+  \end{titlepage}}
+
+\endinput

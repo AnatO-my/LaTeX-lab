@@ -1,0 +1,25 @@
+\ifdefined\OTCOMBINED
+\providecommand{\OTStarterEndDocument}{}
+\else
+\documentclass{otscience}
+\input{setup.tex}
+\standalonetitle{Foundations}{Workbook module}{\DTMtoday}
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+\newcommand{\OTStarterEndDocument}{\end{document}}
+\fi
+
+\section{Foundations}
+\label{sec:foundations}
+
+\begin{definitionboxnosplit}[Core Object]
+  Define the central object of the module here.
+\end{definitionboxnosplit}
+
+\begin{practicebox}[Quick Drill]
+  \qitem Write one example.
+\end{practicebox}
+
+\OTStarterEndDocument

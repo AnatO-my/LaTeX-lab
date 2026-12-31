@@ -1,0 +1,13 @@
+% texnew chemistry kit - added by `texnew add kit chemistry`. Examples: examples/kit-chemistry.tex
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{texnew-kit-chemistry}[2026/12/18 texnew chemistry kit]
+
+\RequirePackage{siunitx}
+% Formulae and equations: \ce{H2SO4}, \ce{2H2 + O2 -> 2H2O}, \ce{Cu^{2+}}
+\RequirePackage[version=4]{mhchem}
+% Structural formulae: \chemfig{H-C(-[2]H)(-[6]H)-H}
+\RequirePackage{chemfig}
+% Molecular-orbital diagrams: modiagram environment
+\RequirePackage{modiagram}
+
+\endinput

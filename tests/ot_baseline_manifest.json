@@ -1,68 +1,68 @@
 {
   "documents": {
     "examples/otengineering/test": {
-      "bytes": 88110,
+      "bytes": 88111,
       "diagnostics": {
         "Underfull \\hbox": 1
       },
       "pages": 4,
-      "text_sha256": "be961cd3addf248cc715c2b340dd1581437d56e29dac9ef37fb3bbb20839fe71"
+      "text_sha256": "5f3d716a22c47bfa2a72c0c098522e852c4cd632f330698845eca652d9776ddc"
     },
     "examples/studentnotes/Optics": {
-      "bytes": 339176,
+      "bytes": 339684,
       "diagnostics": {
         "Package hyperref Warning:": 1
       },
       "pages": 39,
-      "text_sha256": "e3ce9f5eb66362bd7753bef085be623738566f325b2c7c5f4bbb74cb19c9a46d"
+      "text_sha256": "19bde5d827407ed8fe9ca7086588d352ba2eb2a53427c42488c18ecf930a91d7"
     },
     "examples/vector-workbook/00_main_combined_workbook": {
-      "bytes": 404204,
+      "bytes": 405054,
       "diagnostics": {},
       "pages": 31,
-      "text_sha256": "3c3ca714b263a2c16eb993a03ecce292e45d75efd694b0f0313267bb029f2204"
+      "text_sha256": "371e3ddc1b6275882d217e721237d5b8e1a58ba511ffbf45e498c8928a7d4765"
     },
     "examples/vector-workbook/01_grad_div_curl_vector_fields": {
-      "bytes": 169060,
+      "bytes": 169929,
       "diagnostics": {},
       "pages": 6,
-      "text_sha256": "40079bc10a02944ebd2e92e015cc2c15d4834469ca8030555c9e5b5d5ff2e502"
+      "text_sha256": "af6943002eed4b22e2e76ca42bb82ded35f0b9befc1eb3c1b5688bb107a9a111"
     },
     "examples/vector-workbook/02_coordinate_systems_tensor_operations": {
-      "bytes": 196766,
+      "bytes": 197669,
       "diagnostics": {},
       "pages": 5,
-      "text_sha256": "f5c589cd67446b39e13a75f5608af730546f6c0284f9f1968ed94de8a6503bb7"
+      "text_sha256": "cccce576b955af25116507bf65cfb07d7629013196da62b7d0b28e00cfea7e49"
     },
     "examples/vector-workbook/03_index_delta_levicivita": {
-      "bytes": 142947,
+      "bytes": 143611,
       "diagnostics": {},
       "pages": 5,
-      "text_sha256": "980e6db3e91e27da4c9b18ae5b551b16372d3b11642a408329ce2a0081e19035"
+      "text_sha256": "4f10699764d267b1d8f2fda14f2debdd81fd2d614fd56358fd13697cf4597028"
     },
     "examples/vector-workbook/04_covariant_contravariant_metrics": {
-      "bytes": 156977,
+      "bytes": 157844,
       "diagnostics": {},
       "pages": 5,
-      "text_sha256": "c38ecc24f35e49afdc4abd92e4adcbbbe4c7741315d5f9d6f89ba770719d54fa"
+      "text_sha256": "40c535d9c5cb035042ef44aecc7b1799aae691ef53d94b1ad43357dce9c63148"
     },
     "examples/vector-workbook/05_symmetric_skew_tensors_invariants": {
-      "bytes": 153452,
+      "bytes": 154306,
       "diagnostics": {},
       "pages": 5,
-      "text_sha256": "dae9b1373cf5c7ccb7fab21f4ee0c6cd6154d25cb168ae8e20dd9a0fccb42112"
+      "text_sha256": "2d250f820be73272597950575e8ed6e6d8b31510ab9f15faa102907e3595a107"
     },
     "examples/vector-workbook/06_complex_numbers_hyperbolic_functions": {
-      "bytes": 166720,
+      "bytes": 167589,
       "diagnostics": {},
       "pages": 5,
-      "text_sha256": "30c1ab0d14fd19a6f7d97c7c99218881a8e5255f95f4d6dd9cd215ecbc02b1de"
+      "text_sha256": "912664750816027c2e037abb5c1bb7b0caea594f608075bb63c193ee1e137150"
     },
     "examples/vector-workbook/07_final_mixed_practice_bank": {
-      "bytes": 205220,
+      "bytes": 206099,
       "diagnostics": {},
       "pages": 6,
-      "text_sha256": "45e256955b473f12389b31fb53e9fe14213a17e23c4ca3107afe5091536a38da"
+      "text_sha256": "080d621109bad1106180ce439589ee2e798ec5990613fab682a34600b6526202"
     },
     "tests/ot_palette_probe_engineering": {
       "bytes": 49004,
@@ -77,43 +77,43 @@
       "text_sha256": "64a42499974ecc2a5c19a1d2fe210087da0f5aa726352fd03ff63260653e10ec"
     },
     "tests/otengineering_boxes_compatibility": {
-      "bytes": 108870,
+      "bytes": 108884,
       "diagnostics": {},
       "pages": 6,
       "text_sha256": "2b4c255f3ab57cde57e8bf43e9bd37af1cf0b1536e1b5ddd0d5db91ff307dd3f"
     },
     "tests/otengineering_helpers_smoke": {
-      "bytes": 87968,
+      "bytes": 87963,
       "diagnostics": {},
       "pages": 2,
       "text_sha256": "a798fe45be9ce467885ad05bcec56674e8db06be457f3aa7094730d99e2ad6b3"
     },
     "tests/otscience_boxes_compatibility": {
-      "bytes": 149275,
+      "bytes": 149932,
       "diagnostics": {},
       "pages": 7,
-      "text_sha256": "8cd8d4cdde9f1ddddabd0ef8343dcd507dfd49536a516a14ad450935b52bb55c"
+      "text_sha256": "706be7994ddc55b495438b28c199631e030628d99444bb4e19fe30d786aff470"
     },
     "tests/studentnotes_helpers_smoke": {
-      "bytes": 500167,
+      "bytes": 500680,
       "diagnostics": {},
       "pages": 2,
-      "text_sha256": "d8a31b0e8fcb584623da8d7e6923785c8aa562d53f4c517fafb4c725fcba700b"
+      "text_sha256": "92a83b85c16419a4d047c0ef1ec4932039df6443dfc6ede27b30fcbd4751c9bd"
     },
     "tests/studentnotes_namedformula_compatibility": {
-      "bytes": 96330,
+      "bytes": 97021,
       "diagnostics": {},
       "pages": 1,
-      "text_sha256": "b11acf09ada06e42619fcb24e4816e6fbe572ab2f2a0e8a2947f91d1e9805008"
+      "text_sha256": "795d8ba373cbf3f5435116c46b26a06df1132e201ca09d210fc5f48dc94f668d"
     },
     "tests/studentnotes_theorem_notes_compatibility": {
-      "bytes": 149490,
+      "bytes": 150001,
       "diagnostics": {},
       "pages": 9,
-      "text_sha256": "d07fcebb17400124e22f6ec9064a0570744b4d31a9a3181ea1131326322d0380"
+      "text_sha256": "dbcdd3e4c21f589381a64b0db1bfe6770ad489683c08f2a4f2c3bff83f669c43"
     }
   },
   "manifest_version": 1,
-  "recorded": "2026-11-12T13:01:48Z",
+  "recorded": "2026-12-30T22:38:15Z",
   "text_extractor": "pdftotext"
 }

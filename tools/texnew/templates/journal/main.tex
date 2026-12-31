@@ -1,0 +1,30 @@
+% {{title}} - created {{date}} with texnew, using LaTeX-lab (otjournal)
+
+\documentclass[11pt]{article}
+\usepackage[a4paper, margin=22mm]{geometry}
+\usepackage{otcore}       % LaTeX-lab foundations: colours, layout helpers
+\usepackage{ottheme}      % OT link colours
+\usepackage{otjournal}
+\usepackage[paper=grid]{otdeco}   % grid paper; paper=none for plain pages
+\usepackage{amsmath, amssymb}
+\usepackage{siunitx}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{mymacros}
+% texnew:kits  <- `texnew add kit physics` (etc.) puts \usepackage lines here
+
+\otcoresectionstyles{0.75em}{OTPurple}
+\title{{{title}}}
+\author{{{author}}}
+\date{Started {{date}}}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+\otentry[setup]{{{date}}}{First entry}
+What the notebook is for, and how entries are organised.
+
+% texnew:entries  <- `texnew add entry "Title"` adds a dated entry above this line
+\end{document}

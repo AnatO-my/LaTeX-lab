@@ -1,0 +1,29 @@
+% {{title}} - created {{date}} with texnew, using LaTeX-lab (otcornell)
+
+\documentclass[11pt]{article}
+\usepackage[a4paper, left=62mm, right=15mm, top=20mm, bottom=22mm,
+            marginparwidth=44mm, marginparsep=6mm]{geometry}
+\usepackage{otcore}       % LaTeX-lab foundations: colours, layout helpers
+\usepackage{ottheme}      % OT link colours
+\usepackage{otcornell}
+\usepackage{amsmath, amssymb}
+\usepackage{siunitx}
+\usepackage{mymacros}
+% texnew:kits  <- `texnew add kit physics` (etc.) puts \usepackage lines here
+
+\reversemarginpar   % cues in the left column
+\otcornellrule      % the line between cues and notes
+\otcoresectionstyles{0.75em}{OTPurple}
+\setlength{\parindent}{0pt}
+
+\title{{{title}}}
+\author{{{author}}}
+\date{{{course}}}
+
+\begin{document}
+\maketitle
+
+\input{lectures/01-introduction}
+% texnew:lectures  <- `texnew add lecture "Title"` puts new lectures above this line
+
+\end{document}

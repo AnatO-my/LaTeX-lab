@@ -1,0 +1,40 @@
+% Maths kit examples - copy what you need into your sections.
+\subsection*{Maths kit examples}
+
+A short exact sequence and a commutative square:
+\[
+  \begin{tikzcd}
+    0 \arrow[r] & A \arrow[r, "f"] & B \arrow[r, "g"] & C \arrow[r] & 0
+  \end{tikzcd}
+  \qquad
+  \begin{tikzcd}
+    X \arrow[r, "f"] \arrow[d, "p"'] & Y \arrow[d, "q"] \\
+    Z \arrow[r, "h"'] & W
+  \end{tikzcd}
+\]
+
+\[
+  \begin{pNiceMatrix}[first-row, first-col]
+       & x & y & z \\
+    r_1 & 1 & 0 & 2 \\
+    r_2 & 0 & 1 & -1 \\
+  \end{pNiceMatrix}
+\]
+
+\begin{center}
+  \begin{tikzpicture}
+    \tkzDefPoint(0,0){A} \tkzDefPoint(4,0){B} \tkzDefPoint(1.2,2.6){C}
+    \tkzDrawPolygon(A,B,C)
+    \tkzDefCircle[circum](A,B,C) \tkzGetPoint{O}
+    \tkzDrawCircle(O,A)
+    \tkzLabelPoints[below](A,B) \tkzLabelPoints[above](C)
+  \end{tikzpicture}
+  \qquad
+  \begin{tikzpicture}[scale=.55]
+    \begin{knot}[consider self intersections, clip width=5, flip crossing=2]
+      \strand[thick] (0,2) .. controls +(2.2,0) and +(120:-2.2) .. (210:2)
+                           .. controls +(120:2.2) and +(60:2.2) .. (-30:2)
+                           .. controls +(60:-2.2) and +(-2.2,0) .. (0,2);
+    \end{knot}
+  \end{tikzpicture}
+\end{center}

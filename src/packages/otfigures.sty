@@ -44,10 +44,10 @@
   \draw[->] (-0.2,0) -- (3,0) node[right] {$x$};
   \draw[->] (0,-0.2) -- (0,2.4) node[above] {$y$};
   \coordinate (O) at (0,0);
-  \coordinate (P) at (2.2,1.4);
+  \coordinate (P) at (2.2,1.4); \coordinate (X) at (3,0);
   \draw[->,thick,OTBlue] (O) -- (P) node[midway,above] {$\rho$};
   \draw[dashed] (P) -- (2.2,0);
-  \draw pic[draw,->,"$\phi$",angle radius=0.7cm] {angle=(3,0)--O--P};
+  \draw pic[draw,->,"$\phi$",angle radius=0.7cm] {angle=X--O--P};
   \draw[->,OTGreen,thick] (P) -- ($(P)+(0.7,0.45)$) node[right] {$\hat{\mathbf{e}}_\rho$};
   \draw[->,OTOrange,thick] (P) -- ($(P)+(-0.45,0.7)$) node[above] {$\hat{\mathbf{e}}_\phi$};
 \end{tikzpicture}
@@ -61,10 +61,10 @@
   \draw[->] (0,0) -- (3,0) node[right] {$x$};
   \draw[->] (0,0) -- (0,3) node[above] {$z$};
   \coordinate (O) at (0,0);
-  \coordinate (P) at (2.1,2.2);
+  \coordinate (P) at (2.1,2.2); \coordinate (Z) at (0,3);
   \draw[->,thick,OTBlue] (O) -- (P) node[midway,above left] {$r$};
   \draw[dashed] (P) -- (2.1,0);
-  \draw pic[draw,->,"$\theta$",angle radius=0.8cm] {angle=(0,3)--O--P};
+  \draw pic[draw,<-,"$\theta$",angle radius=0.8cm] {angle=P--O--Z};
   \node at (2.25,-0.25) {$r\sin\theta$};
   \node at (-0.35,2.2) {$r\cos\theta$};
 \end{tikzpicture}

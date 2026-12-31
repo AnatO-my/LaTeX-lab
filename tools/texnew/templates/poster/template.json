@@ -1,0 +1,29 @@
+{
+  "description": "Conference poster (A0, tikzposter) with the OT poster preset and a QR code.",
+  "folder": "posters",
+  "main": "main.tex",
+  "bib": "refs.bib",
+  "fields": [
+    {
+      "key": "institution",
+      "prompt": "Institution"
+    },
+    {
+      "key": "department",
+      "prompt": "Department"
+    },
+    {
+      "key": "supervisor",
+      "prompt": "Supervisor (Enter to leave off)"
+    },
+    {
+      "key": "url",
+      "prompt": "Link for the QR code (Enter for none)"
+    }
+  ],
+  "add": {},
+  "uses": [
+    "tikzposter",
+    "otposter-theme"
+  ]
+}

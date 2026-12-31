@@ -1,0 +1,64 @@
+% ============================================================
+% OT Poster Theme (preset)
+% otposter-theme.sty
+% Version: 0.1
+% Purpose: tikzposter colour, title, block and note styles in the OT
+%          palette
+% ============================================================
+%
+% A preset for \documentclass{tikzposter}: loading it applies the OT
+% styles, the way otscience-theme does for otscience and otbook. Load it
+% after the class. With otdeco loaded first, notes take the washi-tape
+% colours of the current otdeco palette.
+%
+% Public interface:
+%   colour style `OT'                 \usecolorstyle{OT} (applied on load)
+%   \otpostertitlecolour{<colour>}    title band colour (default OTDark)
+%
+% Third-party dependencies: tikzposter (the class).
+% ============================================================
+
+\NeedsTeXFormat{LaTeX2e}[2022-06-01]
+\ProvidesPackage{otposter-theme}[2026/12/18 v0.1 OT Poster Theme Preset]
+
+\@ifclassloaded{tikzposter}{}{%
+  \PackageError{otposter-theme}{This preset needs the tikzposter class}%
+    {Use \string\documentclass{tikzposter} and load otposter-theme after it.}%
+  \endinput}
+
+\RequirePackage{otcolors}
+
+\colorlet{OTPosterTitle}{OTDark}
+\newcommand\otpostertitlecolour[1]{\colorlet{OTPosterTitle}{#1}}
+
+\@ifpackageloaded{otdeco}
+  {\colorlet{OTPosterNote}{OTDecoTapeA}}
+  {\colorlet{OTPosterNote}{OTOrange}}
+
+\definecolorstyle{OT}{
+  \colorlet{colorOne}{OTLight}
+  \colorlet{colorTwo}{OTBlue}
+  \colorlet{colorThree}{OTTeal}
+}{
+  \colorlet{backgroundcolor}{OTLight}
+  \colorlet{framecolor}{OTDark}
+  \colorlet{titlefgcolor}{white}
+  \colorlet{titlebgcolor}{OTPosterTitle}
+  \colorlet{blocktitlebgcolor}{OTBlue}
+  \colorlet{blocktitlefgcolor}{white}
+  \colorlet{blockbodybgcolor}{white}
+  \colorlet{blockbodyfgcolor}{OTDark}
+  \colorlet{innerblocktitlebgcolor}{OTTeal}
+  \colorlet{innerblocktitlefgcolor}{white}
+  \colorlet{innerblockbodybgcolor}{OTLight}
+  \colorlet{innerblockbodyfgcolor}{OTDark}
+  \colorlet{notefgcolor}{OTDark}
+  \colorlet{notebgcolor}{OTPosterNote!30}
+  \colorlet{notefrcolor}{OTPosterNote}
+}
+\usecolorstyle{OT}
+\usetitlestyle{Filled}
+\useblockstyle{Default}
+\usebackgroundstyle{Default}
+
+\endinput

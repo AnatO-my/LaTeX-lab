@@ -1,0 +1,30 @@
+% {{title}} - created {{date}} with texnew, using LaTeX-lab (otcheatsheet)
+
+\documentclass[9pt]{extarticle}
+\usepackage[a4paper, landscape, margin=8mm]{geometry}
+\usepackage{otcore}       % LaTeX-lab foundations: colours, layout helpers
+\usepackage{ottheme}      % OT link colours
+\usepackage[columns=3]{otcheatsheet}
+\usepackage{amsmath, amssymb}
+\usepackage{siunitx}
+\usepackage{mymacros}
+% texnew:kits  <- `texnew add kit physics` (etc.) puts \usepackage lines here
+
+\otcheatsheetcompact
+\pagestyle{empty}
+
+\begin{document}
+\otcheatsheettitle{{{title}}}{{{course}}}
+\begin{otcheatsheet}
+
+\begin{otcard}{Kinematics}
+  \[ v = u + at \qquad s = ut + \tfrac12 at^2 \qquad v^2 = u^2 + 2as \]
+\end{otcard}
+
+\begin{otcard}{Energy}
+  \[ K = \tfrac12 mv^2 \qquad U = mgh \]
+\end{otcard}
+
+% texnew:cards  <- `texnew add card "Title"` puts new cards above this line
+\end{otcheatsheet}
+\end{document}

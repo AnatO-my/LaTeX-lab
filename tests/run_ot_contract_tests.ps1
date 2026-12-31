@@ -54,6 +54,10 @@ $documents = @(
     [pscustomobject]@{ Source = "tests\ot_notation_neutral_loading.tex";  Stem = "ot_notation_neutral_loading";  Marker = "OTREFACTOR-E:NEUTRAL-LOADING" }
     [pscustomobject]@{ Source = "tests\ot_notation_canonical_names.tex";  Stem = "ot_notation_canonical_names";  Marker = "OTREFACTOR-E:CANONICAL-NAMES" }
     [pscustomobject]@{ Source = "tests\otemphasis_package_smoke.tex";     Stem = "otemphasis_package_smoke";     Marker = "OTREFACTOR-E:OTEMPHASIS" }
+    [pscustomobject]@{ Source = "tests\ot_style_fixes_book.tex"; Stem = "ot_style_fixes_book"; Marker = "STYLEFIX:BOOK" }
+    [pscustomobject]@{ Source = "tests\ot_style_fixes_science.tex"; Stem = "ot_style_fixes_science"; Marker = "STYLEFIX:SCIENCE" }
+    [pscustomobject]@{ Source = "tests\ot_style_fixes_notes.tex"; Stem = "ot_style_fixes_notes"; Marker = "STYLEFIX:NOTES" }
+    [pscustomobject]@{ Source = "tests\ot_style_fixes_eee_bib.tex"; Stem = "ot_style_fixes_eee_bib"; Marker = "STYLEFIX:EEE-BIB" }
 )
 
 function Invoke-Python {

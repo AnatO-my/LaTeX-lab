@@ -1,0 +1,61 @@
+% {{title}} - poster created {{date}} with texnew
+% A0 portrait. For A1 use a1paper; for landscape add "landscape".
+\documentclass[25pt, a0paper, portrait, margin=0mm, innermargin=18mm,
+               blockverticalspace=18mm, colspace=18mm, subcolspace=0mm]{tikzposter}
+
+\usepackage{amsmath, amssymb}
+\usepackage{siunitx}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{booktabs}
+\usepackage{qrcode}
+\usepackage{mymacros}
+\usepackage{otposter-theme}   % OT colours for blocks, title and notes
+% texnew:kits  <- `texnew add kit physics` (etc.) puts \usepackage lines here
+
+\title{{{title}}}
+\author{{{author}} \quad Supervisor: {{supervisor}}}
+\institute{{{department}}, {{institution}}}
+
+\begin{document}
+\maketitle
+
+\begin{columns}
+  \column{0.5}
+  \block{Introduction}{
+    What problem this work addresses and why it matters, in three or four sentences.
+  }
+  \block{Methods}{
+    How you did it. A diagram works better than a paragraph here.
+    \begin{tikzfigure}[Set-up]
+      \fbox{\parbox[c][14cm][c]{0.8\linewidth}{\centering figure here (figures/)}}
+    \end{tikzfigure}
+  }
+
+  \column{0.5}
+  \block{Results}{
+    The main finding, with one number that carries it.
+    \begin{tikzfigure}[A key result]
+      \fbox{\parbox[c][14cm][c]{0.8\linewidth}{\centering graph here}}
+    \end{tikzfigure}
+  }
+  \block{Conclusions}{
+    \begin{itemize}
+      \item The main conclusion.
+      \item What it means.
+      \item What comes next.
+    \end{itemize}
+  }
+  \note[targetoffsetx=-2cm, targetoffsety=-4cm, width=12cm, rotate=3]{Scan for the full report}
+  \block{References and contact}{
+    \begin{minipage}[c]{0.68\linewidth}
+      \small [1] Author, \emph{Title}, Journal (Year).\\[1em]
+      {{author}}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.28\linewidth}\centering
+      \ifx\relax {{url}}\relax\else\qrcode[height=7cm]{{{url}}}\fi
+    \end{minipage}
+  }
+\end{columns}
+
+\end{document}

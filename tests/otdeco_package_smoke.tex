@@ -1,0 +1,17 @@
+% Smoke test for otdeco: commands, aliases, palettes and paper backgrounds.
+\documentclass{article}
+\usepackage[palette=sky, paper=dots]{otdeco}
+\typeout{OTDECO-SMOKE:PACKAGE}
+\course{Topology}\topic{Week 3}\keyformula{V-E+F=2}\semester{Fall 2026}\student{Author Name}
+\AtBeginDocument{%
+  \ifdefined\otwashi\else\PackageError{otdeco-smoke}{\string\otwashi\space missing}{}\fi
+  \ifdefined\makecover\else\PackageError{otdeco-smoke}{alias \string\makecover\space missing}{}\fi}
+\begin{document}
+\makecover
+Tape in text \washitape[color=OTDecoTapeB, pattern=stripes] and a clipped formula:
+\clippedformula[Euler]{e^{i\pi}+1=0}
+\begin{tapednote}[Remember] A taped note. \end{tapednote}
+\begin{tikzpicture}\otwashi[pattern=grid]{(0,0)}\otpaperclip{(3,0)}\draw\otclipback;\end{tikzpicture}
+\newpage\otpaper{grid}\otpalette{print}Grid paper.
+\newpage\otpaper{lined}Lined paper.
+\end{document}

@@ -1,0 +1,71 @@
+{
+  "description": "SIWES / industrial-training report on otengineering[eee-report] with otsiwes: attachment details, logbook.",
+  "uses": [
+    "otengineering[eee-report]",
+    "oteeereport",
+    "otreportpages",
+    "otsiwes"
+  ],
+  "aliases": [
+    "siwes"
+  ],
+  "folder": "reports",
+  "main": "main.tex",
+  "bib": "references.bib",
+  "parts_kind": "chapter",
+  "starter": [
+    "chapters/01-introduction",
+    "chapters/02-establishment"
+  ],
+  "fields": [
+    {
+      "key": "matric",
+      "prompt": "Matric number (e.g. EEE/2021/001)"
+    },
+    {
+      "key": "department",
+      "prompt": "Department",
+      "default": "Electronic and Electrical Engineering"
+    },
+    {
+      "key": "institution",
+      "prompt": "Institution",
+      "default": "Obafemi Awolowo University, Ile-Ife"
+    },
+    {
+      "key": "company",
+      "prompt": "Establishment (company) name"
+    },
+    {
+      "key": "address",
+      "prompt": "Establishment address"
+    },
+    {
+      "key": "period",
+      "prompt": "Period of attachment (e.g. January to June 2027)"
+    },
+    {
+      "key": "industry_supervisor",
+      "prompt": "Industry-based supervisor"
+    },
+    {
+      "key": "supervisor",
+      "prompt": "Institution-based supervisor"
+    }
+  ],
+  "macros": false,
+  "add": {
+    "chapter": {
+      "dir": "chapters",
+      "marker": "% texnew:chapters",
+      "line": "\\input{{{path}}}",
+      "body": "\\chapter{{{title}}}\n\\label{chap:{{slug}}}\n\n\\section{Introduction}\n\n% Write here.\n"
+    },
+    "appendix": {
+      "dir": "appendices",
+      "marker": "% texnew:appendices",
+      "line": "\\input{{{path}}}",
+      "body": "\\chapter{{{title}}}\n\\label{app:{{slug}}}\n\n% Write here.\n"
+    }
+  }
+}

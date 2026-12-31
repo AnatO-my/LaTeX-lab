@@ -1,0 +1,38 @@
+% {{title}} - created {{date}} with texnew, using LaTeX-lab (physicsquiz)
+
+% One source, several papers:
+%   texnew build                      full paper (questions, key, solutions)
+%   texnew build --variant student    questions only     -> build/main-student.pdf
+%   texnew build --variant teacher    teacher's copy     -> build/main-teacher.pdf
+%   texnew build --variant solutions  worked solutions   -> build/main-solutions.pdf
+%   texnew build --variant answerkey  answer key only    -> build/main-answerkey.pdf
+\documentclass[print,12pt,a4paper]{physicsquiz}
+% texnew:kits  <- `texnew add kit physics` (etc.) puts \usepackage lines here
+
+\quiztitle{{{title}}}
+\quizcourse{{{course}}}
+\quizauthor{{{author}}}
+\quizversion{Practice}
+
+\begin{document}
+\makequiztitle
+
+\begin{quizbank}
+  \input{bank/01-units}
+  % texnew:questions  <- `texnew add question "Question text"` puts new questions above this line
+\end{quizbank}
+
+\quizselectall
+
+\begin{quizquestioncontent}
+  \printquizquestions
+\end{quizquestioncontent}
+
+\begin{quizanswerkeycontent}
+  \printquizanswerkey
+\end{quizanswerkeycontent}
+
+\begin{quizsolutioncontent}
+  \printquizsolutions
+\end{quizsolutioncontent}
+\end{document}

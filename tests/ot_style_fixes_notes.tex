@@ -1,0 +1,16 @@
+% Regression fixture: named formula titles, margin notes in boxes, long note boxes.
+\documentclass{studentnotes}
+\usepackage{lipsum}
+\makeatletter
+\begin{document}
+\section{Checks}
+\begin{namedformula}{Euler}\label{f}e=1\end{namedformula}
+\nameref{f}
+\begin{quicknote}Boxed text.\refnote{margin note in a box}\end{quicknote}
+\begin{personalnote}\lipsum[1-9]\end{personalnote}
+\ifnum\value{page}<2 \ClassError{fixture}{the long note did not break}{}\fi
+\begin{namedformula}{Gauss}
+\def\expected{Gauss}\ifx\@currentlabelname\expected\else\ClassError{fixture}{namedformula title lost}{}\fi
+g=1\end{namedformula}
+\typeout{STYLEFIX:NOTES}
+\end{document}

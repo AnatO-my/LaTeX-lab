@@ -1,0 +1,37 @@
+{
+  "description": "CV with otcv: name header, icon contact line, education, experience and skills.",
+  "uses": [
+    "article",
+    "otcore",
+    "otcv"
+  ],
+  "folder": "cv",
+  "main": "main.tex",
+  "bib": "",
+  "parts_kind": "",
+  "starter": [],
+  "macros": false,
+  "fields": [
+    {
+      "key": "tagline",
+      "prompt": "One-line description (e.g. Physics undergraduate)"
+    },
+    {
+      "key": "email",
+      "prompt": "Email (Enter to leave off)"
+    },
+    {
+      "key": "phone",
+      "prompt": "Phone (Enter to leave off)"
+    },
+    {
+      "key": "location",
+      "prompt": "City (Enter to leave off)"
+    },
+    {
+      "key": "website",
+      "prompt": "Website or GitHub (Enter to leave off)"
+    }
+  ],
+  "add": {}
+}

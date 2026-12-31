@@ -1,0 +1,143 @@
+% ============================================================
+% OT Beamer Theme
+% beamerthemeot.sty
+% Version: 0.1
+% Purpose: Slides in the OT palette: a clean title slide, frame titles
+%          on an OTLight band with a blue rule, section divider slides
+%          and a thin progress bar
+% ============================================================
+%
+% Use with \usetheme{ot} (or \usetheme[<keys>]{ot}). Built only from
+% beamer's default templates and the OT colour tokens, so it needs no
+% third-party theme.
+%
+% Options (l3keys family {beamerthemeot}):
+%   sectionpages = true | false   a divider slide at each \section
+%                                 (default true)
+%   progressbar  = true | false   a progress bar along the foot
+%                                 (default true)
+%
+% Third-party dependencies: beamer (the class).
+% ============================================================
+
+\NeedsTeXFormat{LaTeX2e}[2022-06-01]
+\ProvidesPackage{beamerthemeot}[2026/12/18 v0.1 OT Beamer Theme]
+
+\RequirePackage{otcolors}
+
+\ExplSyntaxOn
+\bool_new:N \l__beamerthemeot_sectionpages_bool
+\bool_new:N \l__beamerthemeot_progressbar_bool
+\keys_define:nn { beamerthemeot }
+  {
+    sectionpages .bool_set:N = \l__beamerthemeot_sectionpages_bool ,
+    sectionpages .initial:n  = true ,
+    progressbar  .bool_set:N = \l__beamerthemeot_progressbar_bool ,
+    progressbar  .initial:n  = true ,
+  }
+\ProcessKeyOptions
+\cs_new:Npn \otbeamer@ifsectionpages
+  { \bool_if:NTF \l__beamerthemeot_sectionpages_bool }
+\cs_new:Npn \otbeamer@ifprogressbar
+  { \bool_if:NTF \l__beamerthemeot_progressbar_bool }
+\ExplSyntaxOff
+
+\mode<presentation>
+
+% -----------------------------
+% Colours
+% -----------------------------
+\setbeamercolor{normal text}{fg=OTDark, bg=white}
+\setbeamercolor{structure}{fg=OTBlue}
+\setbeamercolor{alerted text}{fg=OTRed}
+\setbeamercolor{example text}{fg=OTGreen}
+\setbeamercolor{frametitle}{fg=OTDark, bg=OTLight}
+\setbeamercolor{title}{fg=OTDark}
+\setbeamercolor{subtitle}{fg=OTMuted}
+\setbeamercolor{author}{fg=OTDark}
+\setbeamercolor{institute}{fg=OTMuted}
+\setbeamercolor{date}{fg=OTMuted}
+\setbeamercolor{section title}{fg=OTDark}
+\setbeamercolor{block title}{fg=white, bg=OTBlue}
+\setbeamercolor{block body}{fg=OTDark, bg=OTLight}
+\setbeamercolor{block title example}{fg=white, bg=OTGreen}
+\setbeamercolor{block body example}{fg=OTDark, bg=OTLight}
+\setbeamercolor{block title alerted}{fg=white, bg=OTRed}
+\setbeamercolor{block body alerted}{fg=OTDark, bg=OTLight}
+\setbeamercolor{footline}{fg=OTMuted}
+\setbeamercolor{progress bar}{fg=OTBlue, bg=OTBlue}
+\setbeamercolor{frametitle rule}{bg=OTBlue}
+
+% -----------------------------
+% Fonts and items
+% -----------------------------
+\setbeamerfont{title}{size=\LARGE, series=\bfseries}
+\setbeamerfont{subtitle}{size=\large}
+\setbeamerfont{frametitle}{size=\Large, series=\bfseries}
+\setbeamerfont{section title}{size=\LARGE, series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{enumerate items}[default]
+\setbeamertemplate{blocks}[rounded]
+
+% -----------------------------
+% Title slide
+% -----------------------------
+\setbeamertemplate{title page}{%
+  \vfill
+  {\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle\par}
+  \ifx\insertsubtitle\@empty\else
+    \smallskip{\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}%
+      \insertsubtitle\par}%
+  \fi
+  \medskip{\color{OTBlue}\rule{0.6\textwidth}{1.2pt}\par}\medskip
+  {\usebeamercolor[fg]{author}\insertauthor\par}
+  \smallskip{\usebeamercolor[fg]{institute}\small\insertinstitute\par}
+  \smallskip{\usebeamercolor[fg]{date}\small\insertdate\par}
+  \vfill}
+
+% -----------------------------
+% Frame titles
+% -----------------------------
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth, leftskip=0.4cm, rightskip=0.4cm,
+      ht=2.6ex, dp=1.4ex]{frametitle}%
+    \usebeamerfont{frametitle}\insertframetitle
+  \end{beamercolorbox}%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth, ht=1pt, dp=0pt]{frametitle rule}%
+  \end{beamercolorbox}%
+  \vspace{0.2ex}}
+
+% -----------------------------
+% Foot line: progress bar and slide number
+% -----------------------------
+\setbeamertemplate{footline}{%
+  \otbeamer@ifprogressbar{%
+    \ifnum\inserttotalframenumber>1\relax
+      \begin{beamercolorbox}[wd=\dimexpr\paperwidth*\insertframenumber/\inserttotalframenumber\relax,
+          ht=2pt, dp=0pt]{progress bar}%
+      \end{beamercolorbox}%
+    \fi\par\nointerlineskip}{}%
+  \begin{beamercolorbox}[wd=\paperwidth, ht=2.6ex, dp=1.2ex,
+      leftskip=0.4cm, rightskip=0.4cm]{footline}%
+    \usebeamerfont{footline}\scriptsize\insertshorttitle\hfill
+    \insertframenumber\,/\,\inserttotalframenumber
+  \end{beamercolorbox}}
+
+% -----------------------------
+% Section divider slides
+% -----------------------------
+\setbeamertemplate{section page}{%
+  \vfill
+  {\usebeamerfont{section title}\usebeamercolor[fg]{section title}%
+    \insertsectionhead\par}
+  \medskip{\color{OTBlue}\rule{0.4\textwidth}{1.2pt}\par}
+  \vfill}
+\otbeamer@ifsectionpages{%
+  \AtBeginSection{\begin{frame}[plain, noframenumbering]\sectionpage\end{frame}}}{}
+
+\mode<all>
+
+\endinput

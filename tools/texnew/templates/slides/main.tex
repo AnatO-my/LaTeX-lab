@@ -1,0 +1,35 @@
+% {{title}} - slides created {{date}} with texnew
+\documentclass[aspectratio=169, 11pt]{beamer}
+
+\input{preamble}
+
+\title{{{title}}}
+\subtitle{{{subtitle}}}
+\author{{{author}}}
+\institute{{{institution}}}
+\date{{{date}}}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\input{sections/01-introduction}
+% texnew:sections  <- `texnew add section "Title"` puts new sections above this line
+
+% Uncomment once you cite something (texnew cite <DOI>):
+% \begin{frame}[allowframebreaks]{References}
+%   \printbibliography
+% \end{frame}
+
+\begin{frame}[plain]
+  \centering\Huge Thank you\\[1em]
+  \large Questions?
+\end{frame}
+
+\end{document}

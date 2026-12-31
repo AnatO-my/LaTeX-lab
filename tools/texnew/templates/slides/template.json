@@ -1,0 +1,38 @@
+{
+  "description": "Beamer slides in the OT theme (16:9): section dividers, progress bar; `build --handout` prints 4 per page.",
+  "folder": "slides",
+  "main": "main.tex",
+  "bib": "refs.bib",
+  "parts_kind": "section",
+  "starter": [
+    "sections/01-introduction"
+  ],
+  "fields": [
+    {
+      "key": "subtitle",
+      "prompt": "Subtitle, e.g. seminar or course name (Enter to skip)"
+    },
+    {
+      "key": "institution",
+      "prompt": "Institution (shown on the title slide)"
+    }
+  ],
+  "add": {
+    "section": {
+      "dir": "sections",
+      "marker": "% texnew:sections",
+      "line": "\\input{{{path}}}",
+      "body": "\\section{{{title}}}\n\n\\begin{frame}{{{title}}}\n  \\begin{itemize}\n    \\item \n  \\end{itemize}\n\\end{frame}\n"
+    }
+  },
+  "variants": {
+    "handout": {
+      "pretex": "\\PassOptionsToClass{handout}{beamer}\\def\\texnewhandout{}",
+      "jobname": "main-handout"
+    }
+  },
+  "uses": [
+    "beamer",
+    "beamerthemeot"
+  ]
+}

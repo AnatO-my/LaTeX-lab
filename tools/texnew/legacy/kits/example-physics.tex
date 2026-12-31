@@ -1,0 +1,51 @@
+% Physics kit examples - copy what you need into your sections.
+\subsection*{Physics kit examples}
+
+Measured: $g = \qty{9.79 +- 0.05}{\metre\per\second\squared}$, which is
+\percenterror{9.79}{9.81} from the accepted \qty{9.81}{\metre\per\second\squared}.
+
+\begin{equation}
+  \odv{x}{t} = v, \qquad \pdv{U}{x} = -F, \qquad \braket<\psi|\phi>, \ket|0>, \qquad \ab( \frac{a}{b} )
+\end{equation}
+
+% A graph with a least-squares line, straight from a CSV in data/ (here: the lab report's example).
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[width=0.7\linewidth, height=5.5cm, xlabel={$L$ (\unit{\metre})},
+                 ylabel={$T^2$ (\unit{\second\squared})}, legend pos=north west, grid=major]
+      \pgfplotstableread[col sep=comma]{
+        L,T2
+        0.2,0.801
+        0.4,1.613
+        0.6,2.418
+        0.8,3.222
+        1.0,4.020
+      }\pendulumdata
+      \addplot[only marks, mark=*] table[x=L, y=T2] {\pendulumdata};
+      \addlegendentry{measured}
+      \addplot[thick] table[x=L, y={create col/linear regression={y=T2}}] {\pendulumdata};
+      \addlegendentry{fit: slope $=\pgfmathprintnumber{\pgfplotstableregressiona}$}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Least-squares line drawn by pgfplots; the slope is $4\pi^2/g$.}
+\end{figure}
+
+% A Feynman diagram with vertices placed by hand (works with pdfLaTeX; LuaLaTeX can also lay them out itself)
+\begin{center}
+  \begin{tikzpicture}
+    \begin{feynman}
+      \vertex (a) at (0,0);
+      \vertex (b) at (2,0);
+      \vertex (i1) at (-1.5, 1.2) {\(e^{-}\)};
+      \vertex (i2) at (-1.5,-1.2) {\(e^{+}\)};
+      \vertex (f1) at (3.5, 1.2) {\(\mu^{-}\)};
+      \vertex (f2) at (3.5,-1.2) {\(\mu^{+}\)};
+      \diagram* {
+        (i1) -- [fermion] (a) -- [fermion] (i2),
+        (a) -- [photon, edge label=\(\gamma\)] (b),
+        (f2) -- [fermion] (b) -- [fermion] (f1),
+      };
+    \end{feynman}
+  \end{tikzpicture}
+\end{center}

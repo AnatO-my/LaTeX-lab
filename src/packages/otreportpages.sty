@@ -1,0 +1,71 @@
+% ============================================================
+% OT Report Pages Package
+% otreportpages.sty
+% Version: 0.1
+% Purpose: Formal preliminary pages for reports, projects and theses:
+%          certification, declaration, dedication and signature blocks
+% ============================================================
+%
+% Works in any class. With a chapter-capable class (otengineering with
+% `eee-report', otbook, report, book) each page opens as an unnumbered
+% chapter; otherwise as an unnumbered section. Each heading is added to the
+% table of contents. Nothing is changed at load time: layout, counters,
+% colours and links are left as the class set them.
+%
+% Public interface:
+%   otcertification environment [<heading>]     default CERTIFICATION
+%   otdeclaration environment   [<heading>]     default DECLARATION
+%   \otdedication[<heading>]{<text>}             default DEDICATION
+%   \otsignature{<name>}{<role>}                 a signature block; several
+%                                                in a row sit side by side
+%   \otsignaturedate                             the "Date" label text
+%                                                (\renewcommand to change)
+%
+% Third-party dependencies: none beyond the LaTeX kernel.
+% ============================================================
+
+\NeedsTeXFormat{LaTeX2e}[2022-06-01]
+\ProvidesPackage{otreportpages}[2026/12/18 v0.1 OT Report Pages]
+
+% -----------------------------
+% Headings
+% -----------------------------
+% \otreportpages@heading{<title>}: an unnumbered heading at the class's top
+% sectioning level, listed in the contents.
+\newcommand\otreportpages@heading[1]{%
+  \@ifundefined{chapter}%
+    {\section*{#1}\addcontentsline{toc}{section}{#1}}%
+    {\chapter*{#1}\addcontentsline{toc}{chapter}{#1}}}
+
+% -----------------------------
+% Signature blocks
+% -----------------------------
+\newcommand\otsignaturedate{Date}
+\newcommand\otsignature[2]{%
+  \leavevmode
+  \begin{minipage}[t]{0.46\linewidth}
+    \vspace{1.6cm}%
+    \rule{0.85\linewidth}{0.4pt}\par
+    \textbf{#1}\par
+    #2\par\medskip
+    \otsignaturedate:\ \rule{0.45\linewidth}{0.4pt}%
+  \end{minipage}\hfill\ignorespaces}
+
+% -----------------------------
+% Pages
+% -----------------------------
+\newenvironment{otcertification}[1][CERTIFICATION]
+  {\otreportpages@heading{#1}\par}
+  {\par\clearpage}
+
+\newenvironment{otdeclaration}[1][DECLARATION]
+  {\otreportpages@heading{#1}\par}
+  {\par\clearpage}
+
+\newcommand\otdedication[2][DEDICATION]{%
+  \otreportpages@heading{#1}%
+  \vspace*{0.2\textheight}%
+  \begin{center}\itshape #2\end{center}%
+  \clearpage}
+
+\endinput

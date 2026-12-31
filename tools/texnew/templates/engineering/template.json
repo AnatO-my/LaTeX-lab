@@ -1,0 +1,33 @@
+{
+  "description": "Engineering notebook on LaTeX-lab's otengineering class: ideas, decisions, experiments, calculations.",
+  "uses": [
+    "otengineering"
+  ],
+  "folder": "engineering",
+  "main": "main.tex",
+  "bib": "",
+  "parts_kind": "section",
+  "starter": [
+    "sections/01-overview"
+  ],
+  "fields": [
+    {
+      "key": "projectid",
+      "prompt": "Project ID (e.g. ENG-01)",
+      "default": "ENG-01"
+    },
+    {
+      "key": "category",
+      "prompt": "Category (e.g. Product Concept)",
+      "default": "Product Concept"
+    }
+  ],
+  "add": {
+    "section": {
+      "dir": "sections",
+      "marker": "% texnew:sections",
+      "line": "\\input{{{path}}}",
+      "body": "\\section{{{title}}}\n\\label{sec:{{slug}}}\n\n% Write here.\n"
+    }
+  }
+}

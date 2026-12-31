@@ -1,0 +1,39 @@
+% {{title}} - created {{date}} with texnew, using LaTeX-lab (otscience)
+
+\documentclass{otscience}
+\usepackage{otbib}
+\otbibliography{references.bib}
+\usepackage{otplots}          % \otplotdata, \otplotfunction; data tables: texnew add kit data
+\graphicspath{{figures/}}
+\usepackage{mymacros}
+% texnew:kits  <- `texnew add kit physics` (etc.) puts \usepackage lines here
+
+\otsciencepagestyle{{{course}}}
+\title{\textbf{{{title}}}}
+\author{{{author}}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    Course & {{course}} \\
+    Experiment & {{experiment}} \\
+    Partners & {{partners}} \\
+    Instructor & {{instructor}} \\
+    Date performed & {{date}} \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+
+\input{sections/01-aim}
+\input{sections/02-theory}
+\input{sections/03-procedure}
+\input{sections/04-results}
+\input{sections/05-discussion}
+% texnew:sections  <- `texnew add section "Title"` puts new sections above this line
+
+\printotbibliography
+\end{document}

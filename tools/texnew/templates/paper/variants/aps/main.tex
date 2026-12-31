@@ -1,0 +1,34 @@
+% {{title}} - Physical Review style (REVTeX 4.2), created {{date}} with texnew
+% Journal options: prb, prl, pra, prd, pre ... ; "reprint" = two-column, "preprint" = single
+\documentclass[aps, prb, reprint, superscriptaddress, amsmath, amssymb]{revtex4-2}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{siunitx}
+\usepackage[noemphasis]{otnotation}  % LaTeX-lab notation, no colours
+\usepackage{mymacros}
+% texnew:kits  <- `texnew add kit physics` (etc.) loads kits here
+
+\begin{document}
+\title{{{title}}}
+\author{{{author}}}
+\email{{{email}}}
+\affiliation{{{affiliation}}}
+\date{\today}
+
+\begin{abstract}
+  One paragraph: the question, the method, the main result with its number, and why it matters.
+\end{abstract}
+\maketitle
+
+\input{sections/01-introduction}
+\input{sections/02-methods}
+\input{sections/03-results}
+\input{sections/04-conclusion}
+% texnew:sections  <- `texnew add section "Title"` puts new sections above this line
+
+\begin{acknowledgments}
+  Thank funders and people who helped.
+\end{acknowledgments}
+
+\bibliography{refs}
+\end{document}

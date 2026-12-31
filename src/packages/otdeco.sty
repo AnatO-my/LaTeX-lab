@@ -1,0 +1,402 @@
+% ============================================================
+% OT Decorations Package
+% otdeco.sty
+% Version: 0.1
+% Purpose: Opt-in decorative extras: pastel palettes, washi tape,
+%          paperclipped formula cards, a pastel cover page and
+%          dotted, grid or lined paper backgrounds
+% ============================================================
+%
+% Presentation only. Nothing here changes layout, counters or link policy;
+% the page background is drawn only when `paper' is set to something other
+% than `none'. Loading the package without options adds commands and colours
+% and leaves the output of an existing document unchanged.
+%
+% Options (l3keys family {otdeco}; the same keys work in \otdecosetup):
+%   palette = ot | mint | peach | lavender | sky | rose | lemon | sage |
+%             coral | print                                   (default ot)
+%   paper   = none | dots | grid | lined                      (default none)
+%   aliases = true | false   short names such as \washi, \makecover and
+%             \course, each defined only when the name is still free
+%             (default true)
+%
+% Colours (redefined by \otpalette):
+%   OTDecoTop, OTDecoBottom   cover gradient
+%   OTDecoTapeA, OTDecoTapeB  washi-tape colours
+%   OTDecoAccent              text on decorated surfaces
+%   OTDecoCard, OTDecoMetal   card stock and paperclip wire (fixed)
+%
+% Public interface (canonical \ot... names; aliases in brackets):
+%   \otpalette{<name>}                         [\palette, \palatte]
+%   \otpaper{none|dots|grid|lined}
+%   \otdecosetup{<keys>}
+%   \otwashi[<keys>]{(<x>,<y>)}                [\washi]   inside tikzpicture
+%       keys: color, angle, length, width, opacity,
+%             pattern = plain | stripes | dots | grid
+%   \otwashitape[<keys>]                       [\washitape]
+%   \otpaperclip[angle=..,scale=..]{(<x>,<y>)} [\paperclip] inside tikzpicture
+%   \otclipback, \otclipfront                  [\clipback, \clipfront] paths
+%   \otclippedformula[<label>]{<maths>}        [\clippedformula]
+%   ottapednote environment [<title>]          [tapednote]
+%   \ottapedphoto[<width>]{<image>}            [\tapedphoto]
+%   Cover: \otcourse, \ottopic, \otkeyformula, \otsemester, \otstudent
+%          [\course, \topic, \keyformula, \semester, \student], then
+%          \otmakecover [\makecover]
+%
+% Third-party dependencies: xcolor (via otcolors), graphicx, amsmath, tikz
+% (calc, shadows, patterns.meta), tcolorbox (skins).
+% ============================================================
+
+\NeedsTeXFormat{LaTeX2e}[2022-06-01]
+\ProvidesPackage{otdeco}[2026/12/18 v0.1 OT Decorations]
+
+\RequirePackage{otcolors}
+\RequirePackage{graphicx}
+\RequirePackage{amsmath}
+\RequirePackage{tikz}
+\usetikzlibrary{calc,shadows,patterns.meta}
+\RequirePackage{tcolorbox}
+\tcbuselibrary{skins}
+
+% -----------------------------
+% Package options
+% -----------------------------
+\ExplSyntaxOn
+\tl_new:N \l__otdeco_palette_tl
+\tl_new:N \l__otdeco_paper_tl
+\bool_new:N \l__otdeco_aliases_bool
+\keys_define:nn { otdeco }
+  {
+    palette .tl_set:N   = \l__otdeco_palette_tl ,
+    palette .initial:n  = ot ,
+    paper   .choices:nn = { none , dots , grid , lined }
+      { \tl_set:Ne \l__otdeco_paper_tl { \l_keys_choice_tl } } ,
+    paper   .initial:n  = none ,
+    aliases .bool_set:N = \l__otdeco_aliases_bool ,
+    aliases .initial:n  = true ,
+  }
+\ProcessKeyOptions
+\keys_define:nn { otdeco/setup }
+  {
+    palette .code:n = { \otpalette {#1} } ,
+    paper   .code:n = { \otpaper {#1} } ,
+  }
+\NewDocumentCommand \otdecosetup { m } { \keys_set:nn { otdeco/setup } {#1} }
+\ExplSyntaxOff
+
+% -----------------------------
+% Palettes
+% -----------------------------
+% name, gradient top, gradient bottom, tape A, tape B, accent
+\newcommand\otdeco@defpalette[6]{%
+  \@namedef{otdeco@pal@#1}{%
+    \xglobal\definecolor{OTDecoTop}{HTML}{#2}%
+    \xglobal\definecolor{OTDecoBottom}{HTML}{#3}%
+    \xglobal\definecolor{OTDecoTapeA}{HTML}{#4}%
+    \xglobal\definecolor{OTDecoTapeB}{HTML}{#5}%
+    \xglobal\definecolor{OTDecoAccent}{HTML}{#6}}}
+% `ot' derives from the OT tokens: OTLight to a blue tint, OTDark text.
+\otdeco@defpalette{ot}      {F3F4F6}{DBE5F8}{F7C58C}{9AD9E6}{1F2937}
+\otdeco@defpalette{mint}    {EEFAF4}{BFE7D5}{F4A193}{9CCFE4}{2C6A55}
+\otdeco@defpalette{peach}   {FFF5EE}{FFD1B5}{93CFB0}{F2B8CB}{8A4A2E}
+\otdeco@defpalette{lavender}{F6F2FC}{D6C8F0}{FFCF96}{A3D8C9}{4A3A79}
+\otdeco@defpalette{sky}     {F0F8FD}{BCD9F1}{FFDB7E}{F3ADBD}{23507B}
+\otdeco@defpalette{rose}    {FEF3F5}{F5C4D2}{A9D7C4}{FFDB95}{7A2D47}
+\otdeco@defpalette{lemon}   {FFFDEF}{FAEA9F}{A1C2E6}{F2AAAA}{6A5810}
+\otdeco@defpalette{sage}    {F3F6EF}{C9D8BE}{E8A893}{F0DAA0}{3E5234}
+\otdeco@defpalette{coral}   {FFF4F0}{FFC4B3}{8DD2C3}{FFDF94}{8A392A}
+\otdeco@defpalette{print}   {FFFFFF}{EDEDED}{C8C8C8}{DCDCDC}{000000}
+\definecolor{OTDecoCard}{HTML}{FFFDF8}
+\definecolor{OTDecoMetal}{HTML}{8A9199}
+
+\newcommand\otpalette[1]{%
+  \@ifundefined{otdeco@pal@#1}%
+    {\PackageWarning{otdeco}{Unknown palette `#1'.\MessageBreak
+      Use ot, mint, peach, lavender, sky, rose, lemon,\MessageBreak
+      sage, coral or print. Using ot}\@nameuse{otdeco@pal@ot}}%
+    {\@nameuse{otdeco@pal@#1}}}
+
+% -----------------------------
+% Cover details
+% -----------------------------
+\newcommand\otdeco@course{}   \newcommand\otcourse[1]{\gdef\otdeco@course{#1}}
+\newcommand\otdeco@topic{}    \newcommand\ottopic[1]{\gdef\otdeco@topic{#1}}
+\newcommand\otdeco@formula{}  \newcommand\otkeyformula[1]{\gdef\otdeco@formula{#1}}
+\newcommand\otdeco@semester{} \newcommand\otsemester[1]{\gdef\otdeco@semester{#1}}
+\newcommand\otdeco@student{}  \newcommand\otstudent[1]{\gdef\otdeco@student{#1}}
+
+% True while the cover page is being built, so the paper background skips it.
+\newif\ifotdeco@coverpage
+
+% -----------------------------
+% Washi tape
+% -----------------------------
+\pgfkeys{/otdeco/washi/.cd,
+  color/.store in=\otdeco@w@color,
+  angle/.store in=\otdeco@w@angle,
+  length/.store in=\otdeco@w@length,
+  width/.store in=\otdeco@w@width,
+  opacity/.store in=\otdeco@w@opacity,
+  pattern/.is choice,
+  pattern/plain/.code={\def\otdeco@w@pat{0}},
+  pattern/stripes/.code={\def\otdeco@w@pat{1}},
+  pattern/dots/.code={\def\otdeco@w@pat{2}},
+  pattern/grid/.code={\def\otdeco@w@pat{3}},
+  color=OTDecoTapeA, angle=8, length=4cm, width=9mm, opacity=0.6,
+  pattern=plain}
+
+% \otwashi[options]{(centre)}: use inside a tikzpicture.
+\newcommand\otwashi[2][]{%
+  \begingroup
+  \pgfkeys{/otdeco/washi/.cd,#1}%
+  \pgfmathsetmacro\otdeco@hl{(\otdeco@w@length)/2/1cm}%
+  \pgfmathsetmacro\otdeco@hw{(\otdeco@w@width)/2/1cm}%
+  \pgfmathsetmacro\otdeco@t{\otdeco@hw/4}%
+  \def\otdeco@tapepath{(-\otdeco@hl,-\otdeco@hw) -- (\otdeco@hl,-\otdeco@hw)
+    -- ++(.08,\otdeco@t) -- ++(-.08,\otdeco@t) -- ++(.08,\otdeco@t) -- ++(-.08,\otdeco@t)
+    -- ++(.08,\otdeco@t) -- ++(-.08,\otdeco@t) -- ++(.08,\otdeco@t) -- ++(-.08,\otdeco@t)
+    -- (-\otdeco@hl,\otdeco@hw)
+    -- ++(-.08,-\otdeco@t) -- ++(.08,-\otdeco@t) -- ++(-.08,-\otdeco@t) -- ++(.08,-\otdeco@t)
+    -- ++(-.08,-\otdeco@t) -- ++(.08,-\otdeco@t) -- ++(-.08,-\otdeco@t) -- ++(.08,-\otdeco@t)
+    -- cycle}%
+  \begin{scope}[shift={#2}, rotate=\otdeco@w@angle]
+    \fill[\otdeco@w@color, opacity=\otdeco@w@opacity] \otdeco@tapepath;
+    \ifnum\otdeco@w@pat>0
+      \pgfmathsetmacro\otdeco@s{-\otdeco@hl-.5}%
+      \pgfmathsetmacro\otdeco@e{\otdeco@hl+.5}%
+      \begin{scope}
+        \clip \otdeco@tapepath;
+        \ifcase\otdeco@w@pat\or
+          \pgfmathsetmacro\otdeco@n{\otdeco@s+.3}%
+          \foreach \x in {\otdeco@s,\otdeco@n,...,\otdeco@e}
+            \fill[white, opacity=.38] (\x,-\otdeco@hw) -- ++(.12,0)
+              -- ++({2*\otdeco@hw*.5},{2*\otdeco@hw}) -- ++(-.12,0) -- cycle;
+        \or
+          \pgfmathsetmacro\otdeco@n{\otdeco@s+.28}%
+          \foreach \x in {\otdeco@s,\otdeco@n,...,\otdeco@e}{
+            \fill[white, opacity=.6] (\x,{\otdeco@hw/2}) circle (.55mm);
+            \fill[white, opacity=.6] ({\x+.14},{-\otdeco@hw/2}) circle (.55mm);}
+        \or
+          \pgfmathsetmacro\otdeco@n{\otdeco@s+.25}%
+          \foreach \x in {\otdeco@s,\otdeco@n,...,\otdeco@e}
+            \fill[white, opacity=.28] (\x,-\otdeco@hw) rectangle ++(.1,{2*\otdeco@hw});
+          \fill[white, opacity=.28] (\otdeco@s,-.05) rectangle (\otdeco@e,.05);
+          \fill[white, opacity=.28] (\otdeco@s,{\otdeco@hw*.55-.05})
+            rectangle (\otdeco@e,{\otdeco@hw*.55+.05});
+          \fill[white, opacity=.28] (\otdeco@s,{-\otdeco@hw*.55-.05})
+            rectangle (\otdeco@e,{-\otdeco@hw*.55+.05});
+        \fi
+      \end{scope}
+    \fi
+  \end{scope}
+  \endgroup}
+
+% \otwashitape[options]: a strip of tape in running text.
+\newcommand\otwashitape[1][]{%
+  \tikz[baseline=-.6ex]{\otwashi[angle=0, length=3cm, width=6mm, #1]{(0,0)}}}
+
+% -----------------------------
+% Paperclip
+% -----------------------------
+\def\otclipback{(.7, 2) -- (.7, .35) arc (0:-180:.35) -- (0, 2.6)}
+\def\otclipfront{(0, 2.6) arc (180:0:.275) -- (.55, .45) arc (0:-180:.2) -- (.15, 1.9)}
+\tikzset{
+  otdeco clip/.style={line width=1.7pt, draw=OTDecoMetal, line cap=round,
+    line join=round},
+  otdeco clip shine/.style={line width=.55pt, draw=white, opacity=.75,
+    line cap=round, line join=round},
+  otdeco card/.style={fill=OTDecoCard, draw=black!7, rounded corners=1.2pt,
+    drop shadow={opacity=.16, shadow xshift=.9mm, shadow yshift=-.9mm}},
+}
+\pgfkeys{/otdeco/clip/.cd, angle/.store in=\otdeco@c@angle,
+  scale/.store in=\otdeco@c@scale, angle=-8, scale=.55}
+
+% \otpaperclip[angle=..,scale=..]{(bottom of the clip)}: inside a tikzpicture.
+\newcommand\otpaperclip[2][]{%
+  \begingroup\pgfkeys{/otdeco/clip/.cd,#1}%
+  \begin{scope}[shift={#2}, rotate=\otdeco@c@angle, scale=\otdeco@c@scale]
+    \draw[otdeco clip] \otclipback;  \draw[otdeco clip shine] \otclipback;
+    \draw[otdeco clip] \otclipfront; \draw[otdeco clip shine] \otclipfront;
+  \end{scope}\endgroup}
+
+% A card with a clip over its top edge; the back wire is hidden where it
+% passes behind the card. Set \otdeco@clipscale and \otdeco@clipx first.
+\def\otdeco@clipscale{.55}
+\def\otdeco@clipx{.42}
+\newcommand\otdeco@clipcard[4]{%
+  \node[otdeco card, rotate=#4, #1] (otdecocard) at #2 {#3};
+  \pgfmathsetmacro\otdeco@cy{-1.545*\otdeco@clipscale}%
+  \begin{scope}[shift={(otdecocard.north west)}, rotate=#4,
+      xshift=\otdeco@clipx cm, yshift=\otdeco@cy cm, scale=\otdeco@clipscale]
+    \begin{scope}
+      \clip (-.3,1.545) rectangle (1.05,2.75);
+      \draw[otdeco clip] \otclipback; \draw[otdeco clip shine] \otclipback;
+    \end{scope}
+    \draw[otdeco clip] \otclipfront; \draw[otdeco clip shine] \otclipfront;
+  \end{scope}}
+
+% \otclippedformula[label]{formula}: a key formula on a clipped card, centred.
+\newcommand\otclippedformula[2][Key formula]{%
+  \par\medskip
+  \begin{center}
+    \begin{tikzpicture}
+      \otdeco@clipcard{align=center, minimum width=5.5cm, inner xsep=10mm,
+          inner ysep=5mm}{(0,0)}%
+        {{\footnotesize\scshape\color{OTDecoAccent}#1}\\[1.5mm]%
+         {\Large$\displaystyle #2$}}{-1.2}
+    \end{tikzpicture}
+  \end{center}
+  \medskip}
+
+% -----------------------------
+% Taped note and photo
+% -----------------------------
+\tcbset{otdeco tape box/.style={enhanced, colback=OTDecoCard,
+  colframe=OTDecoCard, boxrule=0pt, arc=1.2pt, left=5mm, right=5mm,
+  top=6mm, bottom=4mm, before skip=8mm, after skip=6mm,
+  drop shadow={black!12},
+  overlay={\otwashi[color=OTDecoTapeA, angle=-3, length=3.4cm,
+    width=8mm]{([yshift=-.5mm]frame.north)}}}}
+
+\newenvironment{ottapednote}[1][]%
+  {\begin{tcolorbox}[otdeco tape box]%
+   \if\relax\detokenize{#1}\relax\else
+     {\bfseries\color{OTDecoAccent}#1}\par\smallskip\fi}%
+  {\end{tcolorbox}}
+
+% \ottapedphoto[width]{image}: a photo with a white border and taped corners.
+\newcommand\ottapedphoto[2][0.6\linewidth]{%
+  \begin{tikzpicture}
+    \node[fill=white, inner sep=2.5mm, rotate=-1.5,
+          drop shadow={opacity=.2, shadow xshift=.7mm, shadow yshift=-.7mm}]
+      (otdecophoto) {\includegraphics[width=#1]{#2}};
+    \otwashi[color=OTDecoTapeA, angle=-38, length=2.6cm, width=7mm]
+      {(otdecophoto.north west)}
+    \otwashi[color=OTDecoTapeB, angle=36, length=2.6cm, width=7mm,
+      pattern=dots]{(otdecophoto.north east)}
+  \end{tikzpicture}}
+
+% -----------------------------
+% Cover page
+% -----------------------------
+\newcommand\otmakecover{%
+  \begin{titlepage}
+  \global\otdeco@coverpagetrue
+  \begin{tikzpicture}[remember picture, overlay]
+    \coordinate (otdeco SW) at (current page.south west);
+    \coordinate (otdeco NE) at (current page.north east);
+    \coordinate (otdeco C)  at (current page.center);
+    \shade[top color=OTDecoTop, bottom color=OTDecoBottom]
+      (otdeco SW) rectangle (otdeco NE);
+    \fill[white, opacity=.38] ($(otdeco NE)+(-3.5,-4)$) circle (5.2cm);
+    \fill[OTDecoTapeA, opacity=.10] ($(otdeco SW)+(2.5,7)$) circle (6cm);
+    \fill[OTDecoTapeB, opacity=.13] ($(otdeco NE)+(-1.5,-18)$) circle (3.6cm);
+    \fill[pattern={Dots[distance=1cm, radius=.55pt]},
+          pattern color=OTDecoAccent!8] (otdeco SW) rectangle (otdeco NE);
+    \node[otdeco card, rotate=-1.5, text width=12cm, align=center,
+          inner sep=9mm] (otdeco label) at ($(otdeco C)+(0,6.3)$)
+      {{\fontsize{34}{40}\selectfont\sffamily\bfseries
+        \color{OTDecoAccent}\otdeco@course}%
+       \ifx\otdeco@topic\@empty\else\\[5mm]%
+         {\Large\itshape\color{OTDecoAccent!85!black}\otdeco@topic}\fi
+       \ifx\otdeco@semester\@empty\else\\[5mm]%
+         {\large\scshape\color{OTDecoAccent!75}\otdeco@semester}\fi};
+    \otwashi[color=OTDecoTapeA, angle=-30, length=4.4cm, width=1cm]
+      {(otdeco label.north west)}
+    \otwashi[color=OTDecoTapeB, angle=26, length=4.4cm, width=1cm,
+      pattern=stripes]{(otdeco label.north east)}
+    \ifx\otdeco@formula\@empty\else
+      \def\otdeco@clipscale{.8}\def\otdeco@clipx{.75}%
+      \otdeco@clipcard{align=center, minimum width=10cm, inner xsep=16mm,
+          inner ysep=10mm}{($(otdeco C)+(.6,-1.4)$)}%
+        {{\scshape\color{OTDecoAccent}key formula}\\[4mm]%
+         {\fontsize{30}{36}\selectfont$\displaystyle\otdeco@formula$}}{2.5}
+    \fi
+    \ifx\otdeco@student\@empty\else
+      \node[otdeco card, rotate=-3, anchor=south east, inner xsep=7mm,
+            inner ysep=5mm, align=left] (otdeco tag)
+        at ($(current page.south east)+(-2.2,2.8)$)
+        {{\small\itshape\color{OTDecoAccent!80}notes by}\\[1mm]%
+         {\Large\color{OTDecoAccent}\otdeco@student}};
+      \otwashi[color=OTDecoTapeA, angle=-5, length=2.8cm, width=7mm,
+        pattern=dots]{(otdeco tag.north)}
+    \fi
+    \otwashi[color=OTDecoTapeB, angle=62, length=6.5cm, width=1.2cm,
+      opacity=.45, pattern=grid]{($(otdeco SW)+(3,4.2)$)}
+  \end{tikzpicture}
+  \end{titlepage}}
+
+% -----------------------------
+% Paper background
+% -----------------------------
+% Drawn as one pattern fill per page through the shipout/background hook,
+% so a long document stays fast. The cover page is skipped.
+\def\otdeco@paper{none}
+\newcommand\otpaper[1]{%
+  \ifcsname otdeco@paper@#1\endcsname
+    \gdef\otdeco@paper{#1}%
+  \else
+    \PackageWarning{otdeco}{Unknown paper `#1'.\MessageBreak
+      Use none, dots, grid or lined. Keeping \otdeco@paper}%
+  \fi}
+\def\otdeco@paper@none{}
+\def\otdeco@paper@dots{%
+  \fill[pattern={Dots[distance=5mm, radius=.35pt]}, pattern color=OTMuted!45]
+    (0,0) rectangle (\paperwidth,-\paperheight);}
+\def\otdeco@paper@grid{%
+  \fill[pattern={Hatch[distance=5mm, angle=0, line width=.2pt]},
+    pattern color=OTBlue!14] (0,0) rectangle (\paperwidth,-\paperheight);}
+\def\otdeco@paper@lined{%
+  \fill[pattern={Lines[distance=7mm, angle=0, line width=.3pt]},
+    pattern color=OTBlue!20] (0,0) rectangle (\paperwidth,-\paperheight);}
+\AddToHook{shipout/background}{%
+  \ifotdeco@coverpage
+    \global\otdeco@coverpagefalse
+  \else
+    \expandafter\ifx\csname otdeco@paper@\otdeco@paper\endcsname\otdeco@paper@none
+    \else
+      \put(0,0){\begin{tikzpicture}[overlay]
+        \csname otdeco@paper@\otdeco@paper\endcsname
+      \end{tikzpicture}}%
+    \fi
+  \fi}
+
+% -----------------------------
+% Apply the package options
+% -----------------------------
+\ExplSyntaxOn
+\exp_args:Ne \otpalette { \l__otdeco_palette_tl }
+\exp_args:Ne \otpaper { \l__otdeco_paper_tl }
+\ExplSyntaxOff
+
+% -----------------------------
+% Short aliases (only names that are still free)
+% -----------------------------
+\ExplSyntaxOn
+\cs_new_protected:Npn \__otdeco_alias:nn #1#2
+  {
+    \cs_if_exist:cF {#1} { \exp_args:Ncc \NewCommandCopy {#1} {#2} }
+  }
+\bool_if:NT \l__otdeco_aliases_bool
+  {
+    \clist_map_inline:nn
+      {
+        {palette}{otpalette}, {palatte}{otpalette}, {washi}{otwashi},
+        {washitape}{otwashitape}, {paperclip}{otpaperclip},
+        {clippedformula}{otclippedformula}, {tapedphoto}{ottapedphoto},
+        {makecover}{otmakecover}, {course}{otcourse}, {topic}{ottopic},
+        {keyformula}{otkeyformula}, {semester}{otsemester},
+        {student}{otstudent}
+      }
+      { \__otdeco_alias:nn #1 }
+    \cs_if_exist:NF \clipback  { \cs_set_eq:NN \clipback \otclipback }
+    \cs_if_exist:NF \clipfront { \cs_set_eq:NN \clipfront \otclipfront }
+    \cs_if_exist:NF \tapednote
+      {
+        \cs_set_eq:NN \tapednote \ottapednote
+        \cs_set_eq:NN \endtapednote \endottapednote
+      }
+  }
+\ExplSyntaxOff
+
+\endinput

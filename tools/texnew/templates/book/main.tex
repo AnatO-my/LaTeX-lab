@@ -1,0 +1,36 @@
+% {{title}} - created {{date}} with texnew, using LaTeX-lab (otbook)
+
+\documentclass{otbook}
+% The class loads its companion bundle, including otbib (biblatex).
+\otbibliography{bibliography/references.bib}
+\usepackage{mymacros}
+% texnew:kits  <- `texnew add kit physics` (etc.) puts \usepackage lines here
+
+\title{{{title}}}
+\booksubtitle{{{subtitle}}}
+\author{{{author}}}
+\bookedition{Draft edition}
+\date{\today}
+
+\graphicspath{{figures/}}
+
+\begin{document}
+
+% The title page has no page anchor, avoiding duplicate page destinations.
+\hypersetup{pageanchor=false}
+\makeotbooktitle
+\frontmatter
+% \makeotbookdedication{For the people who made this book possible.}
+\hypersetup{pageanchor=true}
+\tableofcontents
+
+\mainmatter
+\input{chapters/01-introduction}
+% texnew:chapters  <- `texnew add chapter "Title"` puts new chapters above this line
+
+\appendix
+% texnew:appendices  <- `texnew add appendix "Title"`
+
+\backmatter
+\printotbibliography
+\end{document}
